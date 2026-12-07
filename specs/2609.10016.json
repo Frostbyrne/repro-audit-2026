@@ -1,0 +1,22 @@
+{
+  "id": "2609.10016",
+  "repo": "continker/metrollm-bench",
+  "commit": "dddaec70f9d27f97157f5114b5d440fa610d5029",
+  "python": "3.12",
+  "setup": [
+    "pip install uv",
+    "uv sync"
+  ],
+  "run": "mkdir -p results/rule && for s in marta bart cta doha taipei beijing; do (uv run python -m harness.mock_server --system $s --port 8100 > results/rule/mock_$s.log 2>&1 &) ; for i in $(seq 1 60); do curl -sf http://localhost:8100/health >/dev/null && break; sleep 1; done; uv run python -m harness.rule_agent --cases cases/${s}_cases.json --system $s --mock-url http://localhost:8100 --output results/rule/rule_${s}.json > /dev/null && uv run python -m harness.scorer --system $s --results results/rule/rule_${s}.json --output results/rule/rule_${s}_scored.json --no-judge > /dev/null; pkill -f 'harness.mock_server --system' ; sleep 2; done && uv run python scripts/score_split.py --results-dir results/rule --tags rule --partition holdout",
+  "parse": "rule\\s+AVG\\s+\\d+\\s+([0-9.]+)",
+  "claim": {
+    "location": "Section 3.3 (Rule-based baseline) and Abstract",
+    "metric": "Tier-1 score of the deterministic rule-based agent on the 238-case held-out partition (cross-system average)",
+    "reported": 84.6,
+    "tol_abs": 0.1,
+    "tol_rel": 0.001,
+    "notes": "Deterministic scripted agent (harness/rule_agent.py) against the local mock tool server, scored with the deterministic Tier-1 scorer (--no-judge; Tier-1 does not use the judge). Commands follow REPRODUCING.md sections 2-3 and 6 (score_split.py --partition holdout). score_split averages per-system Tier-1 over six systems; paper per-system range 80.4-88.7. Paper reports one decimal so tol_abs 0.1 covers rounding."
+  },
+  "timeout_min": 20,
+  "triage_notes": "Only CPU-feasible, key-free number in the paper: the rule-based baseline. LLM rows need a GPU/llama-server or paid APIs. Mock server's /simulate endpoint uses an LLM but the rule agent only calls route_planner/fare_calculator/submit tools. Possible ambiguity: whether 84.6 is macro-avg across systems (score_split AVG, used here) or micro over 238 cases; the README section 3 omits --no-judge but Tier-1 is unaffected by the judge."
+}

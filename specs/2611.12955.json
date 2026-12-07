@@ -1,0 +1,22 @@
+{
+  "id": "2611.12955",
+  "repo": "Sachithx/ConceptTime",
+  "commit": "59392d38a67642186dadb3257a1d2e54609774b7",
+  "python": "3.10",
+  "setup": [
+    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -r requirements.txt"
+  ],
+  "run": "python src/evaluate.py --dataset Epilepsy --artifact checkpoints/Epilepsy/pipeline_best.pt --density checkpoints/Epilepsy/density_model_best.pt --split test",
+  "parse": "Full\\s+([0-9]+\\.[0-9]+)%",
+  "claim": {
+    "location": "Table 1, row ConceptTime-Dynamic, column Epilepsy Full (also Table 7: 98.39 +/- 0.35)",
+    "metric": "test accuracy (%) with full label budget",
+    "reported": 98.39,
+    "tol_abs": 0.35,
+    "tol_rel": 0.0,
+    "notes": "Paper value is mean over 3 seeds (std 0.35, Table 7); released checkpoint is a single trained pipeline. evaluate.py docstring says it 'reproduces the numbers stored in the checkpoint'. Output line format: '  Full        XX.XX%      YY.YY%' (accuracy first)."
+  },
+  "timeout_min": 15,
+  "triage_notes": "Epilepsy test split (2300 samples) and both checkpoints ship in repo (~20 MB). Eval-only on small model; CPU auto-selected when no CUDA."
+}

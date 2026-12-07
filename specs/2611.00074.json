@@ -1,0 +1,21 @@
+{
+  "id": "2611.00074",
+  "repo": "gurayozgur/FIQA-as-MAD",
+  "commit": "96d22bad0e371fce5028922fa1c2398852fc54aa",
+  "python": "3.11",
+  "setup": [
+    "pip install -r requirements.txt"
+  ],
+  "run": "python evaluate.py",
+  "parse": "FRLL: lowest mean D-EER \\S+ ([0-9.]+)%",
+  "claim": {
+    "location": "Table III (MAD performance on FRLL), row DifFIQA(R), column Mean D-EER",
+    "metric": "Mean D-EER (%) over the 8 FRLL attack sets, lowest among FIQA methods",
+    "reported": 11.42,
+    "tol_abs": 0.006,
+    "tol_rel": 0.0,
+    "notes": "Deterministic computation from the released native score table data/scores.csv.gz (no face images or FIQA models needed). The console line prints the three FIQA methods with lowest FRLL mean D-EER to 2 decimals; the first is expected to be DifFIQA(R) 11.42%. Other checkable values in results/table_frll.csv and results/table_fei.csv (e.g. FEI lowest mean D-EER 39.75% for ViT-FIQA(T)). data/fiqa_pauc.csv is not in the repo, so the FIQA-vs-MAD ranking section is skipped by the script (guarded by Path.exists); this does not affect Table III."
+  },
+  "timeout_min": 10,
+  "triage_notes": "README 'Reproducing the results' commands verbatim (includes ~2 min bootstrap). Rescoring images requires non-redistributed datasets (FEI under license) and per-method GPU models, so only the score-table evaluation is audited."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "2610.09280",
+  "repo": "ferdiex/essim2d3d",
+  "commit": "1521a6a2f4a1b0a1ef29cd5363176b8a79678d96",
+  "python": "3.11",
+  "setup": [
+    "pip install numpy pygame gymnasium numba pybullet scipy"
+  ],
+  "run": "python3 test_physics_gru.py --model models/social3d_v15_full_final.json --episodes 300 --steps 2000 --world random_obstacles --physics slippery > log_baseline_2000.txt 2>&1; tail -n 12 log_baseline_2000.txt && python3 -c \"import re; t=open('log_baseline_2000.txt').read(); m=re.search(r'robot_0:.*?exitos_crudos=(\\d+)/(\\d+)', t); print('AGENT_A_SUCCESS_PCT=%.1f' % (100.0*int(m.group(1))/int(m.group(2))))\"",
+  "parse": "AGENT_A_SUCCESS_PCT=([0-9.]+)",
+  "claim": {
+    "location": "Section 3.2 (Effect of the time budget on performance) text and Figure 3, 2,000-step budget",
+    "metric": "Success rate of agent A (slot A / robot_0, brain_a) in the 3D PyBullet simulator, checkpoint v15_full_final, n=300 episodes, 2,000-step budget",
+    "reported": 15.7,
+    "tol_abs": 4.2,
+    "tol_rel": 0.0,
+    "notes": "Paper: 'Agent A increased from 15.7% to 52.7%, and Agent B from 21.0% to 72.7%, between the extremes of the range' (2,000 to 6,000 steps, n=300 per budget, 95% binomial CIs shown in Fig. 3). 15.7% = 47/300 raw successes (exitos_crudos). Physics 'slippery' and world random_obstacles follow caracterizacion_baseline_v15.sh, which the paper says produced the Section 3 battery (its first argument sets the step budget). Episode seeds are fixed (ep*2, ep*2+1) so the run should be near-deterministic; tolerance set to the 95% binomial CI half-width (~1.96*sqrt(0.157*0.843/300)*100 = 4.1pp) to absorb PyBullet version/platform differences. The trailing python -c only converts the script's printed count to a percentage."
+  },
+  "timeout_min": 25,
+  "triage_notes": "CPU-only: PyBullet DIRECT mode (no GUI), numpy GRU controller, released checkpoint in models/. 300 episodes x <=2000 single-substep physics steps (episodes stop early when both agents succeed) should fit within ~20 min on 4 cores but is the main risk. test_physics_gru.py, foraging_env3d.py and the v15 checkpoint are unchanged since the initial commit (tagged v1.0.1-paper for this arXiv paper), so HEAD is equivalent. The 6,000-step n=500 headline (49.8%/71.2%) was not chosen because it is ~5x longer."
+}

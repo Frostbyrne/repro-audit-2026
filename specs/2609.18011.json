@@ -1,0 +1,22 @@
+{
+  "id": "2609.18011",
+  "repo": "chnln/gaze-as-grounding-evidence",
+  "commit": "45aad80c8650f3f5303d00c9ab97d18ede500948",
+  "python": "3.12",
+  "setup": [
+    "pip install uv",
+    "uv sync --locked"
+  ],
+  "run": "uv run python -m gaze_analysis --analysis prediction && cat results/summary.md",
+  "parse": "\\| raw proportions \\| \\d+ \\| ([0-9.]+) \\|",
+  "claim": {
+    "location": "Table 2 (Feature-group ablation, macro-F1), row 'LR raw proportions', column 'MUNDEX'; also Table 17 and README",
+    "metric": "macro-F1 (grouped 5-fold held-out-explainer CV, logistic regression on raw gaze proportions)",
+    "reported": 0.564,
+    "tol_abs": 0.0005,
+    "tol_rel": 0.001,
+    "notes": "summary.md prints the ablation table for MapTask then MUNDEX with macro_f1 to 3 decimals; the LAST 'raw proportions' row is MUNDEX (MapTask value is .522). Deterministic: GroupKFold without shuffle + sklearn LogisticRegression on in-repo CSVs. Secondary: MapTask structured+temporal = .532."
+  },
+  "timeout_min": 15,
+  "triage_notes": "Small classical-stats/ML analysis on two in-repo feature tables (5,144 and 807 rows); uv lockfile pins numpy/pandas/scipy/sklearn/statsmodels. Stdout only prints a status line, so the run cats the generated results/summary.md. The 'prediction' selection avoids the longer bootstrap sensitivity analyses."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "2610.01092",
+  "repo": "ego2act/ego2act",
+  "commit": "2d19383ad7f5818adbbc5f140a6b3b65af66ba4e",
+  "python": "3.11",
+  "setup": [
+    "pip install -e \".[data]\""
+  ],
+  "run": "rm -f analysis/results/human_alignment.json && python analysis/reproduce.py && python -c \"import json; d=json.load(open('analysis/results/human_alignment.json')); r=[x for x in d['alignment'] if x['evaluator']=='ego2act' and x['axis']=='final'][0]; print('EGO2ACT_FINAL_PEARSON=%.4f' % r['pearson'])\"",
+  "parse": "EGO2ACT_FINAL_PEARSON=(-?[0-9.]+)",
+  "claim": {
+    "location": "Table 3(b), Ego2ActJudge Alignment, row r (Pearson), column Ours",
+    "metric": "Pearson correlation between Ego2ActJudge Final score and human consensus Final score on the 600-video panel",
+    "reported": 0.69,
+    "tol_abs": 0.005,
+    "tol_rel": 0.001,
+    "notes": "Deterministic recomputation from in-repo stored scores (analysis/csv/) via the README's Layer A command 'python analysis/reproduce.py' (stdlib only, no API, offline). The committed results file is deleted first so the parsed value must come from the regenerated builder output. Paper reports 2 decimals; tol_abs 0.005 covers rounding. Note this re-derives the analysis from released judge/human scores; it does not re-run the VLM judge (which needs an OpenRouter key)."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Benchmark paper; video generation and judge scoring need paid APIs/GPU (Layer B), but README Layer A regenerates every table from stored scores offline in minutes. Trace-dependent builders are skipped without the HF traces pull; human alignment builder does not need them."
+}

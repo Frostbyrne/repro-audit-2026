@@ -1,0 +1,22 @@
+{
+  "id": "2611.29874",
+  "repo": "tardellirs/escriba-ocr",
+  "commit": "0029478a96d73fcb8edfd71712f9c87b2ec0099b",
+  "python": "3.11",
+  "setup": [
+    "pip install -e \".[bench]\"",
+    "bash scripts/download_bressay.sh"
+  ],
+  "run": "python -m bench.evaluate lightonocr3-1b-ft-r2",
+  "parse": "\\| lightonocr3-1b-ft-r2 \\| \\d+/\\d+ \\| [0-9.]+ \\| [0-9.]+ \\| ([0-9.]+) \\|",
+  "claim": {
+    "location": "Table (main results, Section 7), row 'Escriba-OCR-1B (ours)', column CER; also abstract '2.06% CER'",
+    "metric": "page-level micro-averaged CER (%), case-insensitive diplomatic (cer_ci) on 199 BRESSAY test pages",
+    "reported": 2.06,
+    "tol_abs": 0.006,
+    "tol_rel": 0.001,
+    "notes": "Scores the released model outputs in results/lightonocr3-1b-ft-r2/pred against BRESSAY ground truth (Zenodo zip ~1.5 GB). Deterministic; stored scores.json has cer_ci=2.0634. Parsed column is 'CER dipl s/ caixa' (5th column of printed table)."
+  },
+  "timeout_min": 20,
+  "triage_notes": "No model inference needed: evaluation of shipped predictions. download_bressay.sh needs curl and unzip (and md5sum). BRESSAY download is 1.5 GB (<2 GB)."
+}

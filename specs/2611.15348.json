@@ -1,0 +1,22 @@
+{
+  "id": "2611.15348",
+  "repo": "ivanpodd/Breath-Dx",
+  "commit": "b5d5cc375e09702391d76384717e58e9ca82b76a",
+  "python": "3.10",
+  "setup": [
+    "pip install 'numpy>=1.24' 'pandas>=2.0' 'scikit-learn>=1.3' 'scipy>=1.10' 'matplotlib>=3.7' 'pywavelets>=1.4' 'catboost>=1.2' tqdm huggingface_hub",
+    "hf download ivanpodd/S-OH --repo-type dataset --include S-OH_data_dict.json metadata.csv --local-dir ../S-OH"
+  ],
+  "run": "cd scripts && python run_exp_article_catboost_demographic_z00_a15.py",
+  "parse": "Mean AUC: ([0-9.]+) \\+/- [0-9.]+",
+  "claim": {
+    "location": "Table VI (Demographic analysis), row 'Age + gender' (Demographics-only models), column A15",
+    "metric": "ROC AUC, mean over 16 random training/validation splits (temporal split: weeks 1-12 train, week 13 test), CatBoost on age+gender only",
+    "reported": 0.923,
+    "tol_abs": 0.012,
+    "tol_rel": 0.0,
+    "notes": "The script prints 'Mean AUC: x +/- y' for age_only, gender_only, age_gender in that order; the LAST match is age_gender. Secondary checks from the same stdout: age_only A15 = 0.803 +- 0.010, gender_only A15 = 0.712 +- 0.009. Tolerance = paper's reported std (0.012). Mapping of this Z00-vs-A15 temporal script to the A15 column of Table VI is inferred (A15 is the only class tested on week 13, per Table II); if D_bin_class encodes the opposite positive class the AUC would appear as ~1-0.923."
+  },
+  "timeout_min": 15,
+  "triage_notes": "Classical tabular ML (CatBoost) on demographic columns of the public S-OH dataset (HF, ~75 MB combined JSON + 61 KB metadata.csv; no gating). 3 feature configs x 16 seeds of small CatBoost (300 iters, depth 5, early stopping) - seconds on CPU. Script loads S-OH_data_dict.json (unused for features) from the sibling ../S-OH directory, as the README layout requires (utils.SOH_DIR = repo_parent/S-OH). README uses conda env-enose.yml; the pip list mirrors its relevant dependencies (torch/tensorflow not imported by this script). README clones the dataset with git; hf download of the same two files is used to avoid git-lfs. Main Table III sensor-feature CatBoost scripts were rejected as targets because LogFit featurization (scipy curve_fit per patient-channel, re-run per seed/class) likely exceeds 20 min on 4 cores."
+}

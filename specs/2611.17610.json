@@ -1,0 +1,22 @@
+{
+  "id": "2611.17610",
+  "repo": "mahmoudsajjadi/pace",
+  "commit": "0a11bb9cab08e51ce6832d578ac237f3e2535fab",
+  "python": "3.11",
+  "setup": [
+    "pip install -e .",
+    "pip install pandas scipy"
+  ],
+  "run": "pace meta --contrasts data/baseline_tier_contrasts.csv --reml --json",
+  "parse": "\"beta\":\\s*(-?[0-9.]+(?:[eE][-+]?[0-9]+)?)",
+  "claim": {
+    "location": "Table 1 Panel B, 'Pooled B/C, REML (B9), log odds' (also abstract/contributions and Conclusion: beta = -0.195)",
+    "metric": "three-level REML pooled log odds ratio, Category B/C contrasts (K=8, M=474, phi=0.50)",
+    "reported": -0.195,
+    "tol_abs": 0.0005,
+    "tol_rel": 0.001,
+    "notes": "Deterministic meta-analysis on in-repo data/baseline_tier_contrasts.csv. The CLI help states '--reml ... default selection Category B/C reproduces beta = -0.195'; --reml requires numpy/pandas/scipy (pandas, scipy not in pyproject deps, hence explicit install). tol_abs covers 3-decimal rounding."
+  },
+  "timeout_min": 5,
+  "triage_notes": "Controlled Ollama llama3.1:8b experiments need a GPU, but the literature meta-analysis (the paper's headline pooled estimate) is recomputed offline from committed CSV via the pace CLI."
+}

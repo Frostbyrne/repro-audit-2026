@@ -1,0 +1,21 @@
+{
+  "id": "2609.24555",
+  "repo": "ricolalemon/endless-exam",
+  "commit": "9fc1ece969c0d9dec056f78ac4e83dbcf2c90a9e",
+  "python": "3.11",
+  "setup": [
+    "pip install -r requirements-paper.txt"
+  ],
+  "run": "python bench/formal_cohort.py && python bench/paper/publication_data.py",
+  "parse": "astra_high Score=([0-9.]+)",
+  "claim": {
+    "location": "Table 2, row GPT-6 Astra high (tool-free), column Score",
+    "metric": "Score = 100 x mean relative quality over 69 instances",
+    "reported": 91.9,
+    "tol_abs": 0.005,
+    "tol_rel": 0.001,
+    "notes": "docs/REPRODUCING.md 'Reproduce coverage and scores' recomputes scores from saved model responses and frozen references offline; publication_data.py prints '<system> Score=XX.XX ...' per configuration. Also README results table."
+  },
+  "timeout_min": 20,
+  "triage_notes": "Model collection needed paid APIs/vLLM, but all responses are released and scoring/aggregation is offline CPU (numpy, matplotlib)."
+}

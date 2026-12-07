@@ -1,0 +1,21 @@
+{
+  "id": "2611.01815",
+  "repo": "3-ml/jepa-surprise",
+  "commit": "fea92c6d9016d523a0d95d126a937817b0e338ea",
+  "python": "3.12",
+  "setup": [
+    "python -m pip install numpy==1.26.4 pandas==2.2.1 scikit-learn==1.9.0 scipy==1.17.1"
+  ],
+  "run": "cd historical && python -m scripts.train_intphys2_grouped_probes --representations results/intphys2/sealed_analysis/vjepa2/representations.npz --output-dir _repro/sealed/vjepa2 --group-column scene_id --split-mode crossfit --folds 5 --crossfit-seed 0 --overwrite && python -m scripts.train_intphys2_grouped_probes --representations results/intphys2/sealed_analysis/videomae2/representations.npz --output-dir _repro/sealed/videomae2 --group-column scene_id --split-mode crossfit --folds 5 --crossfit-seed 0 --overwrite && python -m scripts.train_intphys2_grouped_probes --representations results/intphys2/sealed_analysis/pixel_summary/representations.npz --output-dir _repro/sealed/pixel_summary --group-column scene_id --split-mode crossfit --folds 5 --crossfit-seed 0 --overwrite && python -m scripts.analyze_intphys2_grouped_probe_statistics --vjepa-predictions _repro/sealed/vjepa2/probe_predictions.csv --videomae-predictions _repro/sealed/videomae2/probe_predictions.csv --pixel-predictions _repro/sealed/pixel_summary/probe_predictions.csv --output-dir _repro/sealed/statistics --bootstrap 10000 --seed 0 --bootstrap-mode global_scene --expected-scenes 57 --expected-pairs 114 --expected-folds 5 --overwrite && python -c \"import pandas as pd; d=pd.read_csv('_repro/sealed/statistics/scene_clustered_accuracy_ci.csv'); r=d[(d.model=='V-JEPA2-G')&(d.task=='physics_all')].iloc[0]; print('VJEPA2G_PHYSICS_ALL_ACC=%.6f' % float(r['mean']))\"",
+  "parse": "VJEPA2G_PHYSICS_ALL_ACC=([0-9.]+)",
+  "claim": {
+    "location": "Figure 4 / Section 'Readouts' (README Findings 01; historical/README headline results): V-JEPA2-G possible/impossible physics accuracy on 57 sealed IntPhys2 scenes, five-fold scene cross-fit",
+    "metric": "scene-clustered physics classification accuracy (fraction)",
+    "reported": 0.579,
+    "tol_abs": 0.0005,
+    "tol_rel": 0.001,
+    "notes": "Paper reports 57.9% [0.542, 0.618]. Recomputed by refitting the StandardScaler+logistic-regression probes from bundled compact representations (in-repo npz, ~25 MB) using the exact commands recorded in historical/results/intphys2/scene_crossfit_probe_audit/run_record.json (original CPU runtime ~45 s). Deterministic (fixed fold seed and random_state); small sklearn-version differences could flip individual predictions. Final python -c line only reads the produced CSV to print the value."
+  },
+  "timeout_min": 15,
+  "triage_notes": "Model inference (V-JEPA2-G etc.) needs GPU and gated/licensed IntPhys2 data, but the paper-facing readout statistic is computed from in-repo compact features via a pure-CPU sklearn pipeline. Installed only the numpy/pandas/sklearn/scipy pins from historical/environments/smoke/requirements.txt (the full lock pulls CUDA torch, which these two scripts do not import). Outputs go to historical/_repro to avoid overwriting tracked results."
+}

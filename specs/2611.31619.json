@@ -1,0 +1,21 @@
+{
+  "id": "2611.31619",
+  "repo": "therealram18/vernier",
+  "commit": "4d4e583425f30edfa28804e6b4e45ffa6ff94f4a",
+  "python": "3.11",
+  "setup": [
+    "pip install -e . pytest"
+  ],
+  "run": "vernier report --pinned --board gift-eval",
+  "parse": "Resolution, the gap a 5% test detects[^:]*:\\s*([0-9]+\\.[0-9]+)",
+  "claim": {
+    "location": "Table 3 (summary over boards), row 'GIFT-Eval, mean rank on MASE', column 'Resolution'; also text and Table 4 caption ('The board's resolution is the median of the last column, 6.80')",
+    "metric": "leaderboard resolution (rank places), median over neighbouring top-ten pairs of the gap a 5% CR2 test detects with 80% power",
+    "reported": 6.80,
+    "tol_abs": 0.005,
+    "tol_rel": 0.001,
+    "notes": "Deterministic computation on the in-repo pinned snapshot src/vernier/pins/gift-eval_2026-09-07.csv.gz; README shows expected output 'Resolution, ... (median over neighbours): 6.8010'. Paper rounds to 2 decimals, so tol_abs 0.005."
+  },
+  "timeout_min": 15,
+  "triage_notes": "Statistical-methods paper on forecasting leaderboards; all inputs pinned in repo, no network needed with --pinned. The README 'Reproduce the paper' table maps each paper row to a vernier command. Default tests cr2,wild (wild bootstrap 99,999 draws with fixed seed) -- CPU-light."
+}

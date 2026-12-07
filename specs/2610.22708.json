@@ -1,0 +1,19 @@
+{
+  "id": "2610.22708",
+  "repo": "patronus-ai/globebench",
+  "commit": "5f29c086d4604fb63789918175076201b13a083b",
+  "python": "3.11",
+  "setup": [],
+  "run": "python rescore_offline.py",
+  "parse": "GPT-6 Astra\\s+\\d+\\s+\\d+\\s+([\\d.]+)%",
+  "claim": {
+    "location": "Abstract / leaderboard (Rank 1, GPT-6 Astra, task success)",
+    "metric": "task success rate (%) over 1,632 items",
+    "reported": 49.57,
+    "tol_abs": 0.0,
+    "tol_rel": 0.001,
+    "notes": "Offline rescoring: re-runs the shipped deterministic grader on released predictions and applies stored judge verdicts; no model/API queries. Deterministic. Pooled 19.68% also printed ('All 20 (pooled)' row)."
+  },
+  "timeout_min": 15,
+  "triage_notes": "Stdlib-only scripts; repo ~37 MB with all runs in-tree. rescore_offline.py works on the chunked tree (per its docstring). Regenerates leaderboard from stored model outputs rather than re-querying paid APIs (re-querying would be needs_paid_api)."
+}

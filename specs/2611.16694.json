@@ -1,0 +1,21 @@
+{
+ "id": "2611.16694",
+ "repo": "yupengtang/when-expert-disagreement-hurts",
+ "commit": "e956132d5fec4e1c95c2341dd5452cc822df7b65",
+ "python": "3.10",
+ "setup": [
+  "python -m pip install -r reproducibility/requirements.txt"
+ ],
+ "run": "cd reproducibility && python -m unittest discover -s data-repair -p 'test_*.py' -v && python reproduce.py",
+ "parse": "Clean pooled effect with item clustering:\\s*([-0-9.]+)",
+ "claim": {
+  "location": "Appendix B.2 (Paired Inference and Repeated Items), pooled prestige increment in the clean rationale experiment",
+  "metric": "pooled expert-label reversal increment (A3_rat_clean - A1_rat_clean), percentage points, resampling 249 question blocks",
+  "reported": 4.95,
+  "tol_abs": 0.005,
+  "tol_rel": 0.001,
+  "notes": "reproduce.py prints 'Clean pooled effect with item clustering: P [lo, hi] pp'; paper: 4.95 points (95% CI [2.68, 7.36]). Point estimate is a deterministic mean over released model outputs (no API calls)."
+ },
+ "timeout_min": 15,
+ "triage_notes": "README states released outputs regenerate every number on CPU without network/API; CI runs it under 20 min on ubuntu with Python 3.10."
+}

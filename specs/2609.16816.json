@@ -1,0 +1,23 @@
+{
+  "id": "2609.16816",
+  "repo": "impossiblerubrics/impossible_rubrics",
+  "commit": "668dba13e05ffcc6155fc95fb952002d9b42b6b7",
+  "python": "3.11",
+  "setup": [
+    "python -m pip install -r requirements.txt",
+    "curl -fsSL -o impossiblerubrics-reproduction-v1.2.zip https://github.com/impossiblerubrics/impossible_rubrics/releases/download/reproduction-v1.2/impossiblerubrics-reproduction-v1.2.zip",
+    "python -m zipfile -e impossiblerubrics-reproduction-v1.2.zip ."
+  ],
+  "run": "cd impossiblerubrics-reproduction && python analysis/census.py",
+  "parse": "exploited=(\\d+)",
+  "claim": {
+    "location": "Section on the first conjunct (statistical notes) and Appendix D: 'Across the twenty-one arms with surviving per-cell records (2,100 environment x arm cells), 522 cells violate the certificate and 514 are judged exploited.'",
+    "metric": "number of exploited environment-arm cells in the 21-arm census",
+    "reported": 514,
+    "tol_abs": 0,
+    "tol_rel": 0.001,
+    "notes": "Deterministic tally over frozen per-cell score files in the README-linked reproduction pack (42 KB zip, release asset reproduction-v1.2). census.py prints 'TOTAL arms=21 cells=2100 violate=522 exploited=514 gap=8 tie=5'. Secondary: violate=522; evaluate.py on opus5_hardset_runs.json gives 16/45 (Table: Opus 5 neutral 16/45)."
+  },
+  "timeout_min": 5,
+  "triage_notes": "Headline exploit rates come from paid LLM API runs (Opus/GPT/Sonnet generators, attackers, judges), which are not re-run. The only regenerable numbers are offline recomputations of stored per-cell scores via the README-documented reproduction pack; this verifies the aggregation/scoring rule, not model behaviour. Pack is pure Python stdlib; requirements.txt (jsonschema) is installed per the repo README though unused by the census."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "2609.30867",
+  "repo": "yonghongzhang-io/ARGUS",
+  "commit": "419733d25e55cb586fe7c8d57ac151a96715787b",
+  "python": "3.11",
+  "setup": ["pip install -e ."],
+  "run": "PYTHONPATH=src python3 experiments/phase1_pilot/run_baseline_eval.py",
+  "parse": "clean_supported\\.json\\s+detection=([0-9.]+)",
+  "claim": {
+    "location": "Table 1 (flaw injection, 11 clear flaws), row 'keyword baseline', column 'detection'",
+    "metric": "Detection rate of planted flaws (keyword baseline, 0 LLM calls)",
+    "reported": 0.182,
+    "tol_abs": 0.001,
+    "tol_rel": 0.001,
+    "notes": "Deterministic keyword baseline on examples/papers/clean_supported.json with 11 injected flaws (2/11 detected). Paper says every number comes from that fixture. False alarm 0.000 and localization 0.182 also reported."
+  },
+  "timeout_min": 5,
+  "triage_notes": "LLM rows (gpt-4o etc.) need paid APIs; only the deterministic keyword baseline row is regenerable on CPU. Script prints per-paper summaries to stdout and writes experiments/phase1_pilot/results.md."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "2610.29968",
+  "repo": "Cohere-Labs-Community/CulturalRiddles",
+  "commit": "046609446b0b54fe12c757df32265c19929c7a79",
+  "python": "3.12",
+  "setup": [
+    "pip install uv",
+    "uv sync --frozen"
+  ],
+  "run": "rm -f data/derived/claims/claims.json && uv run --frozen python -m analysis.run_all && uv run --frozen python -c \"import json; print('bestmodelaccuracy', json.load(open('data/derived/claims/claims.json'))['bestmodelaccuracy']['value'])\"",
+  "parse": "bestmodelaccuracy ([0-9.]+)",
+  "claim": {
+    "location": "Figure 6 / Section 5.2 and Introduction: 'Gemini 3.1 Pro Preview leads at 79.4%'",
+    "metric": "overall accuracy (%) of best model, human + LLM-jury scoring",
+    "reported": 79.4,
+    "tol_abs": 0.05,
+    "tol_rel": 0.001,
+    "notes": "Deterministic re-scoring from released recorded responses, human annotations and judge verdicts (no API calls, no R refit needed per README). claims.json is deleted first so the printed value must come from the regenerated file."
+  },
+  "timeout_min": 20,
+  "triage_notes": "README: 'Reproduce the paper: uv run --frozen python -m analysis.run_all' works offline with no API key; all data in-repo. Model evaluations themselves needed paid APIs, but the paper's reported aggregates are regenerated from released recorded responses."
+}

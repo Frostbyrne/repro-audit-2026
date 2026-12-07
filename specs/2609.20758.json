@@ -1,0 +1,25 @@
+{
+  "id": "2609.20758",
+  "repo": "sho-kawano/disagg-ai-eval",
+  "commit": "16082bc7a41af11db30b0ea8de07ea8986f26151",
+  "python": "3.12",
+  "setup": [
+    "sudo apt-get update && sudo apt-get install -y r-base r-base-dev libcurl4-openssl-dev libssl-dev libxml2-dev",
+    "Rscript -e 'install.packages(\"renv\", repos=\"https://cloud.r-project.org\"); renv::activate(); renv::restore(prompt = FALSE)'",
+    "pip install -r requirements.txt",
+    "cd data/prism && curl -L -o prism_utterances.parquet https://huggingface.co/api/datasets/HannahRoseKirk/prism-alignment/parquet/utterances/train/0.parquet && curl -L -o prism_survey.parquet https://huggingface.co/api/datasets/HannahRoseKirk/prism-alignment/parquet/survey/train/0.parquet",
+    "cd code && python prism/ingest.py && Rscript prism/ingest.R"
+  ],
+  "run": "cd code && Rscript paper_single_sample.R",
+  "parse": "pps_full\\s+([0-9.]+)\\s",
+  "claim": {
+    "location": "Table 3, row 'PP-S (judge + content)', column 'DB-CV score'",
+    "metric": "population-weighted debiased cross-validation score on the RMSE scale for the selected candidate on one 10% PRISM sample (replicate 1, seed 101)",
+    "reported": 1.09,
+    "tol_abs": 0.02,
+    "tol_rel": 0.0,
+    "notes": "paper_single_sample.R default seed 101 'matches the first replication of paper_selection.R' (Table 3 is replicate 1 at 10%). The script prints a data.frame whose row for pps_full starts with the DB-CV score (3 decimals); the paper rounds to 2. Interval width 5.59 is the next column. details.md notes a Nov 2026 CV fold-weight correction for uneven folds whose effect on the shipped tables was not regenerated, so small drift is possible. MCMC is seeded; R version from apt may differ from pinned 4.5.1."
+  },
+  "timeout_min": 25,
+  "triage_notes": "R-based replication repo; judge scores shipped so no API needed. PRISM parquet files are public (no auth) HF downloads, well under 2 GB. Full 100-replicate simulations (Tables 2,4-9) are too heavy, but paper_single_sample.R produces Table 3 from one sample with seeded MCMC (2000 draws + 1000 burn-in, K=5 CV over 7 candidates) and should fit in ~20 min on 4 cores. Main risk: renv restore compile time and R version mismatch with apt's r-base."
+}

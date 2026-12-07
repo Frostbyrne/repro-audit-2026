@@ -1,0 +1,22 @@
+{
+  "id": "2611.29798",
+  "repo": "ArgoHA/radiogalaxynet-dfine-vs-galdino",
+  "commit": "84e8135b52ec446c123acf7944306fea83fa20aa",
+  "python": "3.12",
+  "setup": [
+    "pip install pycocotools numpy==2.1.1",
+    "python data/download.py"
+  ],
+  "run": "python score.py data/RadioGalaxyNET/annotations/test.json predictions/dfine_s_torch_640_test.json.gz --quiet",
+  "parse": "bbox\\s+([0-9]+\\.[0-9])",
+  "claim": {
+    "location": "Data/code availability section: 'The D-FINE-seg S and M weights (the seed-42 runs of Table 1; test box / host AP: S 67.2 / 70.4, M 68.0 / 71.1)'",
+    "metric": "Box AP (COCO AP@[.5:.95], %, Gal-DINO evaluation protocol) of D-FINE-seg S seed-42 PyTorch predictions on the RadioGalaxyNET test split (420 images)",
+    "reported": 67.2,
+    "tol_abs": 0.06,
+    "tol_rel": 0.001,
+    "notes": "Deterministic pycocotools scoring of bundled predictions (predictions/dfine_s_torch_640_test.json.gz) against the downloaded test annotations. score.py prints a summary table with a 'bbox' row (AP AP50 AP75 APS APM APL, one decimal); with --quiet the pycocotools printout is suppressed so the only 'bbox' match is the summary row. verify.py in the repo expects 67.21 box / 70.45 keypoint AP for this file. Secondary: keypoints row AP should be ~70.4/70.5 (paper says 70.4; verify.py 70.45)."
+  },
+  "timeout_min": 15,
+  "triage_notes": "Training needs GPU (~40 GPU h), but the repo bundles the D-FINE-seg S and Gal-DINO prediction files and states scoring runs on CPU needing only test annotations + pycocotools. Dataset (~270 MB) is auto-downloaded from CSIRO DAP (public, CC BY-NC-SA) by data/download.py. Setup installs only scorer deps instead of the full uv env (which pins torch/TensorRT), consistent with verify.py's docstring 'Needs only the test annotations and pycocotools, no GPU and no model'."
+}

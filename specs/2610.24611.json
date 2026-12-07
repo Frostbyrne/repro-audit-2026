@@ -1,0 +1,24 @@
+{
+  "id": "2610.24611",
+  "repo": "wanyichen06/HSPR",
+  "commit": "733a84424f60969c3af563c1961c64f80dea5c04",
+  "python": "3.11",
+  "setup": [
+    "pip install -r requirements.txt",
+    "curl -sL -o data.zip https://media.githubusercontent.com/media/DeepSoftwareAnalytics/PTA-IRT/b38263b72f3c4a52fcc8fe478e1eae385ba423a6/data.zip",
+    "unzip -q data.zip -d data",
+    "test -f data/swe_lite_summary/matrix.csv"
+  ],
+  "run": "python run_hspr.py --data-root data --benchmark lite --workers 4 --output outputs/hspr_lite.json && python -c \"import json; d=json.load(open('outputs/hspr_lite.json')); s=d['benchmarks']['lite']['summary']['hspr']['30']; print('n_targets', s['n_targets'], 'n_seeds', s['n_seeds']); print('LITE_MAXERR_PP', 100*s['metrics']['max_absolute_error']['mean']); print('LITE_MAE_PP', 100*s['metrics']['score_mae']['mean'])\"",
+  "parse": "LITE_MAE_PP\\s+([0-9.eE+-]+)",
+  "claim": {
+    "location": "Table 1, row 'HSPR (ours)', column SWE-bench Lite MAE (10% budget)",
+    "metric": "MAE of recovered full-benchmark score, percentage points, pooled over held-out targets, averaged over query seeds 0-4",
+    "reported": 1.927,
+    "tol_abs": 0.0,
+    "tol_rel": 0.02,
+    "notes": "run_hspr.py writes a JSON on a 0-1 scale; README says multiply by 100 for pp. The python -c suffix only reads the runner's own pooled_summary output (key '30' = 10% of the 300-task Lite bank). Data is the PTA-IRT data.zip (133 MB, Git LFS) at the README-specified commit. README warns refit numerical paths can vary across environments, hence 2% tolerance rather than deterministic. Same run also prints MaxErr (paper 5.683)."
+  },
+  "timeout_min": 25,
+  "triage_notes": "CPU-only NumPy/SciPy replay of recorded SWE-bench outcomes; no API. Paper Appendix G: Lite = 175 runs at ~6.2 s median each (~18 CPU-min), parallelised over 4 folds with --workers 4. Source fitting time not included in that figure, so timeout set to max."
+}

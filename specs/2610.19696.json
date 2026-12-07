@@ -1,0 +1,21 @@
+{
+ "id": "2610.19696",
+ "repo": "LiXin97/SYNC",
+ "commit": "36f884c45b02b2961c47e1a7821b886672469bd6",
+ "python": "3.11",
+ "setup": [
+  "pip install numpy matplotlib"
+ ],
+ "run": "python scripts/build_latest_views.py --out _audit_out && grep '^Qwen3.5-2B' _audit_out/tables/latest_main.tex",
+ "parse": "Qwen3\\.5-2B & 2B & \\\\textbf\\{(\\d+\\.\\d+)\\}",
+ "claim": {
+  "location": "Table 1 (tab:latest_main, 'A fixed interface carries to new senders and receivers'; numbered Table 55 in the arXiv HTML), row Qwen3.5-2B, column Gemma-4 sender / Internal",
+  "metric": "four-answer success (%) on 572 confirmation scenes",
+  "reported": 81.2,
+  "tol_abs": 0.05,
+  "tol_rel": 0.001,
+  "notes": "T3: regenerates the LaTeX table from the in-repo analysis outputs (artifacts/latest0924/...). README: 'Checking the tables needs only numpy and matplotlib' and 'python scripts/build_latest_views.py --check' regenerates Tables 1-3; --out writes the regenerated table to a scratch dir instead of overwriting paper/tables. Model runs need a GPU and are not re-executed."
+ },
+ "timeout_min": 10,
+ "triage_notes": "Experiments use 2B-32B LLMs on GPU; the README's CPU-only check rebuilds the paper tables from committed analysis JSONs in a few minutes. Script imports only stdlib + numpy/matplotlib."
+}

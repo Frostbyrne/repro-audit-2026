@@ -1,0 +1,21 @@
+{
+  "id": "2609.37040",
+  "repo": "federicotorrielli/nla-token-selector",
+  "commit": "3511a02e8cc5df9295f2e13feca088f79f2b0748",
+  "python": "3.13",
+  "setup": [
+    "pip install numpy polars scipy pyarrow scikit-learn"
+  ],
+  "run": "python token_analysis/signal_eval.py --datasets opi --pool all && grep -m1 '^| `peak_ratio`' token_analysis/signal_eval/signal_eval.md",
+  "parse": "\\| `peak_ratio` \\| activation \\| ([0-9.]+)",
+  "claim": {
+    "location": "Table 2 (Pooled AUROC of every signal against the on-task label), row peak_ratio, column OpenPromptInjection q7",
+    "metric": "pooled AUROC",
+    "reported": 0.239,
+    "tol_abs": 0.0005,
+    "tol_rel": 0.001,
+    "notes": "Deterministic point estimate (exact tie-aware AUROC) computed from the released paper_results/bridge/all_opi_q7.parquet; only bootstrap CIs are stochastic (seed 0). Reported to 3 decimals, hence tol_abs 0.0005. The md file is pre-existing in the repo; the grep only runs if signal_eval.py exits 0 and rewrote it."
+  },
+  "timeout_min": 20,
+  "triage_notes": "Headline NLA runs need 7B-70B models on GPU, but the repo ships per-token signal + judge-label parquets and token_analysis/signal_eval.py ('No GPU, no model, no judge, no network') regenerates Table 2. uv sync would pull sglang/CUDA torch, so setup installs only the packages signal_eval.py imports (numpy, polars, scipy, pyarrow; sklearn for budget_eval import). Restricted to --datasets opi (~25 MB parquets) to stay in time budget."
+}

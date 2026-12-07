@@ -1,0 +1,19 @@
+{
+  "id": "2611.17440",
+  "repo": "SWE-rebench/trajectory-analyzer",
+  "commit": "ee056f18d778ab3f0c664a65db64b292fe7edf5d",
+  "python": "3.11",
+  "setup": [],
+  "run": "python3 multilingual_pipeline.py all --output outputs/multilingual --cache .cache/multilingual",
+  "parse": "\\n    \"top1\": ([0-9.]+)",
+  "claim": {
+    "location": "Table 5 (exact deployed-stack retrieval), row 'Full behavioral profile', column Multilingual (16 stacks) Top-1; Appendix C.3",
+    "metric": "Cross-language retrieval Top-1 accuracy over 320 directional queries (fraction)",
+    "reported": 0.903,
+    "tol_abs": 0.0006,
+    "tol_rel": 0.001,
+    "notes": "Paper reports 90.3% (Top-3 98.8%). Pipeline prints summary JSON with sort_keys/indent=2; the regex targets the 4-space-indented 'top1' key inside 'primary' (scenario entries are indented 6 spaces). Expected 289/320 = 0.903125. Deterministic given pinned dataset revision."
+  },
+  "timeout_min": 25,
+  "triage_notes": "Multilingual pipeline is stdlib-only and downloads ~80 compressed JSONL shards (<0.5 GB total in dataset) from the public pinned HF dataset ibragim-bad/swe_rebench_07_2026_trajectories. The Python-panel dataset is private (gated) and not used here. Paper says multilingual retrieval runs <20 min; extraction of 8,880 trajectories plus 2000 bootstrap / 10000 permutation draws should fit in ~25 min on 4 cores but is the main risk."
+}

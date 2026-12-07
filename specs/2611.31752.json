@@ -1,0 +1,19 @@
+{
+  "id": "2611.31752",
+  "repo": "setloop-io/Separating-Measurement-Failures-from-Defence-Failures-in-Split-Language-Model-Privacy",
+  "commit": "1f62ed9a524111f69fda206486ac896b6ae28f02",
+  "python": "3.11",
+  "setup": [],
+  "run": "python3 analysis/recompute.py && python3 -c \"import csv; r=[x for x in csv.DictReader(open('data/r1_cells.csv')) if x['cell']=='span-6'][0]; print('SPAN6_UTILITY_MEAN', r['utility_mean'])\"",
+  "parse": "SPAN6_UTILITY_MEAN ([-0-9.eE+]+)",
+  "claim": {
+    "location": "Results / case studies text (19-cell trilemma exploration, span-6 boundary example); also README item 3",
+    "metric": "span-6 mean utility (held-out loss increase) delta over 4 training seeds, nats",
+    "reported": 0.0999705344,
+    "tol_abs": 1e-09,
+    "tol_rel": 0.001,
+    "notes": "Deterministic stdlib recomputation from archived per-seed losses in reproduction/trilemma-campaign/.../exploratory_analysis.json. The script writes the unrounded value to data/r1_cells.csv (stdout only prints margins), so a one-line csv read surfaces it. Paper also reports upper 95% Student-t bound 0.1195024415 nats (utility_upper column)."
+  },
+  "timeout_min": 5,
+  "triage_notes": "Retrospective secondary-reanalysis paper; README says recompute.py is Python standard library only, recomputes 1,522 consistency checks and verifies 122 SHA-256 pinned in-repo inputs. No training, no GPU, no downloads. T3 (recompute-from-records) style candidate, analogous to precedent 2610.27861."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "2609.24797",
+  "repo": "OpenEuroLLM/ComplexKDA",
+  "commit": "8ebf36f0d68a881f3f43093f77966928fdad3397",
+  "python": "3.11",
+  "setup": [
+    "pip install numpy scipy matplotlib pyyaml"
+  ],
+  "run": "python lm_scaling/scaling_holdout.py --specs isolated --reps 0 --no-tables --out /tmp/ckda_holdout_out",
+  "parse": "ckda-shipped-lowrank\\s+[0-9.]+\\s+[0-9.]+\\s+([+-][0-9.]+)",
+  "claim": {
+    "location": "Appendix H.2, Table 11, row CKDA, column 'E per model' (held-out error at 1.7B/50BT)",
+    "metric": "held-out prediction error of the per-architecture (isolated) scaling-law fit at 1.7B/50BT (predicted minus measured validation loss, nats)",
+    "reported": 0.0007,
+    "tol_abs": 0.0003,
+    "tol_rel": 0.0,
+    "notes": "Point fit only (--reps 0 skips the bootstrap intervals, which do not affect the point error). Uses the committed 180-cell ladder harvest/megatron_ladder.tsv; default --starts 600 multi-start optimisation, as in the paper. Measured value for CKDA is 2.1061. Paper rounds to 4 decimals; tol_abs covers rounding and optimizer multi-start variation."
+  },
+  "timeout_min": 20,
+  "triage_notes": "Headline LM training needs a cluster; the scaling-law fits (Tables 9-11) are regenerated on CPU from committed measurements via lm_scaling/scaling_holdout.py (the script README/reproduce_tables.sh state 'no cluster, no GPU, no downloads'; docstring says '--reps 0 # no intervals, minutes'). Parser targets the per-arm report line '<arm> <measured> <predicted> <error> ...' for arm key ckda-shipped-lowrank."
+}

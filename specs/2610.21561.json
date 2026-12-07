@@ -1,0 +1,19 @@
+{
+  "id": "2610.21561",
+  "repo": "idiap/dialfork",
+  "commit": "9b4ab4344cfdb0a97bd36b88c6805c65521ebd8b",
+  "python": "3.11",
+  "setup": [],
+  "run": "python -m annotool.analyze --db annotool/data/dialfork_human_study.sqlite",
+  "parse": "\\| onset turn \\| \\d+ \\| \\+?(-?[0-9.]+) \\|",
+  "claim": {
+    "location": "Section 4 (human study), RQ3 localization / Appendix N.7 Agreement: 'Annotators also agree closely with one another on the onset (Krippendorff's alpha = 0.84)'",
+    "metric": "Krippendorff's alpha (interval) of the annotated onset turn on multiply-judged conversations",
+    "reported": 0.84,
+    "tol_abs": 0.005,
+    "tol_rel": 0.001,
+    "notes": "docs/reproducing.md 'The human study': 'python -m annotool.analyze --db annotool/data/dialfork_human_study.sqlite  # every number, RQ1-RQ4'. analyze.py prints a markdown report including '| onset turn | <n> | %+.3f |' in the Krippendorff-alpha table. Deterministic computation over the in-repo SQLite of released judgments; paper rounds to 2 decimals so tol_abs 0.005."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Tier T2 (analysis from raw in-repo data). annotool/ and evaluate.py are stdlib-only per requirements.txt comment; no dataset download needed for the human-study analysis (also reads in-repo predictions/task2/*.csv.gz for the secondary metric correlation). Main benchmark methods need GPU encoders / Ollama LLMs. Alternatives: RQ2 91% confirmation, RQ3 67% exact onset."
+}

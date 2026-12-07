@@ -1,0 +1,23 @@
+{
+  "id": "2609.28470",
+  "repo": "Handshake-AI-Research/studentbench",
+  "commit": "a3c0e638a6a9d76c42cdcb633781f2a392aefa3e",
+  "python": "3.12",
+  "setup": [
+    "sudo apt-get update && sudo apt-get install -y libcairo2 python3-dev libffi-dev",
+    "python -m pip install -e \".[render]\"",
+    "python download_data.py --output data"
+  ],
+  "run": "python reproduce.py --data data --output results --only learning primary_equivalence && python -c \"import json; r=json.load(open('results/analysis/primary_equivalence/results.json'))['models']['adjusted_combined']; print('estimate_pp=%.6f p_tost_025=%.6f' % (r['estimate_pp'], r['margins'][1]['p_tost']))\"",
+  "parse": "estimate_pp=(-?[0-9.]+)",
+  "claim": {
+    "location": "Section 3 text and Appendix Table (original data column): 'The combined AI - human difference was -0.58 percentage points (90% CI [-2.18, 1.03])', TOST p = .015",
+    "metric": "adjusted pooled AI minus human learning-gain difference (percentage points), combined sections",
+    "reported": -0.58,
+    "tol_abs": 0.006,
+    "tol_rel": 0.001,
+    "notes": "Deterministic OLS + CR2 computation from the pinned HF dataset revision (~750 MB) and in-repo aggregate CR2 moments. Paper rounds to 2 decimals; tol_abs covers rounding. Secondary value printed: TOST p at +/-0.25 SD margin, paper p=.015 (repo expected 0.01520). The trailing python -c only reads the JSON written by the README's own reproduce.py stage and prints it."
+  },
+  "timeout_min": 20,
+  "triage_notes": "Human-subject study of AI vs human tutors; all analyses are CPU statistics on a public CC-BY dataset (no API keys). README: 'reproduce.py --only learning primary_equivalence' runs the pooled-equivalence analysis; results written to results/analysis/primary_equivalence/results.json. Full reproduce run with figures may be longer, so only the two stages are run."
+}

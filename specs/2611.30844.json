@@ -1,0 +1,22 @@
+{
+  "id": "2611.30844",
+  "repo": "OneBoxCream/DyLoMo-DiT",
+  "commit": "4cecebb9e147a08139247a359461988c448e63ee",
+  "python": "3.12",
+  "setup": [
+    "pip install \"torch>=2.5.1,<2.12\" --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -r requirements.txt"
+  ],
+  "run": "python tools/count_gmac.py --config configs/dylomo_dit_xl.json",
+  "parse": "sampling steps \\([0-9.]+ passes\\): ([0-9.]+)",
+  "claim": {
+    "location": "Table 2, XL tier, row DyLoMo-DiT-XL, column GMAC",
+    "metric": "GMAC per forward pass (mean over 250 sampling steps)",
+    "reported": 117.8,
+    "tol_abs": 0.05,
+    "tol_rel": 0.001,
+    "notes": "Deterministic operator-level MAC count on a zero-weight model; no checkpoint needed. Script self-checks against 117.8 and raises (no number printed) if it disagrees. Weak claim (compute accounting, not FID) but the only CPU-feasible reported number."
+  },
+  "timeout_min": 20,
+  "triage_notes": "FID/GenEval need GPU sampling of 50k images; only the compute-accounting tool (README 'Compute Accounting', tools/count_gmac.py) is CPU-feasible."
+}

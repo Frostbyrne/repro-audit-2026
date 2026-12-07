@@ -1,0 +1,24 @@
+{
+  "id": "2609.37402",
+  "repo": "LAMDA-Model-Reuse/SaveRouter",
+  "commit": "250b7ef35a741c598aaf1bb264930d1e0bfd1a61",
+  "python": "3.12",
+  "setup": [
+    "python3 -m venv .venv",
+    ".venv/bin/python -m pip install -U pip",
+    ".venv/bin/python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu",
+    "bash scripts/setup.sh"
+  ],
+  "run": "bash scripts/reproduce.sh routerbench",
+  "parse": "\"Max\":\\s*([0-9.]+)",
+  "claim": {
+    "location": "Table 1, RouterBench block, row SaveRouter, column P_s",
+    "metric": "P_s (maximum routed quality)",
+    "reported": 0.8084,
+    "tol_abs": 0.001,
+    "tol_rel": 0.0,
+    "notes": "Paper reports 4 decimals; repo reference 0.8084081411 with internal quality_atol 5e-4. Pipeline: downloads routerbench_raw.pkl (~1.2 GB, pinned HF revision), MiniLM-L6 embeddings on CPU, seed 42, K=4. Also printed: CR (paper 0.6810), SA-BEP (42.6K), SA-CR@1M (0.6946). If --verify fails the script exits non-zero AFTER printing the summary JSON, so parse still works."
+  },
+  "timeout_min": 25,
+  "triage_notes": "Sparse-supervision LLM router; all LLM outcomes are precomputed in RouterBench, so no API/GPU. Chose RouterBench (smallest download besides Mixinstruct whose train file is 1.4 GB; MMR-Bench needs images/CLIP). Main risk: CPU MiniLM encoding of ~36k prompts and pandas pivot of the 1.2 GB pickle within 16 GB RAM; README states CPU is supported."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "2610.27861",
+  "repo": "HaochengWang23/RoboCasa-Shift",
+  "commit": "f6cf988bb5a80aac7c0ba7b24cff32fb793d3ec1",
+  "python": "3.11",
+  "setup": [
+    "python -m pip install -e '.[analysis]'"
+  ],
+  "run": "python -m robocasa_shift.scripts.analyze_formal_results --records-dir data/formal_evaluation --output-dir results/reanalysis && cat results/reanalysis/tables/paired_degradation.csv",
+  "parse": "__macro_task_average__,sensor_corruption,L3,blur_L3,\\d+,,,([-0-9.eE]+)",
+  "claim": {
+    "location": "Table III (paired outcome transitions), Gaussian Blur L3 row, Delta SR column; also Section IV-B text and Appendix Table VIII",
+    "metric": "Macro paired Delta SR (clean SR - shifted SR, averaged equally across 4 tasks), GR00T N1.5, Gaussian blur L3",
+    "reported": 0.738,
+    "tol_abs": 0.0006,
+    "tol_rel": 0.001,
+    "notes": "Deterministic aggregation of the in-repo sanitized formal episode records (data/formal_evaluation, 1,040 rollouts). The script writes 0.7375 unrounded; paper rounds to 0.738, so tol_abs 0.0006 covers rounding. The point estimate does not depend on bootstrap; CIs are seeded."
+  },
+  "timeout_min": 15,
+  "triage_notes": "README/docs/INSTALLATION.md state the analysis path needs no GPU, simulator, weights or RoboCasa assets; deps are numpy, PyYAML, pandas, matplotlib, scipy. New policy rollouts need GR00T + CUDA and are out of scope; this spec only re-derives paper numbers from the released rollout records. The cat is appended only to surface the CSV value on stdout (script prints only the output dir)."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "2611.08136",
+  "repo": "ideal-lab-sejong/PRISM_T",
+  "commit": "f6f940f8b2cf23c6d67b7ca6c1e74eeefe7f9fbc",
+  "python": "3.11",
+  "setup": [
+    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -r requirements.txt",
+    "python datasets/download_data.py"
+  ],
+  "run": "python scripts/run_prism_t.py",
+  "parse": "=== Overall \\(mean over \\d+ datasets\\):\\s+AUROC=([0-9.]+)",
+  "claim": {
+    "location": "Table XII (ablation, width 512* / depth 1* / LeakyReLU* = main config) and Table III row PRISM-T (86.4); abstract: mean AUROC 86.4%",
+    "metric": "Mean AUROC (%) over 47 ADBench Classical datasets, each averaged over seeds 0-4",
+    "reported": 86.40,
+    "tol_abs": 0.1,
+    "tol_rel": 0.001,
+    "notes": "Script defaults (width 512, 1 layer, leaky, ibn, seeds 0-4) are the adopted main config per README. Fixed seeds for split and random weights -> near-deterministic; tol_abs 0.1 allows for per-dataset rounding to 2 decimals and BLAS float differences. Download script must fetch all 47 datasets (check 'Done: 47/47 available'); a partial download would change the mean over fewer datasets (the printed 'mean over N datasets' should be 47)."
+  },
+  "timeout_min": 25,
+  "triage_notes": "Untrained random-feature network + Mahalanobis scoring; no training. Data (~hundreds MB of ADBench .npz) auto-downloaded from GitHub raw. Largest datasets (donors, census, http, celeba, cover, skin) need only a 512-wide forward pass and 512x512 covariance on CPU, so 47x5 runs should finish in minutes."
+}

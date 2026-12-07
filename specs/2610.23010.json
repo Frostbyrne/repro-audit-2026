@@ -1,0 +1,21 @@
+{
+  "id": "2610.23010",
+  "repo": "PyyWill/good-symbols",
+  "commit": "982f6752f0ef6449d3101875fc7a4e2222c5664e",
+  "python": "3.11",
+  "setup": [
+    "pip install -e ."
+  ],
+  "run": "python -m good_symbols.pwa run --task hook --controller symbol-guided --seeds 0:16",
+  "parse": "hook symbol-guided: (\\d+)/\\d+ successful",
+  "claim": {
+    "location": "Table 1, row 'Ours', column Hook SR",
+    "metric": "success count over 16 seeded episodes (paper reports success rate 1.00 = 16/16)",
+    "reported": 16,
+    "tol_abs": 1,
+    "tol_rel": 0.0,
+    "notes": "Paper SR values are multiples of 1/16 (0.94=15/16), consistent with README's --seeds 0:16. Paper text says 64 episodes (8 seeds) per entry, a minor inconsistency. MILP/LP solved by HiGHS via SciPy; hook is a pymunk 2D task with no Isaac/GPU dependency (launch() is a no-op). tol_abs 1 allows one episode of solver-timing-dependent difference."
+  },
+  "timeout_min": 25,
+  "triage_notes": "PWA code released (neural-network systems pending). Hook symbol-guided controller uses released data/hook/symbol_graph.json and demonstrations; cmr-tu only needed for the cpr command, IsaacLab only for block/cuboid/pen. max_steps=60 per episode, CPU-only HiGHS. Runtime not stated; budgeted 25 min."
+}

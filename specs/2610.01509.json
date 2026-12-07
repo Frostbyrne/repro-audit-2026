@@ -1,0 +1,21 @@
+{
+  "id": "2610.01509",
+  "repo": "changdaeoh/sharpening-tax",
+  "commit": "789ae06c82728dc40f4f80e855d0f972eff1e5c6",
+  "python": "3.11",
+  "setup": [
+    "pip install -r requirements.txt"
+  ],
+  "run": "python -c \"from sharpening_tax.metrics import Pair; from sharpening_tax.outcomes import load_table; cells = load_table('data/outcomes_42cells.csv.gz'); tax = Pair(cells['webshop', 'gemma-4-31B', 'base'], cells['webshop', 'gemma-4-31B', 'rl']).tax([128]); print('TAX_S=%.6f' % tax[128]['tax_S']); print('TAX_A=%.6f' % tax[128]['tax_A'])\"",
+  "parse": "TAX_A=(-?[0-9.]+)",
+  "claim": {
+    "location": "Table 5, row WebShop / Gemma 4 31B, column Tax_A",
+    "metric": "Raw Sharpening Tax Tax_A(128)",
+    "reported": 4.49,
+    "tol_abs": 0.005,
+    "tol_rel": 0.001,
+    "notes": "Deterministic computation from released per-task success counts (data/outcomes_42cells.csv.gz); README snippet prints '4.49 0.036'. Paper reports Tax_S = +0.036 for the same cell. Bootstrap only affects CIs, not the point estimate."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Rollouts require serving 14 LLM pairs (GPU), but the released outcome table lets the Sharpening Tax metrics be recomputed on CPU with numpy. Run is the README's Python snippet with labeled prints."
+}

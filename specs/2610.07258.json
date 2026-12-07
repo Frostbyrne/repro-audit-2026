@@ -1,0 +1,21 @@
+{
+  "id": "2610.07258",
+  "repo": "sangaraju1988/Lineage-Aware-Memory",
+  "commit": "8c03e1648c4373850062460adce5148ec4ea2e4b",
+  "python": "3.11",
+  "setup": [
+    "pip install -r requirements.txt"
+  ],
+  "run": "python simulate.py",
+  "parse": "naive\\s+([0-9.]+) \\+/- ",
+  "claim": {
+    "location": "Table VI, Synthetic (5-table) schema, Leak rate (%), Naive column (30 seeds, mean +/- std); also abstract '18.8-25.5% cross-department leakage'",
+    "metric": "naive content-gated shared memory cross-department leak rate (%), mean over 30 seeds",
+    "reported": 18.8,
+    "tol_abs": 0.05,
+    "tol_rel": 0.001,
+    "notes": "simulate.py first prints the seed=42 single-run table (no '+/-'), then the 30-seed sweep table with 'naive  <leak_mean> +/- <sd> ...'; the regex only matches the sweep line. Deterministic (Python random, seeds 0-29); printed with 1 decimal, so tol_abs 0.05 covers rounding. Repo sweep_summary.csv has leak_mean 18.8."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Core simulation is pure-stdlib Python (README: 'All experiments are deterministic (seeded)'), runs in seconds. requirements.txt pins matplotlib/numpy/scipy/pandas/seaborn/amu-governance, none needed for simulate.py; install kept per README. Alternate checks: lineage_aware reuse 82.6, TPC-H naive leak 25.5 via tpch_experiment.py."
+}

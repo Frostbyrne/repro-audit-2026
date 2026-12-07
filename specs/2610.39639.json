@@ -1,0 +1,19 @@
+{
+  "id": "2610.39639",
+  "repo": "leduckhai/BedBench",
+  "commit": "626c988339acb04a1ecb920e48d8ea84a87fa691",
+  "python": "3.11",
+  "setup": [],
+  "run": "cd human && python compute_accuracy.py",
+  "parse": "mean over tasks:\\s*([0-9.]+)",
+  "claim": {
+    "location": "Table 2 (Main results on BedBench), row 'Human baseline', column Avg.",
+    "metric": "Human accuracy (%) averaged over the 13 tasks (30 participants, one item per task)",
+    "reported": 70.0,
+    "tol_abs": 0.051,
+    "tol_rel": 0.0,
+    "notes": "Deterministic recount of the released per-participant verdicts in human/human_baseline_responses.csv; stdlib only. The same output also prints per-task accuracies (e.g. T5 93.3 with Wilson CI [78.7, 98.2], Table 3). tol_abs covers 1-decimal rounding."
+  },
+  "timeout_min": 5,
+  "triage_notes": "VLM evaluations (12 open-weight models up to 27-31B, 4 frontier APIs) need GPU serving or paid APIs; probing needs encoder features/GPU. human/README.md states 'python compute_accuracy.py reproduces the Human row of the main results table'. This audits the aggregation of released human verdicts, not model inference."
+}

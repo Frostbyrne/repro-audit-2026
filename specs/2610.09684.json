@@ -1,0 +1,22 @@
+{
+  "id": "2610.09684",
+  "repo": "WangXinglin/PersonTTS",
+  "commit": "39cbc6ecc411a8a3389841705dfa97adb35e9f74",
+  "python": "3.11",
+  "setup": [
+    "python -m pip install --upgrade pip",
+    "pip install -r requirements.txt"
+  ],
+  "run": "python scripts/evaluate_heldout.py run --campaign baselines_aime_20 --all-profiles --policy-type parallel_probe --dataset AIME_26 --split heldout --config config/experiment_aime.json --profiles profiles/pilot_aime_20/profiles.json --workers 8 --seed-count 1000",
+  "parse": "\"utility\":\\s*([0-9.eE+-]+)",
+  "claim": {
+    "location": "Main results table (JSR, %), row ParallelProbeSR, column AIME26 (Held-out) / Target",
+    "metric": "joint satisfaction rate (fraction; paper reports percent)",
+    "reported": 0.0935,
+    "tol_abs": 0.0001,
+    "tol_rel": 0.001,
+    "notes": "Paper reports 9.35 (%) over the 20 target profiles on held-out AIME26; script prints summary JSON with 'utility' as a fraction, so reported is 9.35/100. Evaluation is a deterministic offline replay over in-repo cached rollouts (README: bit-identical across runs). tol_abs covers 2-decimal rounding of the percent. Setup follows README (pip install -r requirements.txt); claude-agent-sdk is installed because evaluate_heldout imports discovery.profile_campaign transitively, but no API key is used."
+  },
+  "timeout_min": 25,
+  "triage_notes": "README 'Reproducing without an API key' section: baselines (asc/esc/parallel_probe) are scored directly from the archive with pure CPU replay. ASC/ESC targets are 0.00 in the paper so the parallel_probe arm is chosen as the discriminative number. 20 profiles x 30 problems x 1000 seeds replay episodes; runtime on 4 vCPU uncertain but replay is pure Python over cached rollouts. Discovered-controller (PersonTTS) rows need Anthropic API and are out of scope."
+}

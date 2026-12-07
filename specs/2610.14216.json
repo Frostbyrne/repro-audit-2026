@@ -1,0 +1,19 @@
+{
+ "id": "2610.14216",
+ "repo": "samugit83/cortex",
+ "commit": "2af9eb7607eabbedb47daa6aef4a1cce6ef18aab",
+ "python": "3.12",
+ "setup": [],
+ "run": "rm -f lab/reports/data/scorecard.json && lab/reports/analysis/run.sh && python3 -c \"import json; print('H1 estimate: ' + [c['estimate'] for c in json.load(open('lab/reports/data/scorecard.json')) if c['id']=='H1'][0])\"",
+ "parse": "H1 estimate: ([+-]?\\d+\\.\\d+) points",
+ "claim": {
+  "location": "Abstract/Section 5.1 (H1) and held-out results table (A, B, C, E together): evolved vs none, holdout, complete-case set",
+  "metric": "paired difference in pass rate (percentage points)",
+  "reported": 55.0,
+  "tol_abs": 0.05,
+  "tol_rel": 0.001,
+  "notes": "T3: re-aggregation of the shipped rollout records in lab/reports/data/ (Level 1 of lab/reports/REPRODUCE.md, offline, ~2 min). The paired mean is deterministic (the bootstrap only affects the CI). The original rollouts require Claude Code + paid Anthropic API and are not re-run. The shipped scorecard.json is deleted first so a stale file cannot satisfy the parse; rebuild.py writes it before the tables."
+ },
+ "timeout_min": 15,
+ "triage_notes": "Headline experiment needs Claude Code (paid API); README/REPRODUCE.md Level 1 'lab/reports/analysis/run.sh' rebuilds every number offline from in-repo JSONL rows on Python 3.12 (venv with numpy/scipy/matplotlib/statsmodels/pandas). H1 estimate '+55.0 points' is in the scorecard it writes."
+}

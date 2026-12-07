@@ -1,0 +1,19 @@
+{
+  "id": "2610.10808",
+  "repo": "MENGZHEGENG/audio-video-text-conflicts",
+  "commit": "23c4a3466d4f1de13d3573ebf114cd1f1b0a0966",
+  "python": "3.11",
+  "setup": ["python -m pip install -e '.[dev,mosei]'"],
+  "run": "mkdir -p runs/identifiability/cue && for seed in $(seq 101 124); do python scripts/run_identifiability_simulation.py --seed \"$seed\" --samples 400000 --oracle-headroom 0.20 --budget 0.50 --candidate-costs 0,0 --cue-strengths 0,0.2,0.4,0.6,0.8,1.0 --output \"runs/identifiability/cue/seed-${seed}.json\"; done && python scripts/aggregate_identifiability.py --input-dir runs/identifiability/cue --expected-seeds \"$(seq -s, 101 124)\" --output runs/identifiability/cue_aggregate.json",
+  "parse": "\"cue_minus_random_mean\": (-?[0-9.]+(?:[eE][-+]?[0-9]+)?)",
+  "claim": {
+    "location": "Section 6.7 / Appendix A.3, first (no-cost) controlled pre-query value study, perfect cue (cue strength 1.0)",
+    "metric": "cue-minus-random mean gain at exact 0.50 request rate, mean over 24 seeds (101-124)",
+    "reported": 0.099953,
+    "tol_abs": 0.0,
+    "tol_rel": 0.001,
+    "notes": "Run is the README's 'Controlled pre-query value diagnostics' no-cost cue family verbatim. Aggregator prints JSON with sort_keys; results keyed by cue strength strings, so the last 'cue_minus_random_mean' match is strength '1.0'. Seeded numpy simulation, so deterministic; per-seed runner outputs do not contain this key. Other checkable values in the same output: 0.000019 at strength 0.0, 0.039848 at 0.4 (not parsed)."
+  },
+  "timeout_min": 20,
+  "triage_notes": "Synthetic numpy-only simulator (24 seeds x 6 cue strengths x 400k samples). Main pip deps are numpy (+h5py/sklearn for mosei extra per README). Should run in a few minutes on CPU. Other paper results (MOSEI, CREMA-D, Perception Test) need external/gated data or GPU and were not chosen."
+}

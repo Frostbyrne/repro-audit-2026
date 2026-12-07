@@ -1,0 +1,21 @@
+{
+  "id": "2610.38293",
+  "repo": "JadeXu16/epsbench",
+  "commit": "bbf988108b59e240b7f045867ffdca54515e5b25",
+  "python": "3.11",
+  "setup": [
+    "pip install numpy pandas"
+  ],
+  "run": "python stage_3_eval/main_tables.py",
+  "parse": "\\| Opus 4\\.6 \\| (\\d+\\.\\d{3}) \\| ",
+  "claim": {
+    "location": "Table 1, row 'Opus 4.6', column 'PDE (%)'",
+    "metric": "median price-deflated EPS forecast error (percent), instance PDE = median over 3 runs, 149 firm-quarters",
+    "reported": 0.113,
+    "tol_abs": 0.0005,
+    "tol_rel": 0.001,
+    "notes": "Deterministic recomputation from released forecast records (stage_4_experiments/) and data/prices.csv. The model's median PDE column does not need the non-distributed IBES consensus file; without data/consensus.csv the consensus-dependent columns print n/a. Regex requires a 3-decimal number in the 2nd column so it matches only the Table 1 row (Table 2-4 rows for Opus 4.6 start with integers or 'NNN/NNN'; pairwise rows start with a sign). Printed with 3 decimals."
+  },
+  "timeout_min": 10,
+  "triage_notes": "README: 'Requirements: Python 3.10+ with numpy, pandas. Table 1 ... python stage_3_eval/main_tables.py' run from repo root. Script is pure stdlib/CSV/JSON over in-repo records; runs in seconds. Committed stage_3_eval/output_main_tables.md shows Opus 4.6 median PDE 0.113, matching paper Table 1."
+}

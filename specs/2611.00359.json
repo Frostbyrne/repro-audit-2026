@@ -1,0 +1,21 @@
+{
+  "id": "2611.00359",
+  "repo": "zwang-devv/humanizer-fact-audit",
+  "commit": "b92fc42c49f82c8db9df1a72f31e515c74905f42",
+  "python": "3.11",
+  "setup": [
+    "pip install -r requirements.txt"
+  ],
+  "run": "python reproduce_tables.py",
+  "parse": "Jev \\(decision model\\)\\s+[0-9.]+ \\[[^\\]]*\\]\\s+([0-9.]+)",
+  "claim": {
+    "location": "Table 2, row 'Jev (decision model)', column 'AUROC, rewrite' (also abstract and Section 4.3)",
+    "metric": "AUROC, human originals vs 12B rewrites (92 federal passages, 368 rewrites)",
+    "reported": 0.864,
+    "tol_abs": 0.0005,
+    "tol_rel": 0.001,
+    "notes": "Deterministic recomputation from released per-item detector scores in data/detection_scores.csv; reproduce_tables.py prints Table 2 with 3 decimals. The parse takes the point estimate after the draft AUROC and its CI. Other checkable values in the same output: draft AUROC 0.943, CI [0.827, 0.902] (bootstrap with fixed seed 20261025), H2a Spearman rho -0.46."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Repo ships per-item results and a numpy-only script (README: 'python reproduce_tables.py  # needs numpy only') that recomputes Tables 1 and 2. Requirements also pull spaCy + en_core_web_sm wheel (small) for factalign.py, not needed by the run. Detector scores themselves (Jev, Binoculars with falcon-7b, etc.) are not regenerated; this checks the analysis layer only."
+}

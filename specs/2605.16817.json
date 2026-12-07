@@ -1,0 +1,25 @@
+{
+  "id": "2605.16817",
+  "repo": "yifeipet/AFP_GIC",
+  "commit": "ccf9e637a66a7d90b730abf9cc7eabfd5fa88e37",
+  "python": "3.9",
+  "setup": [
+    "pip install torch==2.1.0 torchvision==0.16.0 --index-url https://download.pytorch.org/whl/cpu",
+    "python -m pip install -r public_release/requirements.txt",
+    "python -m pip install huggingface_hub",
+    "mkdir -p checkpoint/afp_gic_release/model && python -c \"from huggingface_hub import hf_hub_download; hf_hub_download(repo_id='yifeipet/AFP-GIC', filename='afp_gic_release.pth.tar', local_dir='checkpoint/afp_gic_release/model')\"",
+    "mkdir -p datasets/kodak && for i in $(seq -w 1 24); do wget -q -O datasets/kodak/kodim$i.png http://r0k.us/graphics/kodak/kodak/kodim$i.png; done && ls datasets/kodak | wc -l"
+  ],
+  "run": "python public_release/test.py -d cpu --dataset kodak --qualities 0",
+  "parse": "done elapsed=[0-9.]+ min bpp=([0-9.]+)",
+  "claim": {
+    "location": "Appendix A, Table XII (Kodak), AFP-GIC (Ours), first operating point, bpp column (also metrics/afp_gic_paper_values.csv kodak q0)",
+    "metric": "mean actual bits per pixel on the 24 Kodak images at quality index 0",
+    "reported": 0.0516,
+    "tol_abs": 0.0005,
+    "tol_rel": 0.01,
+    "notes": "Paper value is rounded to 4 decimals (unrounded 0.0515679 in metrics/afp_gic_operating_points.csv). Bitrate is computed from the actual entropy-coded bitstream; CPU vs GPU float differences in the hyperprior may cause tiny deviations, hence tol slightly above the deterministic default. PSNR (25.133) is also printed but the in-loop PSNR path may differ from the paper's saved-reconstruction protocol per README, so bpp is used."
+  },
+  "timeout_min": 25,
+  "triage_notes": "Released checkpoint on Hugging Face (README-documented hf_hub_download), Kodak images (24 PNGs) fetched from the README-linked r0k.us source into datasets/kodak/. test.py accepts -d cpu. ~120M-param model on 24 images of 768x512 plus calc_metrics (FID/LPIPS/DISTS weights download) should fit in ~20 min on 4 CPU cores, but runtime is the main risk. AdaCode prior is bundled in the checkpoint (config ckpt_path is empty)."
+}

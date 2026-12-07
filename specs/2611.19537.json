@@ -1,0 +1,21 @@
+{
+ "id": "2611.19537",
+ "repo": "vicgalle/craftax-program-policies",
+ "commit": "6ae61ea54eb5b495bc7aab564e39ba04dc96994d",
+ "python": "3.11",
+ "setup": [
+  "pip install numpy matplotlib"
+ ],
+ "run": "python3 compiler/report.py",
+ "parse": "\"shared_success\":\\s*([0-9.]+)",
+ "claim": {
+  "location": "Table 3, row 'Shared compiler', column 'Success' (also Sec. Goal Generalization text and README)",
+  "metric": "held-out goal-program task completion rate of the shared goal compilers (mean of five searches), as a fraction",
+  "reported": 0.713,
+  "tol_abs": 5e-05,
+  "tol_rel": 0.001,
+  "notes": "Paper reports 71.30%; report.py prints success_rate as a fraction. report.py recomputes Table 3 from the retained held-out per-trial rows (compiler/results/rows) without re-simulating episodes; deterministic aggregation. The full re-simulation (compiler/evaluate_study.py test, 12,672 episodes) and the 2,048-world policy eval (~16 min on 5 Apple-silicon workers) were judged too heavy for 4 vCPU in 20 min."
+ },
+ "timeout_min": 15,
+ "triage_notes": "Repo tested only on macOS; report.py needs only numpy+matplotlib. Number is an analysis of archived episode rows, not a fresh simulation."
+}

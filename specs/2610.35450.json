@@ -1,0 +1,21 @@
+{
+  "id": "2610.35450",
+  "repo": "ce-dric/OBB-PBD",
+  "commit": "63a33229216e62c969c8824a0371ada3b9f5846d",
+  "python": "3.11",
+  "setup": [
+    "pip install -e \".[dev]\""
+  ],
+  "run": "python scripts/seed_tables.py",
+  "parse": "s2 \\{'OBB': ([0-9.]+)",
+  "claim": {
+    "location": "Table 6 (per-seed results), OBB-PBD seed 2, rotIoU",
+    "metric": "mean rotated IoU on the complete AVVG test split (6139 records), OBB-PBD seed 2",
+    "reported": 0.3062,
+    "tol_abs": 0.00005,
+    "tol_rel": 0.001,
+    "notes": "README 'Reproducing the tables without a GPU': 'python scripts/seed_tables.py' (Tables 2-3, A2-A3). Script prints per seed: \"s2 {'OBB': <rotIoU mean rounded to 4>, 'ENVELOPE': ..., 'HBBPBD': ...} {...steps...}\". Seed 1 (0.3124) is asserted inside the script, so seed 2 is used as the independent check. Deterministic mean over stored per-record IoUs."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Tier T3 (re-aggregation of released per-record predictions in experiments/). Re-running the model requires LocateAnything-3B on GPU and RefGeo images. Dependencies: numpy, Pillow, shapely."
+}

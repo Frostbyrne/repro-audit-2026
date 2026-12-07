@@ -1,0 +1,24 @@
+{
+  "id": "2609.11063",
+  "repo": "dariopicozzi/llm-geometry",
+  "commit": "32efecbe2720bc8b4d2328eb65c642ce83b9d1a3",
+  "python": "3.12",
+  "setup": [
+    "pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -r experiment_release/cyclic_relational/requirements.txt",
+    "python experiment_release/cyclic_relational/runner.py check",
+    "hf download EleutherAI/pythia-410m --revision 9879c9b5f8bea9051dcb0e68dff21493d67e9d4f"
+  ],
+  "run": "python experiment_release/cyclic_relational/runner.py static --output results_static_weekdays --device cpu --threads 1 && python -c \"import json; print('rot_angle', json.load(open('results_static_weekdays/result.json'))['result']['L12']['rot_angle'])\"",
+  "parse": "rot_angle\\s+([0-9.]+)",
+  "claim": {
+    "location": "Methods/SI 'Cyclic concepts and relation-induced probability displacements' (Extended Data 10): weekday rotation angle",
+    "metric": "rotation angle (radians) of the fitted advance-one-day isometry for weekdays steered at layer 12 of Pythia-410M",
+    "reported": 0.902,
+    "tol_abs": 0.003,
+    "tol_rel": 0.0,
+    "notes": "Paper: 'weekdays 0.902 vs 2*pi/7 = 0.898'. The runner writes result.json only (stdout prints just a completion line), so the run command reads result['L12']['rot_angle'] back from the JSON the runner wrote. README warns CPU vs CUDA kernels need not reproduce identical historical digits; paper rounds to 3 decimals."
+  },
+  "timeout_min": 20,
+  "triage_notes": "Large multi-experiment repo (50 components); most need multi-B models or GPU. The cyclic_relational 'static' procedure uses non-deduplicated Pythia-410M (~0.9 GB, public) at layer 12 on a single prompt with 7 CG-based steering solves; README documents '--device cpu --threads 1'. Reported number appears in paper body text. CPU torch installed first so requirements' torch==2.7.1 pin is satisfied without CUDA wheels."
+}

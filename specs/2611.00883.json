@@ -1,0 +1,21 @@
+{
+  "id": "2611.00883",
+  "repo": "George-Ling3/BestRand",
+  "commit": "bed4eaad90ab561e65d999b51cb94f7fcac0a60d",
+  "python": "3.10",
+  "setup": [
+    "python -m pip install -r requirements.txt"
+  ],
+  "run": "python run.py --preset paper --benchmarks arc-challenge --output results/arc_paper && cat results/arc_paper/summary.md",
+  "parse": "\\| BestRand \\| 2% \\| ([0-9.]+) \\|",
+  "claim": {
+    "location": "Appendix E.3, Table 16, ARC-Challenge, BestRand row, 2% column",
+    "metric": "Mean absolute error (percentage points) of full-benchmark score estimate over 20 held-out test models, mean over 10,000 seeds",
+    "reported": 6.25,
+    "tol_abs": 0.006,
+    "tol_rel": 0.001,
+    "notes": "Seeds 0-9999 with fixed SeedSequence streams, so the computation is deterministic; repo's results/reference/per_benchmark.csv gives 6.246117 for this cell. Paper rounds to 2 decimals, so tol_abs covers rounding. summary.md for a single-benchmark run reports that benchmark's mean MAE per retention ratio."
+  },
+  "timeout_min": 25,
+  "triage_notes": "CPU-only NumPy/SciPy experiment with all score matrices bundled in-repo (~86 MiB). Full paper preset over all 12 benchmarks at 10k seeds is likely hours, so the run restricts to one benchmark (ARC-Challenge, N=1172) via the README-documented --benchmarks flag with the paper preset (10,000 seeds); estimated ~60k BestRand+Random evaluations at a few ms each (~5-10 min). scipy==1.10.1 pin requires Python 3.10 (README says 3.10)."
+}

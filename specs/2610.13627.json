@@ -1,0 +1,21 @@
+{
+  "id": "2610.13627",
+  "repo": "nat-nischw/AMLworld-Compact",
+  "commit": "e5a9eb528b13761a6a2aa1a8c77975b3ba82d3a1",
+  "python": "3.11",
+  "setup": [
+    "python -m pip install -e \".[hub]\""
+  ],
+  "run": "python -m amlc.selftest HI-Small",
+  "parse": "P/R/F1 = [\\d.]+ / [\\d.]+ / ([\\d.]+)",
+  "claim": {
+    "location": "Section 5 / Table (DT routing) row 'ML Ensemble' HI-Small, also Appendix D.6 text 'pooled F1 of 68.1% on HI-Small'",
+    "metric": "HT-weighted detection F1 (%) of the released two-booster supervised ensemble on HI-Small at threshold 0.80",
+    "reported": 68.1,
+    "tol_abs": 0.06,
+    "tol_rel": 0.001,
+    "notes": "Deterministic scoring of released ensemble probabilities with HT weights; data auto-downloaded from public HF dataset typhoon-ai/AMLworldCompactEval (small parquet/arrays). Paper rounds to one decimal; selftest EXPECTED value is 68.0708."
+  },
+  "timeout_min": 10,
+  "triage_notes": "README quick-start says dataset was private, but HF API shows typhoon-ai/AMLworldCompactEval is now public and not gated. LLM experiments need vLLM GPUs; this spec only checks the supervised-ensemble reference number."
+}

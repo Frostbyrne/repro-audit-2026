@@ -1,0 +1,25 @@
+{
+  "id": "2611.30488",
+  "repo": "morninghut/ic-dataset-audit",
+  "commit": "187e4018f6e71d7cb50a22d46081523eed507e3a",
+  "python": "3.11",
+  "setup": [
+    "pip install -r requirements.txt",
+    "pip install -U huggingface_hub",
+    "hf download hutmorning/ic-dataset-audit per_sample_scores.tar --repo-type dataset --local-dir .",
+    "tar -xf per_sample_scores.tar",
+    "python setup_data.py"
+  ],
+  "run": "python reproduce.py analysis --only leakage_deneb && python -c \"import json; print('DENEB_polaris_all', json.load(open('runs/metrics/leakage_deneb.json'))['benchmarks']['polaris_test']['all']['released-pairclean']['mean'])\"",
+  "parse": "DENEB_polaris_all (-?[0-9.]+(?:[eE][-+]?[0-9]+)?)",
+  "claim": {
+    "location": "Appendix table of retraining contrasts: DENEB, Nebula training set, Polaris test, all samples (26,122), column 'released - dedup.'; also README Key Finding 2 ('DENEB gains less than one point overall (+0.55)')",
+    "metric": "100 x Kendall tau difference (released minus deduplicated training), mean over 3 seeds",
+    "reported": 0.55,
+    "tol_abs": 0.006,
+    "tol_rel": 0.001,
+    "notes": "Recomputed from released per-sample scores (HF per_sample_scores.tar, ~120 MB) plus human score columns fetched by setup_data.py (~190 MB). Fixed bootstrap seeds; shipped JSON mean is 0.54695. reproduce.py also prints 'ok/DIFFER leakage_deneb ... largest difference' versus the shipped file."
+  },
+  "timeout_min": 25,
+  "triage_notes": "README 'Reproduce the Paper' path; analysis steps run single-threaded (OMP=1); authors report non-groups/pairwise steps take 1-25 min on their machine, leakage_deneb expected to be a few minutes. The python -c line only reads the JSON written by the step."
+}

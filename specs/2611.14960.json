@@ -1,0 +1,19 @@
+{
+  "id": "2611.14960",
+  "repo": "musacim/termination-lag",
+  "commit": "40a5b65aabf02063cd7a940a82bdee10fdbc91e6",
+  "python": "3.11",
+  "setup": [],
+  "run": "python scripts/reproduce_table.py",
+  "parse": "Qwen3-Coder-30B-A3B\\s+SWE-bench Verified\\s+\\d+\\s+[\\d.]+\\s+[\\d.]+\\s+[\\d.]+\\s+([\\d.]+)",
+  "claim": {
+    "location": "Table 1, Qwen3-Coder, SWE-bench Verified column, TL row (also Section 4.2 text: median termination lag 16 steps)",
+    "metric": "median termination lag (steps) over solved runs, TL = S - F",
+    "reported": 16,
+    "tol_abs": 0,
+    "tol_rel": 0.001,
+    "notes": "Deterministic recomputation (stdlib only) from in-repo results/per_task/qwen3coder_verified.json. Regex targets the Qwen3-Coder Verified OpenHands row (the mini-SWE-agent row has ', mini-SWE-agent' in the model column and does not match). Columns: tasks, solved%, TTFCP, S, TL, NTL%."
+  },
+  "timeout_min": 5,
+  "triage_notes": "Analysis paper over released per-step grading data; agent runs themselves need GPUs/containers, but README provides scripts/reproduce_table.py (no dependencies) that recomputes Table 1 medians from committed JSON."
+}

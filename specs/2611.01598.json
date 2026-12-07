@@ -1,0 +1,21 @@
+{
+  "id": "2611.01598",
+  "repo": "elixpo/qfabric",
+  "commit": "0df25caf082ae858f3cf8d4dea97a78b882c86b0",
+  "python": "3.11",
+  "setup": [
+    "python3 -m pip install -e ."
+  ],
+  "run": "rm -f paper/generated/stage12-metrics.tex && python3 scripts/generate-stage12-assets.py && cat paper/generated/stage12-metrics.tex",
+  "parse": "\\\\newcommand\\{\\\\StageTwelveIdleRtAddP\\}\\{([\\d.]+)\\}",
+  "claim": {
+    "location": "Section VII-B (RQ2: Matched-load per-call comparison), text: 'At idle, an MCU addition takes 18.81 ms at p95 against 0.075 ms in Linux'",
+    "metric": "p95 per-call latency (ms) of MCU add at idle, ordinary caller",
+    "reported": 18.81,
+    "tol_abs": 0.0,
+    "tol_rel": 0.001,
+    "notes": "Re-analysis of in-repo Stage 12 hardware traces (data/processed/stage12/stage12-kernels-01) via the paper Makefile's 'assets' step (scripts/generate-stage12-assets.py, stdlib only). Deterministic percentile; does not re-run the Arduino UNO Q hardware campaign. Committed generated file is removed first so the value must be regenerated."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Systems/embedded paper; hardware experiments cannot be rerun without Arduino UNO Q, but paper numbers are regenerated from committed processed traces. Related macros: StageTwelveIdleLinuxAddP 0.075, StageTwelveIdleRatio 251."
+}

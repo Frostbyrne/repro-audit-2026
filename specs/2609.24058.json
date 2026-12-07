@@ -1,0 +1,24 @@
+{
+  "id": "2609.24058",
+  "repo": "YesianRohn/ScriptMoE",
+  "commit": "5dde99867aaee6b4af3e75a3020b225eab17ac53",
+  "python": "3.11",
+  "setup": [
+    "git lfs install --local && git lfs pull --include 'E2EOCR/model.safetensors,CC-OCR-MLT/tsv/Korean_150.tsv'",
+    "pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -r E2EOCR/requirements.txt",
+    "pip install \"paddleocr>=3.7.0\" paddlepaddle tabulate"
+  ],
+  "run": "python run_cc_ocr_mlt.py --det ppv5 --det_thresh 0.0 --rec_thresh 0.7 --languages Korean --use_gpu false",
+  "parse": "exp_name\\(macro_f1_score_[^\\n]*\\n[^\\n]*\\n\\|\\s*ppv5_d0_r0\\.7\\s*\\|\\s*([0-9.]+)",
+  "claim": {
+    "location": "Table 3 (End-to-end OCR on CC-OCR multilingual task), row 'PP-OCRv5 Det + ScriptMoE', column 'Korean'",
+    "metric": "CC-OCR multi_lan_ocr F1 score (%) on Korean (150 images, character-level)",
+    "reported": 92.33,
+    "tol_abs": 0.5,
+    "tol_rel": 0.02,
+    "notes": "README's paper-reproduction command for CC-OCR-MLT is 'python run_cc_ocr_mlt.py --det ppv5 --det_thresh 0.0 --rec_thresh 0.7'; restricted here to --languages Korean (a README-documented flag) to fit the CPU budget, with --use_gpu false. The vendored CC-OCR evaluator prints one pipe table per metric (macro_recall, macro_precision, macro_f1_score, micro_recall, micro_precision, mirco_f1_score); the parse targets the macro_f1_score table's Korean column (assumed to be the official CC-OCR F1). If the paper used micro F1 instead, the mirco_f1_score table is the secondary check. Inference is deterministic but PaddleOCR detector version and CPU vs GPU numerics may shift detections slightly, hence 0.5 pp absolute tolerance."
+  },
+  "timeout_min": 25,
+  "triage_notes": "Recognizer weights (191 MB) and CC-OCR-MLT TSVs (~90 MB each, base64 images) are in-repo via Git LFS; requires git-lfs on the runner. PP-OCRv5 server detector weights auto-download via paddleocr. TextMuSS-Bench (Table 2, 82.06 avg) needs HF dataset download and eval scripts are placeholders ('xxx.py'), so the CC-OCR Korean subset is chosen. Runtime risk: PP-OCRv5 server det + ScriptMoE AR decoding on 150 images on 4-core CPU estimated ~10-25 min; timeout set to 25."
+}

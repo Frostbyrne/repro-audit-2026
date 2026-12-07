@@ -1,0 +1,21 @@
+{
+  "id": "2611.05791",
+  "repo": "mohanji/flyhash-agent-memory",
+  "commit": "326468fd652570adb866d8eba5e710c1cd3a5266",
+  "python": "3.10",
+  "setup": [
+    "pip install -r requirements.txt"
+  ],
+  "run": "cd src && python agent_memory_realistic_benchmark.py --seeds 10",
+  "parse": "(?m)^\\s*64 \\|\\s+([0-9.]+)\\+/-",
+  "claim": {
+    "location": "Table 10 (Section 4.7, labeled agent-memory benchmark), row k=64, column FlyHash mAP (labeled)",
+    "metric": "mean Average Precision against constructed relevance labels, mean over 10 seeds",
+    "reported": 0.324,
+    "tol_abs": 0.012,
+    "tol_rel": 0.0,
+    "notes": "Paper reports 0.324 +/- 0.012 (std over 10 seeds). Seeded (FlyHash/SimHash seeds 0-9, SVD random_state 0), so should be near-deterministic; tolerance set to reported seed std. Script prints '      64 |          0.324+/-0.012 | ...'. REPRODUCING.md maps tab:realistic-benchmark to this exact command."
+  },
+  "timeout_min": 20,
+  "triage_notes": "Pure numpy/sklearn on an in-repo synthetic dataset (6000 memories, 150 queries, generated deterministically). reproduce.sh quick runs this with 2 seeds in ~1 min, so 10 seeds should take a few minutes on CPU. No downloads needed."
+}

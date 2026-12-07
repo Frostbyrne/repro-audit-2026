@@ -1,0 +1,22 @@
+{
+  "id": "2610.36915",
+  "repo": "Parv17k/decision-models-conflict-typing",
+  "commit": "c5dc2cb8b12a7be45f55715d9c3ee3cdec7ad379",
+  "python": "3.11",
+  "setup": [
+    "pip install -e \".[dev,plot]\"",
+    "bash scripts/download_data.sh"
+  ],
+  "run": "dmconflict evaluate --split test",
+  "parse": "\\| d1-ultra flat \\| ([0-9.]+) \\[",
+  "claim": {
+    "location": "Table 2 (main comparison), row 'Liquid d1 Ultra' (decision models, flat question), column 'Accuracy'",
+    "metric": "Conflict-type classification accuracy on CONFLICTS test split (n=406), as a fraction",
+    "reported": 0.670,
+    "tol_abs": 0.0005,
+    "tol_rel": 0.001,
+    "notes": "Paper reports 67.0% (printed by the code as 0.670). This is an offline re-scoring of the released model outputs in runs/ (no API calls), so the point estimate is deterministic. Same output also contains Gemini 2.5 Flash paper_llm 0.613 (paper 61.3%) and Gemini 3.8 Flash paper_llm_low 0.700 (paper 70.0%)."
+  },
+  "timeout_min": 10,
+  "triage_notes": "README section 'Reproduce the numbers without any API call' (uv venv replaced by pip install -e). Data: CONFLICTS jsonl downloaded from Google's GitHub with sha256 check (script uses `shasum`, which needs perl installed). Re-running the hosted models needs a paid AI Gateway key and is not part of this spec."
+}

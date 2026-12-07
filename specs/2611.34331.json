@@ -1,0 +1,22 @@
+{
+  "id": "2611.34331",
+  "repo": "a1bhinav/puzzling-bench",
+  "commit": "9a89d04bef4f77bc190e4214267de3c973df60ee",
+  "python": "3.11",
+  "setup": [
+    "pip install -U huggingface_hub",
+    "hf download puzzling-bench/puzzling-bench --repo-type dataset --local-dir data/hf --exclude \"images/*\""
+  ],
+  "run": "python3 scripts/results_table.py data/hf/results/pilot255/gpt-6.1-sol.judged.locked_ref.opus48.jsonl",
+  "parse": "\\s\\d+\\s+\\d+\\s+\\d+\\.\\d\\s+(\\d+\\.\\d)\\s+\\d+\\.\\d\\s+\\d+\\.\\d\\s+\\d+\\s+[\\d,]+[ \\t]*(?:\\n|$)",
+  "claim": {
+    "location": "Table 4 (Pilot-255 results), row GPT-6.1 Sol, Opus 4.8 judge column; also Section 5.1 text 'GPT-6.1 Sol leads at 74.8%'",
+    "metric": "Accuracy (%) over non-errored rows, tier1+judge, Opus 4.8 judge, Pilot-255",
+    "reported": 74.8,
+    "tol_abs": 0.05,
+    "tol_rel": 0.001,
+    "notes": "Deterministic recomputation from released per-row judged results (HF dataset, ~0.24 GB without images, not gated); no model/API calls. results_table.py prints a fixed-width row: file model effort judge n 'api err' 'tier1 %' 'tier1+judge %' 'no-ans %' 'judge used %' 'judge err' 'compl. tokens'; regex captures the tier1+judge % column. Other Table 4 rows (e.g. claude-opus-5.5 66.1, claude-opus-4-8 62.9, claude-haiku-4-5 28.3) can be secondary checks using the corresponding files."
+  },
+  "timeout_min": 15,
+  "triage_notes": "README 'Reproduce the tables and figures' states every number is computed from the released per-row results with stdlib-only scripts; Table 4 command is 'python3 scripts/results_table.py $R/pilot255/*.judged.locked_ref.opus48.jsonl' (here restricted to one file for unambiguous parsing). HF dataset is not gated. Headline new-model evaluation needs paid APIs, but this table number is CPU-recomputable."
+}

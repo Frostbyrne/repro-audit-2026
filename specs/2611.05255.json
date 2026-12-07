@@ -1,0 +1,22 @@
+{
+  "id": "2611.05255",
+  "repo": "akhadangi/deepmem",
+  "commit": "08cbfbd9dd581cdcfb604a546677b7ec07dc6a35",
+  "python": "3.11",
+  "setup": [
+    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -e \".[data,test]\""
+  ],
+  "run": "python -m deepmem.checks --config configs/paper_r2.json --test params --device cpu",
+  "parse": "\"parameters\":\\s*(\\d+)",
+  "claim": {
+    "location": "Section on experimental setup / architecture description (text): 'The architecture has 100,158,582 trainable parameters, including 69,280 in the bottleneck refinement module.'",
+    "metric": "Number of trainable parameters of the paper reference DeepMem architecture (configs/paper_r2.json)",
+    "reported": 100158582,
+    "tol_abs": 0,
+    "tol_rel": 0.001,
+    "notes": "Deterministic architecture count; README states expected output 'parameters: 100158582', 'bottleneck_parameters: 69280'. checks.py prints JSON {\"parameters\": ..., \"bottleneck_parameters\": ...}. The headline BPB results (1.0134 on FineWeb-Edu) require 50k steps on 4xV100 and no checkpoint is released, so they are not reproducible on CPU."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Only CPU-reproducible number is the deterministic parameter count (precedent: parameter-count claims accepted in this audit). Training/BPB results need multi-GPU training; no released weights."
+}

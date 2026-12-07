@@ -1,0 +1,22 @@
+{
+  "id": "2609.23087",
+  "repo": "Optima-CityU/neural-spectral-capacity",
+  "commit": "7f003cbfc650a69b4456d85602357f4d115c3d69",
+  "python": "3.11",
+  "setup": [
+    "pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -r requirements.txt"
+  ],
+  "run": "export PYTHONPATH=nsc:ranking:search/txl:search/autoformer:pruning_lonas:appendix && python appendix/ablation_mp_convergence.py && python -c \"import json,numpy as np; r=json.load(open('appendix/mp_convergence.json')); print('OVERALL_D128=%.6e' % np.mean([x['rel_error'] for x in r if x['d']==128]))\"",
+  "parse": "OVERALL_D128=([0-9.eE+-]+)",
+  "claim": {
+    "location": "Appendix G.1, Table 18, row min(m,n)=128, column 'overall'",
+    "metric": "relative error |psi_MP - psi_W| / |psi_W|, averaged over 3 aspect ratios x 3 init conventions",
+    "reported": 0.0013,
+    "tol_abs": 0.00005,
+    "tol_rel": 0.04,
+    "notes": "Table 18 reports 1.3e-03 (2 significant figures). Script seeds numpy (np.random.seed(42)) and writes per-(gamma,d,init) rel_error to appendix/mp_convergence.json; the trailing python -c only averages the 9 entries at d=128 as described in the Table 18 caption ('averaged over all three initialization conventions'; overall = mean over gammas). Tolerance covers 2-sig-fig rounding."
+  },
+  "timeout_min": 25,
+  "triage_notes": "Only CPU-feasible, data-free experiment in the repo: Marchenko-Pastur finite-size convergence ablation (numpy SVDs up to 4096x16384 with K=3; estimated ~5-12 min on 4 cores). All main ranking/search/pruning results need external benchmark JSONs (FlexiBERT, GPT-2, NATS), ImageNet, or LLaMA-7B that are not included or auto-downloaded. requirements.txt pulls torch/transformers/timm though the script only needs numpy/scipy/matplotlib."
+}

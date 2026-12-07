@@ -1,0 +1,19 @@
+{
+  "id": "2609.35347",
+  "repo": "LiXin97/DN-MOPD",
+  "commit": "7a973203a765f6d54ec6e5457debd5015f90b667",
+  "python": "3.12",
+  "setup": ["pip install numpy"],
+  "run": "python -m eval.compare q35_2b_s_mdnorm q35_2b_s_route --cap 16384",
+  "parse": "cap 16384\\s+total\\s+([+-]?\\d+\\.\\d+)",
+  "claim": {
+    "location": "Main results (Fig. 1c / contrast table): Qwen3.5-2B, DN-MOPD minus MOPD (label routing), 16K cap, six-benchmark Total; also README Quick start expected output",
+    "metric": "Gain in six-benchmark average accuracy, percentage points",
+    "reported": 2.36,
+    "tol_abs": 0.01,
+    "tol_rel": 0.001,
+    "notes": "Recomputed deterministically from released per-question evaluation records in reproduce/data (in-repo, 38 MB). Point difference printed as +2.36; 95% CI [+1.58, +3.17]. Regex takes the 'total' row at cap 16384."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Training/eval of Qwen3.5 students needs GPUs, but the README documents a CPU recomputation of every paper number from committed per-question records (numpy only). This audits the aggregation/statistics code, not model generation."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "2610.41994",
+  "repo": "SpeedAI-Lab/DAMI",
+  "commit": "cbf91bd32387778e5f066be13ba64b2fbe941252",
+  "python": "3.12",
+  "setup": [],
+  "run": "python evaluate_ruler.py --rescore-reference --all --output-dir outputs/ruler-reference && python -c \"import csv; r=[x for x in csv.DictReader(open('outputs/ruler-reference/ruler_results.csv')) if x['architecture']=='gdn' and x['initialization']=='dami'][0]; print('GDN_DAMI_AVG=%.4f' % float(r['Avg.']))\"",
+  "parse": "GDN_DAMI_AVG=([0-9.]+)",
+  "claim": {
+    "location": "Table 2 (RULER-style NIAH answer-containment accuracy), row GDN +DAMI, column Avg.",
+    "metric": "Unweighted mean answer-containment accuracy (%) over 11 NIAH task/length settings",
+    "reported": 44.36,
+    "tol_abs": 0.006,
+    "tol_rel": 0.0,
+    "notes": "Deterministic rescoring of the 82,500 archived paper predictions in reference/ruler_predictions against the in-repo fixed samples (data/ruler); stdlib only, no model inference. Paper rounds to 2 decimals; tol_abs covers rounding. The evaluator also prints 'Saved 15 rows; N/165 cells match the original paper results.' and raises if any cell differs from the registry."
+  },
+  "timeout_min": 10,
+  "triage_notes": "README 'Recompute the original main table without models or a GPU' command verbatim; trailing python -c only reads the evaluator's output CSV. Model inference requires CUDA and private/permissioned HF weights, training needs 5B tokens on GPU. This audits the scoring of released predictions, not model inference."
+}

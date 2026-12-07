@@ -1,0 +1,23 @@
+{
+  "id": "2610.25159",
+  "repo": "Amir-Mohseni/Legal-Guidance-in-the-Wild",
+  "commit": "f2a513ece202d4697cef387292b648b024a3c16e",
+  "python": "3.11",
+  "setup": [
+    "pip install -r requirements.txt",
+    "pip install \"scikit-learn==1.9.0\" \"datasets>=3\" joblib jupyter nbconvert ipykernel",
+    "python -m ipykernel install --user --name python3"
+  ],
+  "run": "jupyter nbconvert --to notebook --execute --stdout --ExecutePreprocessor.timeout=1200 notebooks/train_tfidf.ipynb",
+  "parse": "\\d\\s+Guidance\\s+[0-9.]+\\s+([0-9.]+)\\s+0\\.84",
+  "claim": {
+    "location": "Table 4, 'Full conversation' block, row 'TF-IDF + logistic regression', column Macro-F1",
+    "metric": "Guidance-detection macro-F1 on the 200-conversation gold set",
+    "reported": 0.839,
+    "tol_abs": 0.0,
+    "tol_rel": 0.02,
+    "notes": "README: notebooks/train_tfidf.ipynb trains the TF-IDF cascade on the silver HF dev split (pinned revision) and scores it on the gold HF split (pinned revision); runs on CPU in a few minutes. The final cell displays a DataFrame (rounded to 3 dp) with columns evaluation, accuracy, macro_f1, paper_accuracy, paper_macro_f1; nbconvert --stdout emits the executed notebook JSON, and the regex captures the macro_f1 cell of the 'Guidance' row (identified by the paper_accuracy 0.840 that follows). Training is deterministic (liblinear, seed 42) apart from library-version drift."
+  },
+  "timeout_min": 20,
+  "triage_notes": "Ungated HF datasets (AmirMohseni/WildChat-Legal-Classification[-V3-Hierarchical]), ~2k conversations, classical TF-IDF + logistic regression on CPU. Notebook contains a %pip install cell, which runs under the ipykernel. scripts/evaluate_gold.py only re-scores frozen predictions, so the notebook was chosen as the genuine retraining reproduction."
+}

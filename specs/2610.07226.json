@@ -1,0 +1,22 @@
+{
+  "id": "2610.07226",
+  "repo": "TSUITUENYUE/MWRL",
+  "commit": "f87bfd755699c1b46094fbcb51aad29734d32994",
+  "python": "3.11",
+  "setup": [
+    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -e packages/mwrl -e packages/mwrl-maxsat"
+  ],
+  "run": "python -m mwrl_maxsat.vi",
+  "parse": "\"scalar_completeness\":\\s*([0-9.eE+-]+)",
+  "claim": {
+    "location": "Table 2 (Prime-implicant recovery with ground truth), planning references, Scalar VI row, antichain recall column",
+    "metric": "antichain recall of executed scalar (size-penalized, lambda=0.1) value iteration, averaged over the 8 MaxSAT formulas",
+    "reported": 0.06,
+    "tol_abs": 0.005,
+    "tol_rel": 0.001,
+    "notes": "Deterministic exact value iteration on the 8 seeded paper instances (rng 1000+i, 14 vars, 10 clauses). Paper rounds to 2 decimals, hence tol_abs 0.005. vi.py prints the aggregate JSON including scalar_completeness = mean(1/|M|). The same run also yields Minimal-witness VI recall 1.00 (mw_final_recall)."
+  },
+  "timeout_min": 25,
+  "triage_notes": "README installs via `uv sync --all-packages`; the spec uses pip editable installs of the two needed workspace packages (mwrl, mwrl-maxsat) with CPU torch, equivalent but avoiding uv's default CUDA torch. vi.py is the README/package-README-documented prerequisite of `python -m mwrl_maxsat.table` (which reads runs/maxsat_vi/executed_vi.json). The learned-policy rows (e.g. MWRL recall 0.67) come from table.py, which runs 112 training jobs with per-step Python rollouts and only seed 0 (paper averages 3 seeds), so it was judged likely >20 min on 4 cores and not seed-matched; the deterministic VI row was chosen instead. Lattice is 2^14 masks; minimal-witness VI over archives up to 2^20 is numpy-vectorized, expected a few minutes."
+}

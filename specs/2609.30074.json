@@ -1,0 +1,21 @@
+{
+  "id": "2609.30074",
+  "repo": "sarkar-dipankar/llm-evaluation-self-audit",
+  "commit": "687ee8a483c03369e50425e663027086b5e239af",
+  "python": "3.11",
+  "setup": [
+    "pip install -r requirements.txt"
+  ],
+  "run": "python scripts/merge_ir_stability.py && python scripts/stats_analysis.py --boot 10000 --seed 20260817",
+  "parse": "headline moves by ([0-9.]+) percentage points",
+  "claim": {
+    "location": "Section 5 / Appendix E (merge-precedence sensitivity); also Table of claims: 'headline moves 7.1 points'",
+    "metric": "change in study-wide headline (% perfectly stable cells) between paid-first and earliest-first merge rules, percentage points",
+    "reported": 7.1,
+    "tol_abs": 0.05,
+    "tol_rel": 0.001,
+    "notes": "Deterministic offline replay of saved model outputs. Same run also prints 9,583 usable bootstrap replicates and rank retention (gpt-oss:120b ~99%, qwen3-coder-next 86%) which could be secondary checks. VALIDATION.md confirms this command reproduces 7.1."
+  },
+  "timeout_min": 15,
+  "triage_notes": "Pure-Python analysis of checked-in CSVs; no API or GPU. Command and seed from VALIDATION.md / README. Rust tool build only needed for ir_correctness.py, not used here."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "2610.33732",
+  "repo": "securagenai/edge-rag-trust-mechanisms",
+  "commit": "0ffc7ab77671209627dd547ec3f04ed7431d3cce",
+  "python": "3.11",
+  "setup": [
+    "pip install numpy matplotlib"
+  ],
+  "run": "bash analysis/reproduce_all.sh",
+  "parse": "q3_k3 n \\d+ AUROC ([0-9.]+)",
+  "claim": {
+    "location": "Table 5, row Qwen2.5-3B k=3, column AUROC",
+    "metric": "AUROC of the NLI entailment verifier separating correct from incorrect answers",
+    "reported": 0.64,
+    "tol_abs": 0.005,
+    "tol_rel": 0.001,
+    "notes": "README section 1: 'bash analysis/reproduce_all.sh' regenerates all reported tables from released per-query outputs (requires numpy; matplotlib optional). analysis/analyze_v3b.py (Table 5) prints '<cfg> n <n> AUROC <round(auroc,3)> ...' per configuration. Deterministic AUROC; paper prints 2 decimals, released summary_v3b.json has 0.6371."
+  },
+  "timeout_min": 15,
+  "triage_notes": "Tier T3 (re-aggregation of logged Raspberry Pi outputs in data/). The hardware experiment itself needs a Raspberry Pi 5 + llama.cpp. Alternatives: gate AUROC vs out-of-corpus 0.97 / vs unanswerable 0.68 (analyze_v2.py, but printed only when matplotlib is installed)."
+}

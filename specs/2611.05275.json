@@ -1,0 +1,22 @@
+{
+  "id": "2611.05275",
+  "repo": "InfRec-Cardinal/route-anything",
+  "commit": "e137f3f83c4b62dc1b3ab885d030ccfec64f23e9",
+  "python": "3.11",
+  "setup": [
+    "python -m pip install -r requirements.txt",
+    "python scripts/download_data.py"
+  ],
+  "run": "python experiments/quality_floor/crb.py",
+  "parse": "refined_bernstein_eps0\\s+share dV>=-eps \\S+ r med\\s+([0-9.]+)",
+  "claim": {
+    "location": "Appendix C.2 (CodeRouterBench certification text); Section 5.1 / Table 5 'Certified, eps=0' row reports the rounded 19.4x",
+    "metric": "Median relative efficiency (eta/eta_B) over 200 unstratified probing halvings of the certified zero-loss router, empirical-Bernstein p-values on the mixture-refined path",
+    "reported": 19.38,
+    "tol_abs": 0.01,
+    "tol_rel": 0.001,
+    "notes": "Deterministic seeded replay (NSPLIT=200, NBOOT=1000 defaults). Script logs '  refined_bernstein_eps0 ... share dV>=-eps 1.000 r med  19.38 ...' in the Part 2 repeated-splits summary; archived reference/crb.json has r_median=19.3839. Same run also yields 15.17 (Hoeffding) and 18.83 (empirical Bernstein) and share_dV 1.000 (all 200 splits hold)."
+  },
+  "timeout_min": 15,
+  "triage_notes": "Public HF replay bundle Lance1573/route-anything-data (~160 MB, not gated). docs/validation.md reports ~39 s CPU runtime for the full code certification. Omni-modal results are private and not reproducible; this spec targets only the public CodeRouterBench certification."
+}

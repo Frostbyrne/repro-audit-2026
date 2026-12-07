@@ -1,0 +1,22 @@
+{
+  "id": "2610.05949",
+  "repo": "open-turba/turba-models",
+  "commit": "c4376f99587cb00d7ae9de92389914ecc29c1412",
+  "python": "3.11",
+  "setup": [
+    "pip install -e .",
+    "pip install turba-data catboost jupyter nbconvert ipykernel"
+  ],
+  "run": "cd notebooks && jupyter nbconvert --to notebook --execute esa_worldcereal_morocco_cereals_medium_model_training_and_evaluation.ipynb --output executed.ipynb --ExecutePreprocessor.timeout=-1 && python -c \"import pandas as pd; d=pd.read_csv('artifacts/best_models_summary.csv'); r=d[d.crop_name=='Barley (Rainfed)'].iloc[0]; print('MODEL', r.model_name); print('BARLEY_MAE', r.MAE)\"",
+  "parse": "BARLEY_MAE\\s+([0-9.eE+-]+)",
+  "claim": {
+    "location": "Table 2, row 'Barley (Rainfed)', column 'MAE (kg ha-1)'",
+    "metric": "Overall MAE (mean over N, P2O5, K2O targets) of selected LightGBM surrogate on deterministic 80/20 test split",
+    "reported": 0.040,
+    "tol_abs": 0.002,
+    "tol_rel": 0.05,
+    "notes": "README 'Reproducibility': the training/benchmark notebook reproduces the deterministic 80/20 benchmark from the registered turba-data snapshot (pip package, ~1.6 MB) and writes artifacts/best_models_summary.csv. Seed 42, fixed configs; LightGBM is deterministic but library-version differences may shift slightly. The python -c step only reads the CSV the notebook writes. Also check MODEL line equals LightGBM."
+  },
+  "timeout_min": 25,
+  "triage_notes": "Tabular classical ML (9 regressors x 5 crops, ~35k train rows max, 6 features). Heaviest parts are 500-tree RF/ExtraTrees/AdaBoost on 3 large crops; estimated ~10-15 min on 4 cores. Notebook's first cell runs '!pip install -q turba-data' itself."
+}

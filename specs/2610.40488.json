@@ -1,0 +1,19 @@
+{
+  "id": "2610.40488",
+  "repo": "ArtKanke/rTaste",
+  "commit": "641f2c6d23ce50da59f57e1bb36220cc98d38146",
+  "python": "3.12",
+  "setup": [],
+  "run": "python analysis/tables.py",
+  "parse": "4\\.6 RT minus SR, sound, valuable and new of five\\s+([+-]?\\d+\\.\\d+)",
+  "claim": {
+    "location": "Table 1, row 'RT minus SR', column 'Sound, valuable and new, of five' (also Section 4.6 text: '0.71 more of five on average ... 95% CI -0.10 to 1.52')",
+    "metric": "RT minus SR difference in mean number of sound, valuable and new MVEs out of five (mean over seed papers)",
+    "reported": 0.71,
+    "tol_abs": 0.005,
+    "tol_rel": 0.001,
+    "notes": "Deterministic standard-library analysis of the released data/ CSVs (README Quick start: 'python3.12 analysis/tables.py', no installs or API keys). Printed as '+0.71 [-0.10, 1.52]'; tol_abs covers 2-decimal rounding. Note this regenerates the paper's statistics from released LLM-agent outputs; it does not rerun the agents (which need paid APIs and GPUs)."
+  },
+  "timeout_min": 5,
+  "triage_notes": "Paper's study runs frontier LLM APIs + GPU executors, but all reported tables/numbers are derived from the in-repo dataset by analysis/tables.py, which reads data/ with the stdlib only and labels each number by section. Other checkable numbers in same output: '4.1 MVEs registered / delivered / sound / sound, valuable and new' (415 / ... / 369 / 194), '4.4 Brier, agent minus same model judge' (-0.006 [-0.021, 0.009])."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "2609.34970",
+  "repo": "WeiqiaoQUE/mechanistic-emergent-misalignment",
+  "commit": "c6492a0312fdc4506de717d6c9c7473b713c3bd6",
+  "python": "3.10",
+  "setup": [
+    "pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -r requirements.txt",
+    "pip install -e . --no-deps"
+  ],
+  "run": "python scripts/analyze_causal_effects.py --config configs/qwen7b_financial.json --answer-scores data/qwen7b_financial/ablation_answer_scores.jsonl --overwrite && python -c \"import json,math; d=json.load(open('outputs/qwen7b_financial/ablation/statistical_results.json')); t=d['full_response']['combined']['tau_EM']['observed_mean']; print('TAU_EM=%.6f' % t); print('REL_CHANGE_PCT=%.4f' % (100*(math.exp(t)-1)))\"",
+  "parse": "REL_CHANGE_PCT=(-?[0-9.]+)",
+  "claim": {
+    "location": "Table 11, row Qwen2.5-7B-IT / Financial / Complete, column Ablation (C1) Rel. change",
+    "metric": "Relative change in geometric-mean per-token probability of frozen EM response, 100(e^tau - 1)",
+    "reported": -36.5,
+    "tol_abs": 0.05,
+    "tol_rel": 0.001,
+    "notes": "README 'Reproduce Released Statistics' command, using only released answer-level scores (no LM). Script writes statistical_results.json; tau_EM observed mean is converted with the caption's formula 100(e^tau-1). Released ablation_statistics.json has tau_EM=-0.45461 -> -36.53%."
+  },
+  "timeout_min": 15,
+  "triage_notes": "Model-dependent analyses need 7B-14B LLMs and unreleased training data; the frozen-score statistics are CPU-only. 10k bootstrap + exact sign-flip enumeration over 15 questions is cheap."
+}

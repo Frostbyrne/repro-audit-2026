@@ -1,0 +1,21 @@
+{
+  "id": "2610.28522",
+  "repo": "StartLuxLabs/DecisionPivot",
+  "commit": "fd57688f033864e64c452561ffdfcba9739d1811",
+  "python": "3.11",
+  "setup": [
+    "pip install numpy"
+  ],
+  "run": "python3 generators/regenerate.py triage_order && python3 audits/audit_v3.py triage_order",
+  "parse": "triage_order\\s+600\\s+\\d+\\s+\\d+\\s+[\\d.]+\\s+[\\d.]+\\s+[\\d.]+\\s+\\|\\s+([\\d.]+)",
+  "claim": {
+    "location": "Table E1 (shortcut audits), row triage_order, column 'options'; also Sec. 3 text: 'the options-only probe achieves 21.3% accuracy on triage_order, compared with a 20.0% chance baseline'",
+    "metric": "options-only bag-of-words logistic regression accuracy (5-fold group CV, mean of 5 fold seeds), fraction",
+    "reported": 0.213,
+    "tol_abs": 0.002,
+    "tol_rel": 0.001,
+    "notes": "Core items are regenerated deterministically from seed 20261007 (regenerate.py also checks the SHA-256 against release 1.1). audit_v3.py prints a table row 'D  triage_order  600 <groups> <opt> <chance> <major> <pos> | <bowopt> ...'; the captured value is the bow_opt column, printed with 3 decimals. Fully deterministic numpy GD; tolerance covers BLAS rounding only."
+  },
+  "timeout_min": 20,
+  "triage_notes": "Paper's headline results are evaluations of 54 LLMs (gated data, GPU/API), but the core-track generators, solvers and shortcut audits are pure Python/numpy and run on CPU in minutes. README: regenerate all 13 families in ~5 min, audit_v3 ~10 min for all; here only one family. audit_v3 exits 1 if any check fails; run uses && so regenerate must succeed first, the parse only needs stdout."
+}

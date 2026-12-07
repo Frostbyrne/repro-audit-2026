@@ -1,0 +1,21 @@
+{
+  "id": "2611.32393",
+  "repo": "pCwOrM/fractal-neural-synthesis",
+  "commit": "816ad8052e3cf6e9c6681e378d28ef655ca3dfc8",
+  "python": "3.11",
+  "setup": [
+    "pip install numpy scipy scikit-learn matplotlib"
+  ],
+  "run": "python paper1_v4/experiments/run_paper1_v4_suite.py",
+  "parse": "Two-Moons\\s*: FNS-Grid=([0-9.]+)%",
+  "claim": {
+    "location": "Table 2 (Experiment 1, strict 10-fold stratified CV), Two-Moons, row FNS-Grid (FP32), mean accuracy",
+    "metric": "10-fold CV accuracy (%)",
+    "reported": 99.8,
+    "tol_abs": 0.05,
+    "tol_rel": 0.001,
+    "notes": "Paper reports 99.80 +/- 0.63. Fully seeded numpy/sklearn pipeline; shipped paper1_v4/data/paper1_v4_results.json has mean 0.998. Script runs all 5 experiments (also fetches 3 small OpenML datasets) before finishing; Two-Moons line is printed during Exp 1."
+  },
+  "timeout_min": 25,
+  "triage_notes": "Suite is not in README but is the code that produced paper1_v4 results (stored JSON produced on a 4-CPU Windows laptop). requirements.txt omits scipy/scikit-learn, which the script imports, so they are installed explicitly. Runtime for Exp 4 (PenDigits/Satimage MLPs) is the main risk."
+}

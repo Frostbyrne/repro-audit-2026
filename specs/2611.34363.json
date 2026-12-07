@@ -1,0 +1,21 @@
+{
+  "id": "2611.34363",
+  "repo": "RishiiGamer2201/counterfactual-sql-rewards",
+  "commit": "d38373a4a7140bcca9890066c491e9205d9944f0",
+  "python": "3.12",
+  "setup": [
+    "pip install pandas numpy scipy matplotlib pytest"
+  ],
+  "run": "python -m sqlcf.cf --name audit --split all --seeds 301 302 303 304 305 --size S && python -m sqlcf.audit e0",
+  "parse": "R_cf_strict@random\\s+mutant\\s+FP\\s+([0-9.]+)",
+  "claim": {
+    "location": "Abstract / Section 5.1 text and Table 1 (reward audit): 'With blind copies, the CF reward pays 16.8% of mutants'",
+    "metric": "Share of buggy (mutant) queries paid in full by the strict CF reward with blind (random) copies, as a fraction",
+    "reported": 0.168,
+    "tol_abs": 0.001,
+    "tol_rel": 0.001,
+    "notes": "Deterministic CPU pipeline (seeded SQLite generator + reward audit). sqlcf.audit e0 prints per-reward lines '<reward> <candidates> FP <rate> [ci] mean=.. n=..' with 3 decimals; stored results/e0_reward_audit.json has R_cf_strict@random mutant rate 0.1681 (n=1814). Secondary checks from the same output: R_exec_rex mutant 0.295 (29.5%), R_exec_rex hack 0.541 (54.1%), R_cf_strict@random hack 0.019 (1.9%), correct FN 0.000 (0 of 2,847). Note: running e0 overwrites results/e0_reward_audit.json in the checkout."
+  },
+  "timeout_min": 25,
+  "triage_notes": "README 'Rebuild data (CPU, deterministic)' + 'Experiments' first line: audit items built by sqlcf.cf (stdlib sqlite3 + pandas), audit is CPU-only per module docstring. No GPU/LLM/gated model needed for this experiment (Tiny Aya gating only affects GRPO training). Uses pip instead of uv for the same CPU package list."
+}

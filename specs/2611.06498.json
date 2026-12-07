@@ -1,0 +1,23 @@
+{
+  "id": "2611.06498",
+  "repo": "securagenai/signed-but-steerable",
+  "commit": "855fc42c4439ca2fa95a3dd2fefba44e86c92854",
+  "python": "3.11",
+  "setup": [
+    "pip install --upgrade pip wheel",
+    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -r requirements_desktop.txt"
+  ],
+  "run": "python analysis/analyze_e1.py",
+  "parse": "k5\\tqa_margin\\t([0-9.]+)",
+  "claim": {
+    "location": "Section 5.6 (Negative Results, Abstention), text: 'an extractive-QA no-answer margin does (0.86)'",
+    "metric": "AUROC, answerable vs in-topic unanswerable SQuAD questions, QA no-answer margin feature, k=5",
+    "reported": 0.86,
+    "tol_abs": 0.005,
+    "tol_rel": 0.0,
+    "notes": "Analysis-level reproduction: analyze_e1.py (listed in analysis/reproduce_all.sh, 'no hardware needed') recomputes AUROC from the released per-query features in results/e1/features.jsonl. The point estimate is deterministic (rank-based AUROC); tol_abs 0.005 covers the paper's 2-decimal rounding. Same run also yields bi_max 0.69 and ce_max 0.63 (paper values) on the k5 rows. Feature extraction itself (desktop/e1_score.py with model downloads) is not re-run."
+  },
+  "timeout_min": 15,
+  "triage_notes": "Most paper experiments run on a Raspberry Pi 5 or need model downloads; the README's reproduce_all.sh regenerates E1/E2/E7/E8 summaries from released per-query outputs on CPU. E1 AUROC table (results/e1/table_auroc.csv) shows k5 qa_margin=0.857, matching the paper's 0.86. Only numpy/scikit-learn/matplotlib are actually needed by analyze_e1.py."
+}

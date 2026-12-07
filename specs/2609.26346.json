@@ -1,0 +1,22 @@
+{
+  "id": "2609.26346",
+  "repo": "Lundsfryd/BlameBERT",
+  "commit": "3c55a51b4ae01ae1e82e496495f41d35caf03a76",
+  "python": "3.11",
+  "setup": [
+    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+    "pip install transformers datasets peft accelerate pandas tqdm scikit-learn sentencepiece"
+  ],
+  "run": "cd src && python -c \"from blame_detection import BlameDetector; print(BlameDetector(model_path='Lundsfryd/BlameBERT', max_length=512, batch_size=32, model_from_path=True).run_validation('../data/training_data/validation_set/validation_set.jsonl'))\"",
+  "parse": "macro avg\\s+[0-9.]+\\s+[0-9.]+\\s+([0-9.]+)",
+  "claim": {
+    "location": "Table 5 (macro-averaged metrics), row 'BlameBERT', column 'Macro F1' (also Table 1 and README Model Performance table)",
+    "metric": "Macro-averaged F1 on the 424-sentence gold test set",
+    "reported": 0.8,
+    "tol_abs": 0.01,
+    "tol_rel": 0.001,
+    "notes": "Uses the repo's own BlameDetector.run_validation (the same call made by src/test_best_models.py) but pointed at the released HF checkpoint Lundsfryd/BlameBERT (full ModernBertForSequenceClassification) instead of the local training_output path that is not released. sklearn classification_report prints 'macro avg P R F1 support'; regex captures F1. Paper reports 2 decimals; deterministic inference, tol_abs 0.01 allows rounding plus CPU numerics. Secondary: macro precision 0.80, recall 0.81, accuracy 0.82."
+  },
+  "timeout_min": 15,
+  "triage_notes": "Gold test set is in-repo (data/training_data/validation_set/validation_set.jsonl); model is ~307M-param mmBERT-base fine-tune on HF (ungated). 424 sentences at max_length 512 on CPU should take a few minutes. Regression/GLMM results need the 5M-sentence corpus (LFS raw data) and R, so not targeted. Slight deviation from README: README has no explicit eval command, so the run calls the repo's validation function directly with the released checkpoint."
+}

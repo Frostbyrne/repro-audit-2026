@@ -1,0 +1,19 @@
+{
+  "id": "2610.24766",
+  "repo": "ernie-research/ECHO",
+  "commit": "53a815a76f8295c622907c7386ccae21072b1dac",
+  "python": "3.11",
+  "setup": [],
+  "run": "cd benchmark_table && python3 score.py",
+  "parse": "GSM8K\\s+echo_mtp1\\.5\\s+([0-9.]+)",
+  "claim": {
+    "location": "Appendix C, Table 1 (full benchmark results, pretrained), row GSM8K, column ECHO-1.5(3)",
+    "metric": "GSM8K accuracy (%), macro-average over sub-tasks, recomputed from released per-item records",
+    "reported": 63.31,
+    "tol_abs": 0.005,
+    "tol_rel": 0.001,
+    "notes": "Deterministic recomputation from per-item records committed in benchmark_table/results/. score.py also hardcodes the paper value only for comparison; the parsed column is the recomputed value (first numeric column). Other cells (BBH 48.55, MMLU 56.93, etc.) are recomputed by the same command."
+  },
+  "timeout_min": 5,
+  "triage_notes": "Model checkpoints are 22-27 GB and need GPU, so model inference cannot be rerun; but the README-documented benchmark_table/score.py re-derives 18 rule-graded table cells from released per-item records with pure stdlib Python in seconds. This is a re-scoring audit (grading code + stored generations), not a re-generation of model outputs."
+}

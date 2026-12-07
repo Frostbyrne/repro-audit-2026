@@ -1,0 +1,22 @@
+{
+  "id": "2610.05967",
+  "repo": "shreshthsaini/jld",
+  "commit": "7e068714ab661656866d321de28a7c937944bb7a",
+  "python": "3.11",
+  "setup": [
+    "pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -e \".[eval]\""
+  ],
+  "run": "python scripts/evaluate.py --data-root data --datasets csiq --metrics jld --device cpu --workers 4",
+  "parse": "csiq\\s+jld\\s+SRCC\\s+(\\d+\\.\\d+)",
+  "claim": {
+    "location": "Table 1 (main table), row 'JLD', column 'CSIQ (dev.)' SRCC; also Table A3",
+    "metric": "Spearman rank correlation (SRCC) with human DMOS on CSIQ (866 pairs)",
+    "reported": 0.971,
+    "tol_abs": 0.005,
+    "tol_rel": 0.001,
+    "notes": "Released lens and frozen DINOv2-S/14 (timm, ~90 MB); no training. scripts/evaluate.py auto-downloads csiq.tgz and pyiqa metainfo from HF mirror chaofengc/IQA-PyTorch-Datasets. Deterministic inference; small tolerance for CPU vs GPU float differences. README: CSIQ+LIVE for two variants took ~7 min on 16-thread CPU, so CSIQ with JLD only should fit well within limits."
+  },
+  "timeout_min": 25,
+  "triage_notes": "Label-free perceptual metric; eval of released lens on a small public IQA dataset is CPU-feasible. evaluate.py prints a per-dataset line 'csiq jld SRCC x.xxx PLCC ... KRCC ... n 866' which the regex captures."
+}

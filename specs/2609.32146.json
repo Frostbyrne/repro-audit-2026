@@ -1,0 +1,22 @@
+{
+  "id": "2609.32146",
+  "repo": "ArjunNarayanan/par-quad",
+  "commit": "b8d4e22bc4adf217445f7260a774b0c73ef9d719",
+  "python": "3.12",
+  "setup": [
+    "pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -r requirements.txt"
+  ],
+  "run": "export GEOGEN_PATH=tools/geo2d_lite && python utilities/gmsh_par_set.py -config models/paper-2026-09-24/pinwheel-mitq-e2e-v1.config.yml -checkpoint models/paper-2026-09-24/pinwheel-mitq-e2e-v1-4M.zip -set data/par_test_set.pkl -n_samples 4 -out out/gmsh-par-set",
+  "parse": "agent\\s+(\\d+)/48",
+  "claim": {
+    "location": "Table 4, row 'Ours', column 'total' (domains at par)",
+    "metric": "number of the 48 held-out par>0 domains on which the released agent reaches par (best of five attempts)",
+    "reported": 47,
+    "tol_abs": 1,
+    "tol_rel": 0.0,
+    "notes": "Best-of-five = 1 greedy + 4 sampled rollouts (-n_samples 4; script default is 5 sampled). Sampled rollouts are not seeded in this script, so allow +/-1 domain. Test set data/par_test_set.pkl and released checkpoint are in-repo; these domains do not depend on the unreleased geo2d generator."
+  },
+  "timeout_min": 25,
+  "triage_notes": "README: 'The par > 0 study uses ... utilities/gmsh_par_set.py with data/par_test_set.pkl'. Main Tables 1-2 need the unreleased geo2d package (stand-in does not reproduce them), so only Table 4 is targeted. Run also meshes each domain with several Gmsh variants (CPU). gmsh pip wheel may need system libs (libglu1-mesa, libxcursor1, libxinerama1, libxft2) via apt-get if import fails. GEOGEN_PATH stand-in set as README instructs for running anything."
+}

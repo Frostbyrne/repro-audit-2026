@@ -1,0 +1,22 @@
+{
+  "id": "2609.02887",
+  "repo": "neural-processing-lab/OVMI",
+  "commit": "99f5142a58367dca742755a317fceec89bd83d29",
+  "python": "3.11",
+  "setup": [
+    "pip install -e .",
+    "pip install 'matplotlib>=3.7'"
+  ],
+  "run": "python scripts/make_main_table.py",
+  "parse": "KEY SUBTLEX Willett isolated vs \\+LM: ([0-9]+\\.[0-9]+)",
+  "claim": {
+    "location": "Table 2 (Appendix E), row 'Willett (isolated)' V=50 P=94.0%, column 'Broad spoken SUBTLEX-UK'",
+    "metric": "OVMI (bits) under SUBTLEX-UK reference",
+    "reported": 0.656,
+    "tol_abs": 0.0006,
+    "tol_rel": 0.001,
+    "notes": "Deterministic computation from in-repo reference distributions (data/references/*.csv) and data/systems.csv; script auto-downloads cmudict (GitHub raw) and the Sherlock 'advs.txt' plain text via urlretrieve. data/systems.csv has no megxl_ rows so the missing experiments/data/ovmi-predictions directory is not touched. Paper value is rounded to 3 decimals; script prints 9 decimals."
+  },
+  "timeout_min": 10,
+  "triage_notes": "make_main_table.py is the script that regenerates the paper's cross-study Table 2; it prints 'KEY SUBTLEX Willett isolated vs +LM: <score> [...] vs ...' and the first number is the Willett isolated SUBTLEX OVMI. Alternative check in the same stdout: 'KEY SUBTLEX Moses isolated: 0.238'. Needs network for cmudict and Sherlock text downloads. matplotlib installed only defensively (not imported by this script)."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "2610.00423",
+  "repo": "apd-smcclendon/massive_activations_2",
+  "commit": "fc42e72e696d86e42e0c0c15a7aa9cd62cf6378d",
+  "python": "3.11",
+  "setup": [
+    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -r requirements.txt",
+    "sed -i 's/DEV = \"cuda:0\"/DEV = \"cpu\"/' ma_dynamics/ablate_sink.py"
+  ],
+  "run": "cd ma_dynamics && python ablate_sink.py",
+  "parse": "ALL 3 survivors\\s+[0-9.]+\\s+([+-]?[0-9.]+)",
+  "claim": {
+    "location": "Section 4.7 'The sink is a redundant collective' (text) / Figure 11",
+    "metric": "Drop in mean sink attention (position 0, all heads/layers, 256-token passage) when jointly ablating the top-3 surviving channels (357,130,966) in Pythia-410m at step16000",
+    "reported": 0.08,
+    "tol_abs": 0.005,
+    "tol_rel": 0.0,
+    "notes": "Paper reports 'ablating the top three jointly produces a drop of 0.08' (rounded to 2 dp; tol_abs covers rounding). Script ma_dynamics/ablate_sink.py (README table: Fig 10/11 redundant collective) prints the 'ALL 3 survivors' row with sink-attn and drop columns; the drop column is captured. Deterministic fp32 inference on a fixed passage; README states device defaults to cuda:0 and may be overridden, but this script hardcodes DEV, so setup swaps it to cpu via sed (no other change). Downloads Pythia-410m step16000 (~0.9 GB) from HF Hub."
+  },
+  "timeout_min": 20,
+  "triage_notes": "Most experiments need Dolma + GPU training; the Pythia-410m single-checkpoint ablation test (12 forward passes on 256 tokens, fp32) is CPU-feasible in a few minutes. Secondary checkable numbers in same output: individual survivor drops 0.004-0.015."
+}

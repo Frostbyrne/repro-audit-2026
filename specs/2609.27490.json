@@ -1,0 +1,21 @@
+{
+  "id": "2609.27490",
+  "repo": "EthanNing/WhatWorkedBench",
+  "commit": "ddb68ea0f59965d2270b0334ed1fb1b4de56dd8c",
+  "python": "3.11",
+  "setup": [
+    "python -m pip install -e \".[test]\""
+  ],
+  "run": "python scripts/run_baseline.py --task scifact --budget 8 --method ridge-pair --output output/scifact-ridge",
+  "parse": "\"effect_recovery\":\\s*([-0-9.eE]+)",
+  "claim": {
+    "location": "Appendix K.2 (repeated high-budget agent runs) table, row 'scifact', final column 'Designed D2' (matched D2 recovery at B=8)",
+    "metric": "effect recovery R of pair-effect (D2) sequential design + ridge at budget B=8 on SciFact",
+    "reported": 0.799,
+    "tol_abs": 0.0015,
+    "tol_rel": 0.001,
+    "notes": "README Quick start command is exactly this (ridge-pair = pair-effect design/ridge D2, B=8). Consistency check: the six per-source Designed-D2 values (0.634,0.400,0.888,0.799,0.508,0.533) average to 0.627, matching 'Pair ridge scores 0.627 on the same six sources' and Table 3 D2 row. Deterministic (no RNG in helpers.suggest_experiments/fit_surface; data in-repo). Paper rounds to 3 decimals so tol_abs covers rounding."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Benchmark of agents' experimental understanding; agent episodes use DeepSeek API (not reproducible without key), but numerical ridge/GP controls run locally on CPU from in-repo references with only numpy. Spec targets the D2 control on scifact at B=8."
+}

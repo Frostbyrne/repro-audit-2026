@@ -1,0 +1,21 @@
+{
+  "id": "2610.09683",
+  "repo": "dexmac221/system-switch",
+  "commit": "4c312134c90b99109554dce7eee1e5119225d4a8",
+  "python": "3.11",
+  "setup": [
+    "python3 --version"
+  ],
+  "run": "python3 src/paper_tables.py --data data/test_set/test_900.json --actor laya-base=data/actors/fixed_order/laya-base.jsonl",
+  "parse": "laya-base\\s+600\\s+[0-9.]+ \\[[^\\]]*\\]\\s+[0-9.]+ \\[[^\\]]*\\]\\s+([0-9.]+) \\[",
+  "claim": {
+    "location": "Section 5.1 text ('AUROC 0.888 vs. 0.891') and Table 2 (Laya, base, AUROC fixed order overall = 0.89 [0.85, 0.92]); README 'Laya base, 0.89'",
+    "metric": "AUROC of top-probability confidence for right vs. wrong answers, Laya base (PyTorch), 600 command questions, fixed option order",
+    "reported": 0.891,
+    "tol_abs": 0.0005,
+    "tol_rel": 0.001,
+    "notes": "Re-analysis of released per-question actor records (no model is run); README: 'The records in data/ reproduce every table without running any model.' Point estimate is deterministic (Mann-Whitney AUROC); bootstrap only affects the interval. Published data/tables/actor_tables.txt shows 'laya-base 600 0.562 [...] 0.377 [...] 0.891 [0.85, 0.92]'."
+  },
+  "timeout_min": 10,
+  "triage_notes": "paper_tables.py uses only stdlib (argparse, json, random, collections); data files in repo. Bootstrap n=2000 over 600+300 questions in pure Python should take a minute or two. This verifies the analysis code against the released records, not the model inference (actor inference needs llama.cpp/doomLaya models)."
+}

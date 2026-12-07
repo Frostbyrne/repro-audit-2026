@@ -1,0 +1,21 @@
+{
+  "id": "2606.31002",
+  "repo": "grenadeComing/beyond-compilation",
+  "commit": "18781ac59ca8e4a93596b9456c026b1df474c64a",
+  "python": "3.11",
+  "setup": [
+    "pip install -r analysis/requirements.txt"
+  ],
+  "run": "rm -f analysis/results.json && python analysis/reproduce.py && python -c \"import json; d=json.load(open('analysis/results.json')); c=d['configs']['111']; print('compile_pct=%s' % c['compile_pct']); print('gap_pts=%s' % c['gap_pts']); print('faithful_pct=%s' % c['faithful_pct'])\"",
+  "parse": "faithful_pct=([0-9.]+)",
+  "claim": {
+    "location": "Abstract / Figure 1: tool-augmented GPT-5.2 agent (config 111)",
+    "metric": "Faithful (accepted) rate, % of 227 statements",
+    "reported": 57.7,
+    "tol_abs": 0.05,
+    "tol_rel": 0.001,
+    "notes": "Deterministic recomputation from released judged outputs (outputs/gpt52_agent/config_111.jsonl). Paper also reports compile 87.2% and gap 29.5 pts for the same system (printed as compile_pct / gap_pts). The committed analysis/results.json is deleted before running so the number is regenerated, not read back."
+  },
+  "timeout_min": 15,
+  "triage_notes": "README: 'analysis/reproduce.py recomputes every number in the paper from the files above'. Pure numpy over in-repo JSONL/CSV; bootstrap B=10,000 adds a few minutes at most. The final python -c only prints a field of the results.json that reproduce.py writes. No API calls or Lean needed for this step."
+}

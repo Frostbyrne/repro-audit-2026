@@ -1,0 +1,19 @@
+{
+  "id": "2610.15788",
+  "repo": "lululu896/Agent-Sociodrama",
+  "commit": "2d2842aad210727fffbb521eb2f560809dc97e79",
+  "python": "3.11",
+  "setup": ["pip install pandas"],
+  "run": "python scripts/reproduce_tables.py",
+  "parse": "(?m)^hospital\\s+(?:\\S+\\s+){5}(\\S+)\\s*$",
+  "claim": {
+    "location": "Table 1(a), row 'Hospital ethics review', column 'Repair (%)'",
+    "metric": "Repair (%): percentage of deteriorated directed edges recovered by the final round, mean over six backbones",
+    "reported": 58.5,
+    "tol_abs": 0.051,
+    "tol_rel": 0.0,
+    "notes": "Deterministic re-aggregation of released data/fidelity/fidelity_cells.csv (scenario mean over six backbone rows). Script prints Table 1(a) via pandas round(2); paper rounds to one decimal, so tol_abs covers rounding. Repair is the last of six printed columns (Fav^T, S^T, Recip., E-I, Balance(%), Repair(%)). Note: the LLM simulation engine itself is not released; this only checks the released-data-to-table step."
+  },
+  "timeout_min": 5,
+  "triage_notes": "Simulation engine/TPR controller not released (needs paid LLM APIs anyway), but README provides scripts/reproduce_tables.py which recomputes Table 1 and Tables 3-4 averages from in-repo CSVs with pandas only. CPU, seconds."
+}

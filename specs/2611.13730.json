@@ -1,0 +1,24 @@
+{
+  "id": "2611.13730",
+  "repo": "pelloran-inc/tritify",
+  "commit": "db52e0c3d5cc3fbd1771fe7fa8f595a4b1266ae5",
+  "python": "3.11",
+  "setup": [
+    "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain none",
+    ". \"$HOME/.cargo/env\" && cargo --version",
+    "REV=7ae557604adf67be50417f59c2c2f167def9a775; mkdir -p qwen; for f in config.json generation_config.json merges.txt model.safetensors tokenizer.json tokenizer_config.json vocab.json; do curl -sSfL -o \"qwen/$f\" \"https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/$REV/$f\"; done",
+    ". \"$HOME/.cargo/env\" && cargo build --release -p kt-convert --example verify_lm_e2e"
+  ],
+  "run": ". \"$HOME/.cargo/env\" && cargo run --release -p kt-convert --example verify_lm_e2e -- qwen 512",
+  "parse": "argmax\\s*:\\s*(\\d+)/512",
+  "claim": {
+    "location": "Section 1 (Introduction) text: 'On a 512-token synthetic probe of Qwen2.5-0.5B the integer argmax matched the reference at 509/512 positions'",
+    "metric": "Number of positions (out of 512) where the exact-integer path's argmax equals the float reference's argmax, Qwen2.5-0.5B-Instruct at the pinned revision",
+    "reported": 509,
+    "tol_abs": 0,
+    "tol_rel": 0.001,
+    "notes": "verify_lm_e2e uses synthetic tokens (i % vocab for i in 0..512), runs the integer forward single-threaded and multithreaded, a float reference, and prints '  argmax      : <agree>/512 == float (...)'. REPRODUCE.md lists this command (hash 6c139feb..., ~5 min on an Apple M3 Max). The integer path is claimed bit-identical across machines; the float reference may differ slightly across ISAs, so near-tie positions could in principle shift by 1. Also check 'repro hash  : 6c139feb57ed595215cf1b1ef72f760d89789a5041efd946de0f550d6f891d4b' and 'bit-identical (serial == multithread): true'."
+  },
+  "timeout_min": 25,
+  "triage_notes": "Rust integer-inference engine; Rust 1.90.0 pinned via rust-toolchain.toml (rustup installs it on first cargo call). Model download ~1 GB from public HF (Qwen2.5-0.5B-Instruct). The build is done in setup; the run is three 512-token forwards of a 0.5B model on CPU, ~5 min on M3 Max, likely 10-20 min on 4 x86 vCPUs, so the timing is tight."
+}

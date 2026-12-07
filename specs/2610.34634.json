@@ -1,0 +1,19 @@
+{
+  "id": "2610.34634",
+  "repo": "EthanNing/AgentProofBench",
+  "commit": "f3d68c2536217dc3fb29149c0d3e6219005387ef",
+  "python": "3.11",
+  "setup": [],
+  "run": "python scripts/reproduce_results.py",
+  "parse": "\"joint_correct\":\\s*(\\d+)",
+  "claim": {
+    "location": "Abstract / Section on reuse (Figure 3): joint-pass counts, Pro model",
+    "metric": "Number of 96 Pro source programs retained under joint main-panel + replay-witness test",
+    "reported": 79,
+    "tol_abs": 0,
+    "tol_rel": 0.0,
+    "notes": "Script prints JSON; joint_correct appears for flash (82) then pro (79); last match = Pro. Paper: 'retain 82/96 Flash and 79/96 Pro source programs'. Deterministic tabulation over released CSVs (stdlib only)."
+  },
+  "timeout_min": 5,
+  "triage_notes": "Only offline summary of released result tables is reproducible; underlying agent runs (DeepSeek API, web services) are not released. Deterministic count recomputation from data/*.csv."
+}

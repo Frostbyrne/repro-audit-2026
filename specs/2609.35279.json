@@ -1,0 +1,23 @@
+{
+  "id": "2609.35279",
+  "repo": "LiXin97/DebateLedger",
+  "commit": "fbbee2d0e8e6765fff19522a907d1c1685ef174a",
+  "python": "3.11",
+  "setup": [
+    "pip install -r requirements-artifact.txt",
+    "pip install -U huggingface_hub",
+    "hf download XINLI1997/DebateLedger --repo-type dataset --local-dir ."
+  ],
+  "run": "python abc_exp/experiments/probe_gated_lomo.py --debates abc_exp/results --probes abc_exp/results/gate_rerun --none-mode paper --out abc_exp/results/gate_rerun/gate_lomo_paper.json",
+  "parse": "raw_fr_gate pooled \\{.*?'dacc_pp': (-?[0-9.]+)",
+  "claim": {
+    "location": "Table (probe-gated freeze, LOMO; Section 4), row 'Raw mean-FR threshold', column Delta acc (pp)",
+    "metric": "pooled change in accuracy (percentage points) of the raw mean-FR threshold gate over 6,525 held-out debates",
+    "reported": -2.8,
+    "tol_abs": 0.01,
+    "tol_rel": 0.001,
+    "notes": "Paper: raw mean-FR threshold (tau=0.70) prevents 97/251 collapses, loses 280/804 corrections, -2.80 pp [-3.41,-2.24]. Script prints dacc_pp rounded to 3 decimals; deterministic replay (rng seeded 20261031). Same line also gives prevented=97, lost=280. Note: README headline (29/108, -1.21 pp) is stale vs current paper v-text which reports the frozen LOMO gate firing on 0%."
+  },
+  "timeout_min": 20,
+  "triage_notes": "Zero-API rebuild from open-tier HF dataset (~340 MB, ungated). Command copied from README_REPRO.md 'Probe-Gated Freeze' section. Probe score files come from the HF download into abc_exp/results/gate_rerun/. Risk: README_REPRO mentions rebuild_r3.sh recoding for other aggregates; not part of the gate commands, so not run."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "2610.16361",
+  "repo": "Iman998/HexaBee-4B",
+  "commit": "30c9201ef31c0ecb04034fb1be2bab2f883308ce",
+  "python": "3.12",
+  "setup": ["python -m pip install -e '.[metrics,plots,dev]'"],
+  "run": "python scripts/reproduce_paper.py && python -c \"import json; d=json.load(open('runs/paper/verification.json')); r=d['recomputed_paired_differences']['Gemma 3 4B IT']['reference']; print('MEAN_4B_REF=%.4f' % r['mean']); print('CI95_UPPER_4B_REF=%.4f' % r['ci95'][1])\"",
+  "parse": "CI95_UPPER_4B_REF=([0-9.]+)",
+  "claim": {
+    "location": "Table 3, row '4B IT / Reference', 95% CI upper bound",
+    "metric": "Paired direction-stratified bootstrap 95% CI upper bound of holistic judge-score difference (HexaBee-4B minus Gemma 3 4B IT), reference-assisted view",
+    "reported": 15.31,
+    "tol_abs": 0.006,
+    "tol_rel": 0.0,
+    "notes": "scripts/reproduce_paper.py (README 'Verification and scope') recomputes the 10,000-replicate bootstrap (seed 20260912) from in-repo results/paper/paired_scores.csv and writes runs/paper/verification.json; its stdout only prints row counts, so the python -c only reads that output file. The script itself also raises if recomputed values differ from the released evaluation_summary.json. Paper reports to 2 decimals (computed 15.31025). Only verifies released judge scores -> table; does not rerun model inference or judging (which need GPU/API)."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Training/inference need GPUs and hosted APIs, but the repo ships numeric artifacts and a CPU-only verifier that re-derives BLEU/chrF/TER from sufficient statistics (sacrebleu) and paired bootstrap intervals. Seconds to run."
+}

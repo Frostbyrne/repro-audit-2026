@@ -1,0 +1,19 @@
+{
+  "id": "2609.05881",
+  "repo": "aditi-p31/quantcheck",
+  "commit": "8bffbd3d673062697494667ba618897c34ce16fc",
+  "python": "3.11",
+  "setup": [],
+  "run": "python3 rerun-2026-10/miss_audit/bounds.py",
+  "parse": "(?m)^4 (\\d+)/223 \\(",
+  "claim": {
+    "location": "Section IV (RQ4, 'Population' bullet), text",
+    "metric": "exact stratified 95% upper bound on number of non-functional census files among the 223 non-first-version official tags (from 56 seeded draws)",
+    "reported": 22,
+    "tol_abs": 0,
+    "tol_rel": 0.001,
+    "notes": "Paper: 'the 56 seeded draws give an exact stratified 95% upper bound of 22 non-functional census files (9.9%)'. bounds.py prints rows as '<row> <upper_count>/<population_size> (<pct>%) ...'; row 4 is annotated in code as 'the bound the paper prints'. Standard library only; README says it reproduces committed bounds.json byte for byte. Deterministic analysis over in-repo data."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Paper's model runs need Ollama/GPU, but README 'Reproduce the paper's numbers' provides stdlib-only scripts over released census scores. Chosen bounds.py row 4 (22/223) as a clean, printed headline number. Alternative: numbers_regroup.py prints nonfunctional counts (7 of 305)."
+}

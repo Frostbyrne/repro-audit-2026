@@ -1,0 +1,19 @@
+{
+  "id": "2610.33845",
+  "repo": "MCG-NJU/AutoTavern",
+  "commit": "1c2086a997afde46d68c6c5992cab194ddcfce88",
+  "python": "3.11",
+  "setup": [],
+  "run": "cd tavernbench && python -X utf8 -m tavernbench.report --set data/eval --runs results/eval --systems tavernagent,gpt-6-astra,claude-opus-5.5,jev",
+  "parse": "tavernagent\\s+([0-9]+\\.[0-9]+)",
+  "claim": {
+    "location": "Table 4, row TavernAgent, column Play",
+    "metric": "TavernBench play score (mean accuracy over 30 play scenarios, 368-task eval set)",
+    "reported": 0.91,
+    "tol_abs": 0.006,
+    "tol_rel": 0.0,
+    "notes": "Paper reports 91 (%); report.py prints a fraction with 2 decimals, so reported is expressed as 0.91. Deterministic rescoring of released answers in tavernbench/results/eval against in-repo labels; stdlib only. tol_abs covers rounding of the paper's integer percent."
+  },
+  "timeout_min": 5,
+  "triage_notes": "README 'Score the released answers' command, verbatim. Rescoring of released model/agent answers (no model access); deterministic. Other rows (e.g., GPT-6 Astra 63, Claude Opus 5.5 52, Jev 37) are printed by the same command."
+}

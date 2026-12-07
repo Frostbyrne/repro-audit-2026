@@ -1,0 +1,22 @@
+{
+  "id": "2611.17780",
+  "repo": "IAMIbrahimmemon/luthorsql",
+  "commit": "02e3fc954346ebb9c0d380b77318b790e29290a7",
+  "python": "3.11",
+  "setup": [
+    "pip install sqlglot numpy huggingface_hub",
+    "python -c \"from huggingface_hub import snapshot_download; snapshot_download('IAMIbrahim/luthorsql-fresh-unseen', repo_type='dataset', local_dir='fresh_ds', revision='691ae35675eca8fc456fc0681315ba3b61b4c020')\""
+  ],
+  "run": "LUTHOR_FRESH_DBS=fresh_ds/databases python experiments/plain_api/score_fresh_q.py --run experiments/plain_api/artifacts/fresh_question_only --out /tmp/result_fresh_q.json",
+  "parse": "\"saving_Q_vs_A0\": \\{\"point\": ([0-9.]+)",
+  "claim": {
+    "location": "Abstract and README main results: registered plain-API cascade on the 227-question fresh set (experiments/plain_api/result_fresh_q.json)",
+    "metric": "API cost saving of question-only cascade (threshold 3.0) vs Claude Opus 5.5 alone, as a fraction",
+    "reported": 0.333,
+    "tol_abs": 0.0006,
+    "tol_rel": 0.001,
+    "notes": "Paper reports 33.3% [26.5, 39.1]; script prints the fraction (committed result 0.3327). Re-scoring from committed artifacts (agent answers with logged dollars, System 1 outputs) and the public HF fresh-set SQLite databases (~107 MB). Execution accuracies are also printed in the same line: ex A0 95.59 (paper: 95.6), Q 95.15. Deterministic (bootstrap seeded)."
+  },
+  "timeout_min": 15,
+  "triage_notes": "README 'Re-scoring the experiments' says to point scorers at artifacts/ and use the HF dataset IAMIbrahim/luthorsql-fresh-unseen databases/; the scorer reads LUTHOR_FRESH_DBS (documented in code). No GPU or API needed for re-scoring; only stdlib + sqlglot + numpy imports (build.py, luthor.stats)."
+}

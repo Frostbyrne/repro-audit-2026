@@ -1,0 +1,23 @@
+{
+  "id": "2611.03806",
+  "repo": "MachineLearningLifeScience/BEND2",
+  "commit": "3ab8ae98109a1f37e1ea5091cff1006eead7ebbf",
+  "python": "3.11",
+  "setup": [
+    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -e '.[reference]'",
+    "bend2 init dnabert2.py --template dnabert2"
+  ],
+  "run": "bend2 run dnabert2.py --tasks atlas_profile --output results/dnabert2 && bend2 show results/dnabert2",
+  "parse": "atlas_profile\\s+(-?\\d+\\.\\d+)",
+  "claim": {
+    "location": "Table 1 (main results), row DNABERT-2, column Multi-cell gain (log2); CI in appendix G.1 table [0.224, 0.242]",
+    "metric": "Multi-cell gain in log2 utility over intended-pattern random selection (atlas_profile)",
+    "reported": 0.233,
+    "tol_abs": 0.009,
+    "tol_rel": 0.0,
+    "notes": "README/docs/models.md documents exactly this CPU command path (bend2 init --template dnabert2; bend2 run ... --tasks atlas_profile). Paper used GPU bfloat16; the CPU float32 adapter warns scores need not be bit-identical, so tolerance is the paper's 95% CI half-width. Atlas data (2,411 x 145-nt candidates, 7,657 sequences) ships with the package; DNABERT-2 117M weights (~0.5 GB) download from HF."
+  },
+  "timeout_min": 25,
+  "triage_notes": "Only DNABERT-2 (117M) is CPU-feasible among reported models; other tasks need large downloads or larger models. Install from local checkout instead of git+URL@main to pin commit."
+}

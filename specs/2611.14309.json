@@ -1,0 +1,21 @@
+{
+  "id": "2611.14309",
+  "repo": "mmdm-benchmark/mmdm",
+  "commit": "eedc865ef7303740a92e1abe73e13698e9f88091",
+  "python": "3.11",
+  "setup": [
+    "pip install -e ."
+  ],
+  "run": "python examples/predict.py --output runs/uniform/predictions.jsonl && mmdm-score --predictions runs/uniform/predictions.jsonl --output runs/uniform-score",
+  "parse": "\"soft_brier\": \\{\"mean\": ([0-9.eE+-]+)",
+  "claim": {
+    "location": "Table 2 (Overall results), row 'Random (uniform)' (Heuristic reference), column 'Soft Brier'",
+    "metric": "Soft Brier score (lower is better), mean over valid soft-label questions",
+    "reported": 0.2051,
+    "tol_abs": 0.0001,
+    "tol_rel": 0.001,
+    "notes": "Deterministic: the README's runnable example predictor (examples/predict.py) assigns uniform probability to every option, which is exactly the paper's 'Random (uniform)' reference whose uniform distribution is used for Soft Brier. mmdm-score prints summary['overall'] as one sorted-key JSON line; soft_brier.mean is parsed. Dataset (~72 MB mmdm.jsonl, ungated, pinned HF revision) is auto-downloaded. Do NOT compare hard accuracy: the paper reports analytical 1/K accuracy for Random, while the scorer counts ties as incorrect. Secondary check if desired: score_normalized_mae.mean should be 0.1624."
+  },
+  "timeout_min": 15,
+  "triage_notes": "Benchmark-toolkit paper; model evaluations require paid/proprietary APIs, but the uniform heuristic reference row is computable on CPU in seconds with the README's own example + scorer. Tolerance tol_abs 1e-4 covers 4-decimal rounding of a deterministic value."
+}

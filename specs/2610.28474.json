@@ -1,0 +1,21 @@
+{
+  "id": "2610.28474",
+  "repo": "kouzhizhuo/cap-accommodation",
+  "commit": "bb46cfa2f23f1b3daa614390d638a81ea79a3cc1",
+  "python": "3.11",
+  "setup": [
+    "python -m pip install numpy pandas scipy"
+  ],
+  "run": "python code/analysis/cap_m4.py",
+  "parse": "ifeval_strict\\s+1b_cap_vs_control\\s+[0-9.]+ vs [0-9.]+\\s+d=([+-]?[0-9.]+)",
+  "claim": {
+    "location": "Section 6.2 (Main Results) text on OLMo-2-1B CAP: 'at no cost in instruction following (IFEval 2.1 points, CI [-0.7, 4.9])'; also tab:cap capability column",
+    "metric": "IFEval prompt-level strict accuracy difference, CAP minus matched control (points), OLMo-2-1B",
+    "reported": 2.1,
+    "tol_abs": 0.05,
+    "tol_rel": 0.001,
+    "notes": "T3 re-aggregation: cap_m4.py (D24 M4) recomputes the delta from the released per-prompt IFEval records results/METHOD/perprompt/ifeval_perprompt.jsonl; the point estimate is deterministic, the CI uses a seeded bootstrap (seed 20261012) and should be [-0.7, +4.9]. tol_abs covers rounding to 1 decimal."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Generation/DPO re-runs need vLLM on GPUs; per-prompt IFEval/GSM8K outcomes are in-repo. The README's top-level route (lead_derived.py + regen.sh) reads exp/results/ and exp/E4/prefdata_counts.json, which are not in the repo, so cap_m4.py (listed in the README table for tab:capabl, input results/METHOD/cap_m4.json) is used instead. Deviation: only numpy/pandas/scipy are installed from requirements.txt (vllm not needed). Pre-registered expectation of a possible failure: cap_m4.py sets EXP = Path(__file__).resolve().parents[1] (= code/) and reads code/results/METHOD/perprompt/..., while the repo ships results/ at the top level, so a FileNotFoundError is likely. That would be a release layout defect, and the spec does not work around it."
+}

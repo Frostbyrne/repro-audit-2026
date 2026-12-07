@@ -1,0 +1,21 @@
+{
+  "id": "2611.35051",
+  "repo": "MENGZHEGENG/vision-agent-interventional-audit",
+  "commit": "837d879072c2d53456ad4f13de7a7383803d2ded",
+  "python": "3.11",
+  "setup": [
+    "python3 --version"
+  ],
+  "run": "python3 scripts/replay_target_source_diagnostic.py",
+  "parse": "\"program_minus_proposer_mean_percent\": (-?[0-9.]+(?:[eE][-+]?[0-9]+)?)",
+  "claim": {
+    "location": "Section 5.3, 'Target-source diagnostic' paragraph: 'the signed mean held-out-accuracy differences (program target minus proposer target) were +3.5% and +18.4%' (shape task; Random and Self-check respectively)",
+    "metric": "Shape-count Self-check arm: mean over 3 fitted seeds of held-out accuracy (program-answer target minus proposer-answer target), in percentage points",
+    "reported": 18.4,
+    "tol_abs": 0.05,
+    "tol_rel": 0.001,
+    "notes": "Deterministic stdlib recomputation of held-out accuracy from the 6,912 saved label-free predictions joined with the 288-row label files (no model run). Output is json.dumps(sort_keys=True); aggregate keys sort as color_count/random, color_count/same_model, shape_count/random, shape_count/same_model, so the LAST match of program_minus_proposer_mean_percent is shape_count/same_model (= Self-check). Per-task entries use a different key (program_minus_proposer_percent) and are not matched. Secondary checks in the same output: shape_count/random 3.5, color_count/random 4.1, color_count/same_model 8.6; proposer/program accuracy means 0.755/0.789 (shape random), 0.668/0.852 (shape self-check)."
+  },
+  "timeout_min": 5,
+  "triage_notes": "Live training/inference needs CUDA (Qwen3-VL/InternVL), but the README documents a stdlib-only replay of the target-source diagnostic from saved predictions that recomputes the paper's reported accuracies and differences. Only recorded-output replay is CPU-feasible; this checks the scoring/aggregation, not model training."
+}

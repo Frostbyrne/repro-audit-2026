@@ -1,0 +1,25 @@
+{
+  "id": "2609.24749",
+  "repo": "NEBULIS-Lab/D-JEPA",
+  "commit": "9b59aaa6d908271ca9b66dd3d98ae558404e7f9f",
+  "python": "3.11",
+  "setup": [
+    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -r requirements.txt",
+    "pip install -e '.[download]'",
+    "python scripts/download_artifacts.py --profile pusht-relational --dataset",
+    "python -m zipfile -e data/D-JEPA-supervision-v1.zip data"
+  ],
+  "run": "bash scripts/evaluate.sh --config configs/evaluation/pusht-independent.yaml",
+  "parse": "\"success_rate_on_observed\":\\s*([0-9.]+)",
+  "claim": {
+    "location": "Table 9 (Configuration/Successes), row 'Relational alignment' (223/256); also Table 5 and Table 12 full-pool D-JEPA",
+    "metric": "PushT success rate on 256 independent confirmation starts (fraction)",
+    "reported": 0.8711,
+    "tol_abs": 0.0001,
+    "tol_rel": 0.0,
+    "notes": "Paper reports 87.11% (223/256); parsed output is a fraction (223/256 = 0.87109375). Cached-feature checkpoint replay (deterministic selection), not new simulator rollouts."
+  },
+  "timeout_min": 20,
+  "triage_notes": "README/REPRODUCING.md document CPU cached-feature replay of the released pusht-relational checkpoint (377 KB) on the 487 MB supervision ZIP; evaluate prints JSON with success_rate_on_observed."
+}

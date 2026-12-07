@@ -1,0 +1,21 @@
+{
+  "id": "2603.27343",
+  "repo": "dengzhe-hou/WMIP",
+  "commit": "dc018da678ce3dce3122797a56a49f9fc6fa76a2",
+  "python": "3.11",
+  "setup": [
+    "python --version"
+  ],
+  "run": "cd releases/2026-10 && python analysis/score_bank.py --out-dir data/scored data/responses/local/*.jsonl data/responses/api/*.jsonl && python analysis/report_relevant_updates.py",
+  "parse": "(?m)^2 \\d+/\\d+ ([0-9.]+)%",
+  "claim": {
+    "location": "Section 4.1 (Performance across sequence depth), text: 'Core accuracy was 52.4%, 32.2%, 21.5%, and 18.2% with one, two, three, and four or more updates to the queried entity.'",
+    "metric": "Pooled core (block A) accuracy (%) across 18 models for items with exactly two updates to the queried entity",
+    "reported": 32.2,
+    "tol_abs": 0.05,
+    "tol_rel": 0.001,
+    "notes": "Deterministic rescoring of the 15,120 stored model responses in-repo (stdlib only, no model calls). Step 2 of the release README rescores raw responses into data/scored/scored_items.csv; step 4's report_relevant_updates.py then prints lines 'N correct/total pct%' per number of updates; README documents expected '2 116/360 32.2%'. Other printed values (52.4, 21.5, 18.2) can serve as secondary checks."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Paper's main model responses are frozen in the repo (releases/2026-10/data/responses); scoring and analysis scripts use only the Python standard library. README states steps 2 and 4 finish within seconds. Regenerates a Section 4.1 number end-to-end from raw responses."
+}

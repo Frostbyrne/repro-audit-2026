@@ -1,0 +1,21 @@
+{
+  "id": "2609.10728",
+  "repo": "felipeocampoos/Towards-a-Deterministic-Math-Solver-for-Clinical-Language-Models",
+  "commit": "10bd1080c932fa249f0365f7d45932a1e688a7a9",
+  "python": "3.12",
+  "setup": [
+    "pip install pandas numpy"
+  ],
+  "run": "cd gpt_and_med_lm_evaluation && python analysis/paper_paired_stats.py",
+  "parse": "(?m)^\\s*qwen\\s+E4\\s+A4\\s+all\\s+\\d+\\s+\\d+\\s+\\d+\\s+\\d+\\s+-?[\\d.]+\\s+-?[\\d.]+\\s+(-?[\\d.]+)",
+  "claim": {
+    "location": "Table 2, upper block, row 'Program-Solve - Gold-Solve library', column 7B (also Sec. 3.1 text)",
+    "metric": "Paired accuracy gap in percentage points (diff_pp), Program-Solve (E4) minus Gold-Solve library (A4), Qwen2.5-7B, full 1,100 cases x 5 seeds",
+    "reported": 35.31,
+    "tol_abs": 0.01,
+    "tol_rel": 0.001,
+    "notes": "Point estimate is a deterministic mean over committed per-case CSVs (no model calls); the bootstrap only affects the CIs, not diff_pp. Row in printed table: family=qwen solver=E4 reference=A4 leaf=all; diff_pp is the 11th column after solver_acc (expected 75.31) and ref_acc (expected 40.0)."
+  },
+  "timeout_min": 15,
+  "triage_notes": "README states 'No model calls are needed; everything below reads the committed CSVs ... about two minutes on a laptop' and 'Analysis needs only pandas and numpy'. paper_paired_stats.py regenerates Table 2. E4 = Program-Solve (formula + gold variables, README example output dir), A4 = Gold-Solve (synthesized from covered ids, 440/1100 = 40.00%). Paper: Program-Solve 7B = 75.31%, gap +35.31 pp."
+}

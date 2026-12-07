@@ -1,0 +1,23 @@
+{
+  "id": "2609.38847",
+  "repo": "Estrellajer/ProRubric",
+  "commit": "b7472088898fb86fcdc4738cba4f216fa44ce2df",
+  "python": "3.11",
+  "setup": [
+    "pip install -r requirements.txt",
+    "pip install blobfile pandas==3.0.3 jinja2==3.1.6 requests tqdm==4.67.3 openai==2.44.0",
+    "cd analysis/hb_metaeval && bash fetch_simple_evals.sh se"
+  ],
+  "run": "cd analysis/hb_metaeval && python3 physician_baseline.py --simple-evals-dir se --data se/2025-05-07-06-14-12_oss_meta_eval.jsonl --out physician_baseline.json",
+  "parse": "overall: n-weighted, simple mean, #physicians = \\(([0-9.]+),",
+  "claim": {
+    "location": "Appendix B.1, Table 5 (Agreement with physicians on HealthBench's meta-evaluation), row 'Physicians', column 'All criteria'",
+    "metric": "physician-vs-other-physicians balanced F1 (n-weighted over physicians)",
+    "reported": 0.65,
+    "tol_abs": 0.005,
+    "tol_rel": 0.0,
+    "notes": "Paper prints 0.65 (2 decimals); repo README states 0.6475 on the public file. physician_baseline.py docstring says it computes the physician column of tab:judge_agreement without judge calls. Deterministic computation over the public 136 MB HealthBench meta-eval file; tolerance covers 2-decimal rounding only. Caveat: the paper aggregates per criterion then averages over 34 criteria, whereas the script's 'overall' is the pooled n-weighted value; a mismatch would indicate the script does not produce the table value as claimed."
+  },
+  "timeout_min": 15,
+  "triage_notes": "Headline results (RL training with verl, judged by DeepSeek-V4-Pro/Doubao APIs) need GPUs and paid APIs. The only CPU-runnable paper number is the judge-independent physician agreement baseline (Table 5), computed from public HealthBench data with official simple-evals code downloaded by the repo's fetch script. setup step 3 downloads simple-evals at pinned commit plus the data file into analysis/hb_metaeval/se."
+}

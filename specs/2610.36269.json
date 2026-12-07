@@ -1,0 +1,22 @@
+{
+  "id": "2610.36269",
+  "repo": "saintsauceee/cross-modal-steering",
+  "commit": "fc730929d22a1be3983f8f9e4937117ca248be5e",
+  "python": "3.11",
+  "setup": [
+    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -e ."
+  ],
+  "run": "cmsteer results --out results/ && cat results/table1_recovery_per_concept.md",
+  "parse": "\\|\\s*mean\\s*\\|\\s*([-+]?[0-9]*\\.?[0-9]+)",
+  "claim": {
+    "location": "Table 1, row 'mean', column 'txt -> img'",
+    "metric": "Cross-modal recovery (ratio of transferred-vector AUC to intra-modality AUC), mean over models and layer ranges",
+    "reported": 1.04,
+    "tol_abs": 0.005,
+    "tol_rel": 0.001,
+    "notes": "Deterministic aggregation of the released Gemini-judge concept-rate scores downloaded from HF datasets saintsauce/unified-vlm-steering-{uniar,emu35,liquid} (~120 MB; scores, vectors, generation CSVs, a few example images). Does not re-run the generative models or the judge. Markdown table written with floatfmt .2f; first numeric column is txt2img. Repo test tests/test_paper_numbers.py asserts the same value."
+  },
+  "timeout_min": 15,
+  "triage_notes": "README Quick start: 'Rebuild the paper's tables and figures from the released scores (CPU, about a minute)'. Regenerating the steered generations requires UniAR/Emu3.5/Liquid on GPU plus a Gemini API key, so only the analysis stage is CPU-reproducible. cmsteer results prints only file paths, hence the cat of the written markdown table."
+}

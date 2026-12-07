@@ -1,0 +1,21 @@
+{
+  "id": "2610.21204",
+  "repo": "kouzhizhuo/entertain-then-cancel",
+  "commit": "e24790d50cf2e1a656bdbc90f85e036a4f94e86c",
+  "python": "3.11",
+  "setup": [
+    "python -m pip install numpy scipy pandas statsmodels"
+  ],
+  "run": "python code/analysis/derive_counts.py",
+  "parse": "MAIN \\{'tested': \\d+, 'counted': (\\d+)",
+  "claim": {
+    "location": "Section 4.1 text and Table 12 caption: 'Across 40 open reasoning models, the shift on some or or is significant ... and survives the pre-declared format and polarity checks in 30; 4 models move the other way, 1 shifts only in the Yes/No format, and 5 show no significant change'",
+    "metric": "number of open reasoning models counted as showing the literal shift on some/or (pre-declared counting rule)",
+    "reported": 30,
+    "tol_abs": 0,
+    "tol_rel": 0.001,
+    "notes": "T3 re-aggregation: deterministic count over the released results/*/summary.json CIs (README table row 'Model-count and statistics: code/analysis/derive_counts.py, results/STATS, results/E1* -> results/DERIVED'). The same printed MAIN dict should also give tested=40, rise=4, formatdep=1, no_sig_change=5; the 'holm full' line should give tests=48, survive=47 (paper: '47 of 48 some and or shifts survive Holm correction')."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Model runs need GPU/vLLM and API keys, but every paper number is stored in small in-repo summary JSONs and derive_counts.py recomputes the headline model count using only the stdlib. Deviation: only the analysis packages from requirements.txt are installed (vllm/torch/transformers are not needed and would pull multi-GB CUDA wheels). Pre-registered expectation of a possible failure: the script sets R = Path(__file__).resolve().parents[1] / 'results', which resolves to code/results, while the repo ships results/ at the top level, so a FileNotFoundError on code/results/E1SF/summary.json is likely. That would be a path/layout defect in the release, and the spec does not work around it."
+}

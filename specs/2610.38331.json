@@ -1,0 +1,22 @@
+{
+  "id": "2610.38331",
+  "repo": "JaydenTeoh/Soft-MTP",
+  "commit": "44c48b9693da70c47b27dad632d2ac2984ebb0eb",
+  "python": "3.11",
+  "setup": [
+    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -r requirements.txt"
+  ],
+  "run": "python -m src.eval_lm --model hf --tasks wikitext --model_args pretrained=JaydenTeoh/soft-mtp-167m-model,tokenizer=gpt2,backend=causal,dtype=float32 --batch_size 4 --device cpu",
+  "parse": "word_perplexity\\s*\\|[^|]*\\|\\s*([0-9]+\\.[0-9]+)",
+  "claim": {
+    "location": "Table 3, row 167M Soft-MTP, column Wiki. ppl",
+    "metric": "WikiText word perplexity (lm-eval-harness 'wikitext' task)",
+    "reported": 28.318,
+    "tol_abs": null,
+    "tol_rel": 0.005,
+    "notes": "Uses the released HF checkpoint JaydenTeoh/soft-mtp-167m-model (config model_type hf_mtp, registered by src.eval_lm's import of src.models.model) in place of the local output/.../checkpoint-60000 path from the README command. README uses --batch_size 32; reduced to 4 to fit 16 GB RAM on CPU (32 x 2048 x 50304 fp32 logits would exceed memory); README notes batch size can move tasks by tenths of a point via padding, so tol_rel 0.005 rather than 0.001. Deterministic forward-pass evaluation; dataset (EleutherAI wikitext_document_level, small) auto-downloaded."
+  },
+  "timeout_min": 25,
+  "triage_notes": "Pretraining (31.5B tokens) is GPU-only, but released checkpoints + lm-eval wrapper allow regenerating Table 3 numbers. 167M model on ~280K WikiText tokens with 2048-token windows estimated ~10-20 min on 4 vCPU; runtime is the main risk. Speculative-decoding Table 2 numbers need 256 prompts x 512 new tokens x 5 domains with AR baseline, too slow on CPU."
+}

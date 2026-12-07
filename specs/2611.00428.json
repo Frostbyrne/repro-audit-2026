@@ -1,0 +1,21 @@
+{
+  "id": "2611.00428",
+  "repo": "zwang-devv/spectra-decision-audit",
+  "commit": "48fdfdfaad12b50f852a913dae1f72852a250cbb",
+  "python": "3.11",
+  "setup": [
+    "pip install -r requirements.txt"
+  ],
+  "run": "python reproduce_tables.py && cat out/tables/accuracy.tex",
+  "parse": "Luna gen\\. low & (\\d+) \\[",
+  "claim": {
+    "location": "Table 2, row 'Luna gen. low', column MOCLIP Tables",
+    "metric": "Core-variant accuracy (%)",
+    "reported": 95,
+    "tol_abs": 0.5,
+    "tol_rel": 0.0,
+    "notes": "Deterministic re-analysis of released per-response data (data/responses.jsonl.gz) with no model calls; README states tables are byte-identical to the paper. accuracy.tex row format: 'Luna gen. low & 95 [94, 96] & 93 [91, 94] & 97 [96, 99] & 96 [93, 99] \\\\'; the regex captures the first cell (MOCLIP tables). Paper rounds to integers, so tol_abs 0.5 covers rounding only. Note this audits the analysis pipeline, not the model calls (rendering/model-calling code is not released)."
+  },
+  "timeout_min": 10,
+  "triage_notes": "README: 'python reproduce_tables.py # about 30 s'. Pinned numpy==1.26.4/pandas==2.1.4/matplotlib==3.6.3 need Python <=3.12. All data in repo (~2 MB). Other Table 2 cells (e.g. d3-nano 56, Jev 78) can be checked from the same file."
+}

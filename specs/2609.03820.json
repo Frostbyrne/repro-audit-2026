@@ -1,0 +1,21 @@
+{
+  "id": "2609.03820",
+  "repo": "codeprakhar25/omp-keyframe-sampling",
+  "commit": "111869ff7d48db44f10443edd555f7a1ad3cf7be",
+  "python": "3.11",
+  "setup": [
+    "python --version"
+  ],
+  "run": "python scripts/pooled_mcnemar.py --label omp --pair 600:data/predictions/20260716_134540_samples_longvideobench_val_picks_omp_lc_600s_k8.jsonl:data/predictions/20260716_134540_samples_longvideobench_val_i_600s_k8.jsonl",
+  "parse": "POOLED n=\\d+\\s+base [0-9.]+\\s+omp ([0-9.]+)",
+  "claim": {
+    "location": "Table 3 (scorer swap on LongVideoBench-600 s, n=412), row 'OMP', column 'LongCLIP' (also Figure 2 600 s point)",
+    "metric": "accuracy (fraction) of Qwen3-VL-8B with OMP-selected k=8 frames",
+    "reported": 0.6311,
+    "tol_abs": 0.0001,
+    "tol_rel": 0.001,
+    "notes": "Recomputes accuracy from the released per-item lmms-eval predictions (data/predictions) with the repo's paired McNemar script; it does NOT re-run the MLLM (which needs a GPU and the non-redistributed benchmark videos). Uniform baseline in the same output should be 0.5534 (Table 3 'Uniform'). Deterministic; paper rounds to 4 decimals."
+  },
+  "timeout_min": 5,
+  "triage_notes": "Headline numbers require Qwen3-VL-8B on GPU plus benchmark videos, but the README ships per-item predictions and step 6 of 'Reproducing a result' runs scripts/pooled_mcnemar.py on them. The README shows a positional 'arm_a/ arm_b/' form, but the script's actual CLI (per its docstring) is --pair BIN:TEST.jsonl:BASE.jsonl, used here. Script is stdlib-only, so no requirements install needed. This is a weak (analysis-level) reproduction: it checks that released predictions match the reported table, not the model inference."
+}

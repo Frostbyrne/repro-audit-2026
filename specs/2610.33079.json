@@ -1,0 +1,19 @@
+{
+  "id": "2610.33079",
+  "repo": "kaname-madoka18/codec4AI",
+  "commit": "a362a1c7ba6b8fc5d4f78b3024c3621a01ba9e55",
+  "python": "3.11",
+  "setup": [],
+  "run": "python analysis/decode_amplification.py --output-dir outputs/analysis",
+  "parse": "stride\\s+32\\s+10\\s+30\\s+[\\d.]+\\s+[\\d.]+\\s+([\\d.]+)",
+  "claim": {
+    "location": "Section 3.3 text / Figure 3(a): stride 30, K=10, T_I=32",
+    "metric": "Exact expected decode amplification, DDRA + Sparse",
+    "reported": 2.01,
+    "tol_abs": 0.006,
+    "tol_rel": 0.0,
+    "notes": "Printed row 'stride 32 10 30 <seq> <sparse> <ddra> <lerobot>'; capture is the DDRA column. Paper also gives Sequential 16.40 and Sparse 5.04 for the same row. Paper rounds to 2 decimals, hence tol_abs 0.006. Stdlib-only exact Fraction computation."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Loading-throughput results need OSS-hosted robotics corpus and are hardware-dependent; the analytic decode-amplification model (Sec 3.3, Fig 3) is dataset-free and deterministic per analysis/README.md."
+}

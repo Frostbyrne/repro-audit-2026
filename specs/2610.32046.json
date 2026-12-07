@@ -1,0 +1,21 @@
+{
+  "id": "2610.32046",
+  "repo": "yepengliu/TTME",
+  "commit": "6e35b2e9c08e338091296740c55844797bac32ba",
+  "python": "3.11",
+  "setup": [
+    "python -m pip install -c requirements.lock -e ."
+  ],
+  "run": "python scripts/verify_results.py",
+  "parse": "PASS TTT-Discover / gpt-oss-120b / ac1: ([0-9]+\\.[0-9]+)",
+  "claim": {
+    "location": "Table 1, row 'Ours (w/ TTME)' gpt-oss-120b, column AC1",
+    "metric": "AC1 autocorrelation upper bound (lower is better) of the stored TTME construction",
+    "reported": 1.502745,
+    "tol_abs": 1e-06,
+    "tol_rel": 0.001,
+    "notes": "Deterministic re-scoring of the released construction (results/ac1/sequence.json) with the repo's evaluator; paper reports 6 decimals. Does not re-run the LLM search (needs gpt-oss-120b on GPU). Script also prints 'N/9 constructions verified'."
+  },
+  "timeout_min": 10,
+  "triage_notes": "README Quick start: CPU-only verifier recomputes all nine paper-reported construction scores from stored arrays without a model. Only numpy/pyyaml/requests needed. This checks the scoring of released artifacts, not the search itself."
+}

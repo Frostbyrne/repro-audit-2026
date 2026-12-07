@@ -1,0 +1,22 @@
+{
+  "id": "2610.17117",
+  "repo": "CWRU-AISM/gluing-lc",
+  "commit": "3b5f5b613c469ca54efb5a871ae8f3bf03a162d8",
+  "python": "3.11",
+  "setup": [
+    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -e \".[llm]\""
+  ],
+  "run": "python experiments/topology.py grid --model gpt2 && python -c \"import json,glob; f=sorted(glob.glob('outputs/multilayer_hodge/gpt2_k8_*.json'))[-1]; [print('L=%d harmonic_fraction_total %.6f' % (x['n_layers'], x['block']['harmonic_fraction_total'])) for x in json.load(open(f))['results']]\"",
+  "parse": "L=4 harmonic_fraction_total ([0-9.]+)",
+  "claim": {
+    "location": "Table 1, row GPT-2 (124M), column L=4",
+    "metric": "Hodge harmonic mass (harmonic_fraction_total) of the multi-layer matching grid, 30 MRPC pairs, k=8",
+    "reported": 0.107,
+    "tol_abs": 0.0005,
+    "tol_rel": 0.03,
+    "notes": "README: 'python experiments/topology.py grid --model gpt2  # Table 1'; docs/REPRODUCTION.md maps Table 1 harmonic mass to results[i].block.harmonic_fraction_total in outputs/multilayer_hodge/<model>_k8_<ts>.json. The script only writes JSON, so the run appends a one-liner that prints that documented field per L. No sampling (joint PCA, first 30 MRPC train pairs), but the model runs in bf16 and paper numbers came from GPU; tol_rel 0.03 allows CPU-vs-GPU bf16 numerical drift. Other GPT-2 cells: L=2 0.036, L=8 0.083."
+  },
+  "timeout_min": 20,
+  "triage_notes": "Tier T1. GPT-2 (124M) forward passes on 60 short sentences on CPU plus small linear algebra; MRPC auto-downloads from HF (nyu-mll/glue). Other tables need 7B+ models (GPU). L=16 is skipped on GPT-2 by design."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "2610.36095",
+  "repo": "kutomanovhennadii/instruction-capacity",
+  "commit": "c5f56e862c127d3f7b47c65014c0e446a91336ee",
+  "python": "3.12",
+  "setup": [
+    "python -m pip install -U pip",
+    "pip install -r requirements.txt",
+    "pip install --no-deps ."
+  ],
+  "run": "python scripts/build_passport.py artefacts/pilot_gpt4o_mini_v34 --out-dir my_passport",
+  "parse": "IEC q=0\\.95 bins: ([0-9.]+)",
+  "claim": {
+    "location": "Table 6 (Capacities of GPT-4o mini), row IEC_q q=0.95, column 'By bins'; also Sec. 5 text",
+    "metric": "instruction capacity IEC_0.95 (rules), bins method",
+    "reported": 36.58,
+    "tol_abs": 0.01,
+    "tol_rel": 0.001,
+    "notes": "Deterministic recomputation of the passport from the published points (no model calls). Published passport_data.json value 36.57589771051718. Secondary values in the same output: 'IEC q=0.95 law' 38.06, 'IEC q=0.5 bins' 43.90, 'IEC q=0.5 law' 46.09."
+  },
+  "timeout_min": 25,
+  "triage_notes": "COMMIT DEVIATES FROM DEFAULT-BRANCH HEAD (7fe88c2730d19154662a54dff7dd31d8d9f2c5b4, v0.2.6): README states the article describes v0.1.0 and that 'the tag v0.1.0 of this repository reproduces its numbers'; v0.2.x numbers are explicitly not the article's. Pinned to the v0.1.0 tag commit (annotated tag object 5024e700...). Points file in repo (~17.6 MB). README: 'a recomputation takes a few minutes'. requirements.txt pins numpy 2.4.6 etc. (needs Python >=3.11)."
+}

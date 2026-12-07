@@ -1,0 +1,23 @@
+{
+  "id": "2609.28327",
+  "repo": "AndreiiArhire/LightMIS",
+  "commit": "0eb82177ab3f1eae8d2a7f3001f87106aac7edf5",
+  "python": "3.10",
+  "setup": [
+    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+    "pip install nnunetv2==2.3.1 fvcore",
+    "cp nnUNetTrainer_LightMIS.py nnUNetTrainer_LightMIS_S.py nnUNetTrainer_LightMIS_T.py \"$(python -c 'import nnunetv2,os;print(os.path.join(os.path.dirname(nnunetv2.__file__),\"training\",\"nnUNetTrainer\"))')/\""
+  ],
+  "run": "R=\"$PWD\" && cd \"$(python -c 'import nnunetv2,os;print(os.path.join(os.path.dirname(nnunetv2.__file__),\"training\"))')\" && python \"$R/scripts/flops_params.py\"",
+  "parse": "\\] nnUNetTrainer_LightMIS\\s+OK \\| params=[0-9.]+ M \\| GFLOPs=([0-9.]+)",
+  "claim": {
+    "location": "Abstract / Section 3.1 / Table 6, LightMIS (full) complexity",
+    "metric": "GFLOPs (fvcore FlopCountAnalysis, 1x3x256x256 input)",
+    "reported": 0.575,
+    "tol_abs": 0.001,
+    "tol_rel": 0.0,
+    "notes": "Deterministic complexity count. Paper also reports 0.131 M params (printed on the same line). scripts/flops_params.py scans ./nnUNetTrainer relative to the cwd, so per the README the trainer files are placed into nnU-Net's nnunetv2/training/nnUNetTrainer/ and the script is run from nnunetv2/training."
+  },
+  "timeout_min": 20,
+  "triage_notes": "Accuracy results need 5-fold nnU-Net GPU training on Kaggle/registration datasets, but the released FLOP/param counting script regenerates the reported complexity numbers on CPU in seconds. LightMIS-S (0.195 GFLOPs) and LightMIS-T (0.099) are also printed."
+}

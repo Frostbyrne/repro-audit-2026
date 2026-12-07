@@ -1,0 +1,21 @@
+{
+  "id": "2611.09709",
+  "repo": "Approximate-Science/ridgefill-data",
+  "commit": "38f01e93b651b17917bbd32fe699410c2306970f",
+  "python": "3.11",
+  "setup": [
+    "pip install numpy"
+  ],
+  "run": "python3 -I -B recompute/e3_ruler.py",
+  "parse": "LB3\\.16384\\.ci_lo\\t([+\\-]?[0-9.]+)",
+  "claim": {
+    "location": "Table 9 (RULER overall), row 16,384 tokens, column Delta points [95% CI], lower CI bound",
+    "metric": "lower bound of 95% paired item bootstrap CI (10,000 resamples, seed 1) of RidgeFill minus stock RULER score, points",
+    "reported": -3.13,
+    "tol_abs": 0.05,
+    "tol_rel": 0.0,
+    "notes": "Recomputed from released per-item RULER score records (results/qwen38-27b/results/ruler/{stock,e3}/) with Python's random.Random(1) bootstrap; REPRODUCE.md pass criterion is intervals within +/-0.05. derived/claims.csv lists LB3.16384.ci_lo = -3.13. Overall delta -1.19 is also printed (LB3.16384.delta)."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Paper's GPU experiments (Qwen3.8-27B on A100) are not rerunnable on CPU, but the repo releases per-item outputs and stdlib-only recompute scripts that regenerate every reported statistic (README: 'bash recompute/run_all.sh' then gate.py). This is a statistical re-derivation from stored outputs, not a re-execution of the model; the bootstrap CI is a genuine computation. Script uses only stdlib (math, random, statistics); numpy installed per README."
+}

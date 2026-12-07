@@ -1,0 +1,23 @@
+{
+  "id": "2610.39302",
+  "repo": "galilai-group/prh-proof",
+  "commit": "5f660895d370083eeecb6a8da86407835cf50ceb",
+  "python": "3.11",
+  "setup": [
+    "python -m pip install -U pip",
+    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -e \".[dev]\""
+  ],
+  "run": "python figures.py theory paper/data paper/figs",
+  "parse": "Thm\\. 4 \\(i\\) distance / tau: (\\d+) informative cases",
+  "claim": {
+    "location": "Appendix A, numerical checks of Thm. 4 (text: '2,848 cases for (i), 307 for (ii)')",
+    "metric": "number of random finite worlds where Thm. 4 (i) bound is informative (below sqrt(2k))",
+    "reported": 2848,
+    "tol_abs": 0,
+    "tol_rel": 0.001,
+    "notes": "Deterministic: prh.theory.thm4_tightness(worlds=3000, seed=0) with numpy default_rng. The same printed lines also give max/median error ratios (paper: (i) max 32%, median 11%; (ii) 307 cases, max 10%, median 0.8%) which can be checked as secondary values. docs/reproduce.md Sec. 2 says 'a few minutes on a CPU'."
+  },
+  "timeout_min": 25,
+  "triage_notes": "Headline results (JEPA alignment, captioner) need ~5,500 GPU-hours and large datasets; only the synthetic-world theory section (figures.py theory) is CPU-reproducible. Setup installs stable-pretraining from GitHub as a dependency (pyproject). Run overwrites paper/data/coverage_sweep.csv, phase_diagram.csv and paper/figs PDFs in the checkout; harmless."
+}
