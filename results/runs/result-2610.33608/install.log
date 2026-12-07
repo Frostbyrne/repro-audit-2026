@@ -1,0 +1,16 @@
+
+$ pip install -r validation/requirements.txt
+Collecting pyarrow<24,>=17 (from -r validation/requirements.txt (line 1))
+  Downloading pyarrow-23.0.1-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.1 kB)
+Downloading pyarrow-23.0.1-cp311-cp311-manylinux_2_28_x86_64.whl (47.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.6/47.6 MB 285.9 MB/s  0:00:00
+Installing collected packages: pyarrow
+Successfully installed pyarrow-23.0.1
+
+$ mkdir -p data/mu-shroom/en
+
+$ curl --fail --location 'https://huggingface.co/datasets/Helsinki-NLP/mu-shroom/resolve/main/en/test-00000-of-00001.parquet?download=true' --output data/mu-shroom/en/test-00000-of-00001.parquet
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100   1098 100   1098   0      0  32648      0                              0100   1098 100   1098   0      0  32608      0                              0
+  0      0   0      0   0      0      0      0                              0100 211.5k 100 211.5k   0      0  1.28M      0                              0100 211.5k 100 211.5k   0      0  1.28M      0                              0100 211.5k 100 211.5k   0      0  1.28M      0                              0

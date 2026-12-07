@@ -1,0 +1,8 @@
+
+$ python evaluate.py --config config/eval/sudoku-easy.yaml --checkpoint-dir artifacts/sudoku/easy --data-dir data/sudoku/easy
+[evaluate] 1 shard(s) on local device (no CUDA) -> eval/sudoku-easy/
+
+merged 1 shards -> 2000 sudoku-easy outputs
+
+ solved %  solved  cell %  valid %
+    99.55 1991/2000   99.97    99.55

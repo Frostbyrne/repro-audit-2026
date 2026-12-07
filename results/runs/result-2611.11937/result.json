@@ -1,0 +1,13 @@
+{
+ "id": "2611.11937",
+ "repo": "NeoVand/cold-attention",
+ "commit": "ba996bb14430b330ed9d40fafc1f00f084b2d1ec",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 65.1,
+ "observed": 99.97,
+ "reported": 99.97,
+ "tolerance": 0.03,
+ "abs_diff": 0.0,
+ "total_seconds": 83.0
+}

@@ -1,0 +1,13 @@
+{
+ "id": "2609.29233",
+ "repo": "myboker/ATD",
+ "commit": "e439454854ff4cd79f8764e643e4faa623c89623",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.7,
+ "observed": 5.34,
+ "reported": 5.34,
+ "tolerance": 0.00534,
+ "abs_diff": 0.0,
+ "total_seconds": 10.2
+}

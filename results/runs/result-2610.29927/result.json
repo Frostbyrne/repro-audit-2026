@@ -1,0 +1,13 @@
+{
+ "id": "2610.29927",
+ "repo": "ASTRAL-Group/benchmark-difficulty-measure",
+ "commit": "e1e53274e64974530f72196e5f151a4696efae35",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.1,
+ "observed": 0.163502,
+ "reported": 0.164,
+ "tolerance": 0.0005,
+ "abs_diff": 0.0004979999999999984,
+ "total_seconds": 0.9
+}

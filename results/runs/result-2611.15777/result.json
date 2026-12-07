@@ -1,0 +1,13 @@
+{
+ "id": "2611.15777",
+ "repo": "holdrain/SO-Arena",
+ "commit": "8eda83856875db2d413118877b9cb77a3691159e",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 3.3,
+ "observed": 90.3,
+ "reported": 90.3,
+ "tolerance": 0.0903,
+ "abs_diff": 0.0,
+ "total_seconds": 15.3
+}

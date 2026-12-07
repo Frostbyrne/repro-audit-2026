@@ -1,0 +1,20 @@
+
+$ python validation/mushroom_interannotator.py --parquet data/mu-shroom/en/test-00000-of-00001.parquet --output-dir validation/output/en_test --bootstrap 2000 && cat validation/output/en_test/paper_table.tex
+Loaded 154 examples from /home/runner/work/repro-audit-2026/repro-audit-2026/target/data/mu-shroom/en/test-00000-of-00001.parquet
+Built 8184 pairwise comparisons
+Built 3330 LOO comparisons across union and majority references
+Built 308 synthetic limitation-stress records
+Wrote results to /home/runner/work/repro-audit-2026/repro-audit-2026/target/validation/output/en_test
+\begin{tabular}{lrrrrrrr}
+\toprule
+Subset & $n$ & Coverage F1 & DetEval & CLEval & Exact F1 & Char F1 & Char IoU \\
+\midrule
+All LOO comparisons & 1665 & 0.750 & 0.239 & 0.559 & 0.071 & 0.568 & 0.462 \\
+Exact agreement & 76 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 \\
+Boundary-only: prediction inside reference & 376 & 1.000 & 0.281 & 0.605 & 0.032 & 0.605 & 0.503 \\
+Prediction inside reference; component count differs & 859 & 0.861 & 0.127 & 0.555 & 0.027 & 0.570 & 0.441 \\
+Partial overlap & 185 & 0.347 & 0.406 & 0.650 & 0.028 & 0.664 & 0.551 \\
+Disjoint non-empty annotations & 7 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+Empty/non-empty disagreement & 125 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}

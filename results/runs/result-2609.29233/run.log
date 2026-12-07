@@ -1,0 +1,4 @@
+
+$ python run.py reproduce
+Data verified: 5664 rows per arm; exact nuisance constraints pass.
+HumanEval+ (164 tasks, 4 seeds): signal 51.22%, exact 45.88%, difference +5.34 pp, 95% CI [1.22, 9.60]

@@ -1,0 +1,9 @@
+
+$ python code/analyze.py && python -c "import json; d=json.load(open('results/analysis.json')); r=[x for x in d['prediction'] if x['model']=='gpt-5.5'][0]; print('GPT55_MEAN_FOLD_AUC=%.6f' % r['mean_fold_auc'])"
+{
+  "sample_pairs": 1484,
+  "common_neutral_pairs": 1414,
+  "regression_pairs": 1420,
+  "output": "/home/runner/work/repro-audit-2026/repro-audit-2026/target/results"
+}
+GPT55_MEAN_FOLD_AUC=0.607115

@@ -1,0 +1,6 @@
+
+$ python scripts/eval/run_causal_contribution_validation.py --self-test
+  [PASS] r2/slope on span-constructed q
+  [PASS] random controls predict ~0
+  [PASS] realized change matches the dense LM head
+  (r2=1.000 slope=1.044)

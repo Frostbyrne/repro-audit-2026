@@ -1,0 +1,13 @@
+{
+ "id": "2610.40945",
+ "repo": "Skylanding/Training-Inference-Mismatch",
+ "commit": "98e8f9fa15200f294c9395626969f745771ee460",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.1,
+ "observed": 113.2,
+ "reported": 113.2,
+ "tolerance": 0.11320000000000001,
+ "abs_diff": 0.0,
+ "total_seconds": 0.6
+}

@@ -1,0 +1,12 @@
+
+$ python examples/02_benchmark_faults.py
+36 count tasks
+
+fault             plain wrong  guard wrong  guard withheld
+off                        0%           0%              0%
+drop_last                100%           0%            100%
+cap_total                100%           0%            100%
+or_semantics             100%           0%            100%
+drop_field                83%           0%             83%
+ignore_negation            0%           0%            100%
+off_by_one               100%           0%            100%

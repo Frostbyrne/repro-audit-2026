@@ -1,0 +1,13 @@
+{
+ "id": "2609.03254",
+ "repo": "ntt-dkiku/llm-revision-propagation",
+ "commit": "37bf2ee4cdd046cc3d8f8349044c3d2f18c63caf",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 20.3,
+ "observed": 93.0,
+ "reported": 93.0,
+ "tolerance": 0.093,
+ "abs_diff": 0.0,
+ "total_seconds": 54.6
+}

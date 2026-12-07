@@ -1,0 +1,13 @@
+{
+ "id": "2611.20595",
+ "repo": "Sajib-006/silentguard",
+ "commit": "db8995ee830e21809d2ffebe478c0bc46ed74114",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 23.3,
+ "observed": 83.0,
+ "reported": 83.3,
+ "tolerance": 0.6,
+ "abs_diff": 0.29999999999999716,
+ "total_seconds": 28.8
+}

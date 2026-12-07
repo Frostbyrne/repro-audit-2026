@@ -1,0 +1,13 @@
+{
+ "id": "2610.06693",
+ "repo": "Maximilianb1/zen-focus-tabular-anomaly-detection",
+ "commit": "c98975ed74a0fb33ff1feb82f4165189a49b01c1",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 36.0,
+ "observed": 81.48,
+ "reported": 81.5,
+ "tolerance": 0.1,
+ "abs_diff": 0.01999999999999602,
+ "total_seconds": 68.3
+}

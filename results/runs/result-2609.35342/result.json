@@ -1,0 +1,13 @@
+{
+ "id": "2609.35342",
+ "repo": "little-g-ai/Sys1Cal-v1",
+ "commit": "9c97b8ea27e25c162eeb5f2e6fa09ac7d5c8fb30",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 101.6,
+ "observed": 0.08168152848193108,
+ "reported": 0.0817,
+ "tolerance": 0.0005,
+ "abs_diff": 1.847151806891323e-05,
+ "total_seconds": 116.8
+}

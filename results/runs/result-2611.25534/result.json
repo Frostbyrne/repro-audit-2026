@@ -1,0 +1,13 @@
+{
+ "id": "2611.25534",
+ "repo": "LitaoGuo/How-Self-Evolution-Reshapes-Skills",
+ "commit": "db2cdbde29e752ebc9cc81817f17400b64056c40",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 2.3,
+ "observed": 23.1,
+ "reported": 23.1,
+ "tolerance": 0.05,
+ "abs_diff": 0.0,
+ "total_seconds": 18.3
+}

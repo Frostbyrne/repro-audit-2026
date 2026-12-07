@@ -1,0 +1,120 @@
+
+$ pip install 'jax==0.8.0' 'jaxlib==0.8.0'
+Collecting jax==0.8.0
+  Downloading jax-0.8.0-py3-none-any.whl.metadata (13 kB)
+Collecting jaxlib==0.8.0
+  Downloading jaxlib-0.8.0-cp311-cp311-manylinux_2_27_x86_64.whl.metadata (1.3 kB)
+Collecting ml_dtypes>=0.5.0 (from jax==0.8.0)
+  Downloading ml_dtypes-0.7.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (11 kB)
+Collecting numpy>=2.0 (from jax==0.8.0)
+  Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting opt_einsum (from jax==0.8.0)
+  Downloading opt_einsum-3.4.0-py3-none-any.whl.metadata (6.3 kB)
+Collecting scipy>=1.13 (from jax==0.8.0)
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Downloading jax-0.8.0-py3-none-any.whl (2.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.9/2.9 MB 57.7 MB/s  0:00:00
+Downloading jaxlib-0.8.0-cp311-cp311-manylinux_2_27_x86_64.whl (79.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.7/79.7 MB 165.2 MB/s  0:00:00
+Downloading ml_dtypes-0.7.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (467 kB)
+Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 327.5 MB/s  0:00:00
+Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 369.6 MB/s  0:00:00
+Downloading opt_einsum-3.4.0-py3-none-any.whl (71 kB)
+Installing collected packages: opt_einsum, numpy, scipy, ml_dtypes, jaxlib, jax
+
+Successfully installed jax-0.8.0 jaxlib-0.8.0 ml_dtypes-0.7.0 numpy-2.4.6 opt_einsum-3.4.0 scipy-1.17.1
+
+$ pip install -e '.[hub]'
+Obtaining file:///home/runner/work/repro-audit-2026/repro-audit-2026/target
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: jax>=0.8.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from witness-clrs==0.1.0) (0.8.0)
+Collecting optax>=0.2.6 (from witness-clrs==0.1.0)
+  Downloading optax-0.2.9-py3-none-any.whl.metadata (7.9 kB)
+Requirement already satisfied: numpy>=2.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from witness-clrs==0.1.0) (2.4.6)
+Collecting safetensors>=0.5 (from witness-clrs==0.1.0)
+  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting huggingface_hub>=0.30 (from witness-clrs==0.1.0)
+  Downloading huggingface_hub-2.6.0-py3-none-any.whl.metadata (16 kB)
+Collecting click<9.0.0,>=8.4.2 (from huggingface_hub>=0.30->witness-clrs==0.1.0)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting filelock>=3.10.0 (from huggingface_hub>=0.30->witness-clrs==0.1.0)
+  Downloading filelock-4.3.3-py3-none-any.whl.metadata (2.3 kB)
+Collecting fsspec>=2023.5.0 (from huggingface_hub>=0.30->witness-clrs==0.1.0)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting hf-xet<2.0.0,>=1.8.0 (from huggingface_hub>=0.30->witness-clrs==0.1.0)
+  Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Collecting httpx2<3,>=2.0.0 (from huggingface_hub>=0.30->witness-clrs==0.1.0)
+  Downloading httpx2-2.18.1-py3-none-any.whl.metadata (9.7 kB)
+Collecting packaging>=20.9 (from huggingface_hub>=0.30->witness-clrs==0.1.0)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pyyaml>=5.1 (from huggingface_hub>=0.30->witness-clrs==0.1.0)
+  Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting tqdm>=4.42.1 (from huggingface_hub>=0.30->witness-clrs==0.1.0)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting typing-extensions>=4.1.0 (from huggingface_hub>=0.30->witness-clrs==0.1.0)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface_hub>=0.30->witness-clrs==0.1.0)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting httpcore2==2.18.1 (from httpx2<3,>=2.0.0->huggingface_hub>=0.30->witness-clrs==0.1.0)
+  Downloading httpcore2-2.18.1-py3-none-any.whl.metadata (31 kB)
+Collecting idna>=3.18 (from httpx2<3,>=2.0.0->huggingface_hub>=0.30->witness-clrs==0.1.0)
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface_hub>=0.30->witness-clrs==0.1.0)
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.18.1->httpx2<3,>=2.0.0->huggingface_hub>=0.30->witness-clrs==0.1.0)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Requirement already satisfied: jaxlib<=0.8.0,>=0.8.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from jax>=0.8.0->witness-clrs==0.1.0) (0.8.0)
+Requirement already satisfied: ml_dtypes>=0.5.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from jax>=0.8.0->witness-clrs==0.1.0) (0.7.0)
+Requirement already satisfied: opt_einsum in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from jax>=0.8.0->witness-clrs==0.1.0) (3.4.0)
+Requirement already satisfied: scipy>=1.13 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from jax>=0.8.0->witness-clrs==0.1.0) (1.17.1)
+Collecting absl-py>=0.7.1 (from optax>=0.2.6->witness-clrs==0.1.0)
+  Downloading absl_py-2.5.1-py3-none-any.whl.metadata (3.3 kB)
+Downloading huggingface_hub-2.6.0-py3-none-any.whl (867 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 867.1/867.1 kB 25.8 MB/s  0:00:00
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 115.6 MB/s  0:00:00
+Downloading httpx2-2.18.1-py3-none-any.whl (99 kB)
+Downloading httpcore2-2.18.1-py3-none-any.whl (87 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading filelock-4.3.3-py3-none-any.whl (245 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Downloading optax-0.2.9-py3-none-any.whl (416 kB)
+Downloading absl_py-2.5.1-py3-none-any.whl (137 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 93.8 MB/s  0:00:00
+Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Building wheels for collected packages: witness-clrs
+  Building editable for witness-clrs (pyproject.toml): started
+  Building editable for witness-clrs (pyproject.toml): finished with status 'done'
+  /tmp/pip-build-env-98jyiifn/overlay/lib/python3.11/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+  !!
+  
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+  Created wheel for witness-clrs: filename=witness_clrs-0.1.0-0.editable-py3-none-any.whl size=11763 sha256=4d791f8a0ba00a9ff700f0f96d31fc92f9779a6a915bb6f02af1b922a5f109c0
+  Stored in directory: /tmp/pip-ephem-wheel-cache-3bwndxk_/wheels/da/cf/45/d36e98e7a2768e157c72e97bb9422c1e13c57dc54f6e55bf42
+Successfully built witness-clrs
+Installing collected packages: typing-extensions, truststore, tqdm, safetensors, pyyaml, packaging, idna, hf-xet, h11, fsspec, filelock, click, absl-py, httpcore2, anyio, httpx2, optax, huggingface_hub, witness-clrs
+
+Successfully installed absl-py-2.5.1 anyio-4.16.0 click-8.5.1 filelock-4.3.3 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.0 httpcore2-2.18.1 httpx2-2.18.1 huggingface_hub-2.6.0 idna-3.21 optax-0.2.9 packaging-26.4 pyyaml-6.0.4 safetensors-0.8.0 tqdm-4.70.1 truststore-0.10.5 typing-extensions-4.16.0 witness-clrs-0.1.0

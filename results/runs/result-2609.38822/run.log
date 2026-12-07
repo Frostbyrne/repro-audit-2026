@@ -1,0 +1,4 @@
+
+$ (MCP_TRANSPORT=http MCP_PORT=8002 MCP_EMBED_CACHE=cache/192.npy nohup python mcp_server/skills_mcp.py > mcp_server.log 2>&1 &) && for i in $(seq 1 90); do curl -s -o /dev/null http://127.0.0.1:8002/mcp && break; sleep 2; done && python scripts/eval_retrieval.py --pool skillsbench --methods bm25
+{'method': 'bm25', 'pool': 'skillsbench', 'n_tasks': 89, 'wall_s': 5.3, 'P@5': 0.2449, 'R@5': 0.5458, 'P@10': 0.1416, 'R@10': 0.6127, 'MAP': 0.482, 'nDCG@10': 0.5635}
+wrote /home/runner/work/repro-audit-2026/repro-audit-2026/target/logs/20261207-132322-eval-retrieval/skillsbench.csv

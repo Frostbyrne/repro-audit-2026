@@ -1,0 +1,12 @@
+
+$ python3 -c 'import pandas as pd
+s = pd.read_parquet("scislopbench/data/scores.parquet")
+def pair_acc(col, direction=+1):
+    w = s.pivot_table(index="pair_id", columns="label", values=col).dropna()
+    d = (w[1] - w[0]) * direction
+    return round(((d > 0).sum() + 0.5 * (d == 0).sum()) / len(d), 3), len(d)
+print("SciSlop", pair_acc("scislop_aggregate"))
+print("Binoculars", pair_acc("binoculars", -1))
+'
+SciSlop (np.float64(0.859), 390)
+Binoculars (np.float64(0.687), 390)

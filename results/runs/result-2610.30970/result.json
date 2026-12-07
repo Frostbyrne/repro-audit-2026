@@ -1,0 +1,13 @@
+{
+ "id": "2610.30970",
+ "repo": "tardellirs/crivo-decision-encoders",
+ "commit": "afe322bb13781f294af8d66dfdf6d4b4ddb79927",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.9,
+ "observed": 0.0283,
+ "reported": 0.028,
+ "tolerance": 0.0006,
+ "abs_diff": 0.0002999999999999982,
+ "total_seconds": 61.1
+}

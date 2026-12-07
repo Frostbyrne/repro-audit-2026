@@ -1,0 +1,13 @@
+{
+ "id": "2610.33608",
+ "repo": "lmeribal/mycelium",
+ "commit": "289be4f1c1268a0c1f4babadcfa7e661bb60f1c9",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 6.8,
+ "observed": 0.75,
+ "reported": 0.75,
+ "tolerance": 0.00075,
+ "abs_diff": 0.0,
+ "total_seconds": 12.8
+}

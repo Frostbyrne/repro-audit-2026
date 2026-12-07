@@ -1,0 +1,13 @@
+{
+ "id": "2610.14162",
+ "repo": "HazyResearch/ncm",
+ "commit": "d1acbf2acbac25a790b6c178a9aad1a7e32580a4",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 319.2,
+ "observed": 99.55,
+ "reported": 99.5,
+ "tolerance": 1.99,
+ "abs_diff": 0.04999999999999716,
+ "total_seconds": 376.1
+}

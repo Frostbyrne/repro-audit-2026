@@ -1,0 +1,13 @@
+{
+ "id": "2609.40295",
+ "repo": "pangramlabs/WildAI",
+ "commit": "795a71852d569173fcdaca1db2a466109cd80814",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 389.5,
+ "observed": 0.0008294850692260997,
+ "reported": 0.00083,
+ "tolerance": 1.66e-05,
+ "abs_diff": 5.149307739002983e-07,
+ "total_seconds": 403.1
+}

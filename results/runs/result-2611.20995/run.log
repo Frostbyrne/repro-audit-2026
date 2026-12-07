@@ -1,0 +1,98 @@
+
+$ uv run python -m experiments.graph_gmrf
+[tree] n=64 graph_seed=0
+  colors=4 fill=1.00 score=1.94ms certificate=0.0e+00
+[tree] n=256 graph_seed=0
+  colors=4 fill=1.00 score=2.03ms certificate=0.0e+00
+[tree] n=576 graph_seed=0
+  colors=4 fill=1.00 score=2.22ms certificate=0.0e+00
+[tree] n=1024 graph_seed=0
+  colors=4 fill=1.00 score=2.60ms certificate=3.6e-12
+[lattice] n=64 graph_seed=0
+  colors=7 fill=1.99 score=2.00ms certificate=2.3e-13
+[lattice] n=256 graph_seed=0
+  colors=7 fill=2.85 score=2.62ms certificate=9.1e-13
+[lattice] n=576 graph_seed=0
+  colors=7 fill=3.41 score=3.93ms certificate=3.6e-12
+[lattice] n=1024 graph_seed=0
+  colors=7 fill=3.83 score=6.31ms certificate=3.6e-12
+[geometric] n=64 graph_seed=0
+  colors=13 fill=1.82 score=2.10ms certificate=4.5e-13
+[geometric] n=64 graph_seed=1
+  colors=12 fill=1.84 score=2.10ms certificate=0.0e+00
+[geometric] n=64 graph_seed=2
+  colors=12 fill=1.72 score=2.10ms certificate=2.3e-13
+[geometric] n=256 graph_seed=0
+  colors=14 fill=2.38 score=3.13ms certificate=0.0e+00
+[geometric] n=256 graph_seed=1
+  colors=13 fill=2.44 score=3.83ms certificate=1.8e-12
+[geometric] n=256 graph_seed=2
+  colors=14 fill=2.34 score=3.89ms certificate=0.0e+00
+[geometric] n=576 graph_seed=0
+  colors=15 fill=2.66 score=5.08ms certificate=0.0e+00
+[geometric] n=576 graph_seed=1
+  colors=14 fill=2.73 score=5.10ms certificate=3.6e-12
+[geometric] n=576 graph_seed=2
+  colors=14 fill=2.80 score=5.36ms certificate=3.6e-12
+[geometric] n=1024 graph_seed=0
+  colors=15 fill=3.05 score=8.63ms certificate=7.3e-12
+[geometric] n=1024 graph_seed=1
+  colors=16 fill=3.06 score=8.77ms certificate=1.5e-11
+[geometric] n=1024 graph_seed=2
+  colors=14 fill=3.13 score=8.44ms certificate=0.0e+00
+[expander] n=64 graph_seed=0
+  colors=7 fill=2.37 score=1.99ms certificate=4.5e-13
+[expander] n=64 graph_seed=1
+  colors=7 fill=2.43 score=2.00ms certificate=2.3e-13
+[expander] n=64 graph_seed=2
+  colors=7 fill=2.22 score=1.96ms certificate=0.0e+00
+[expander] n=256 graph_seed=0
+  colors=8 fill=4.63 score=3.25ms certificate=9.1e-13
+[expander] n=256 graph_seed=1
+  colors=7 fill=4.91 score=4.21ms certificate=0.0e+00
+[expander] n=256 graph_seed=2
+  colors=7 fill=4.72 score=4.07ms certificate=0.0e+00
+[expander] n=576 graph_seed=0
+  colors=7 fill=8.35 score=11.66ms certificate=1.8e-12
+[expander] n=576 graph_seed=1
+  colors=7 fill=8.32 score=11.45ms certificate=1.8e-12
+[expander] n=576 graph_seed=2
+  colors=7 fill=8.53 score=12.47ms certificate=1.8e-12
+[expander] n=1024 graph_seed=0
+  colors=8 fill=13.19 score=54.74ms certificate=3.6e-12
+[expander] n=1024 graph_seed=1
+  colors=8 fill=12.88 score=51.91ms certificate=0.0e+00
+[expander] n=1024 graph_seed=2
+  colors=8 fill=13.61 score=57.73ms certificate=0.0e+00
+[star] n=64 graph_seed=0
+  colors=64 fill=1.00 score=2.14ms certificate=0.0e+00
+[star] n=256 graph_seed=0
+  colors=256 fill=1.00 score=6.70ms certificate=1.8e-12
+[star] n=576 graph_seed=0
+  colors=576 fill=1.00 score=40.54ms certificate=3.1e-11
+[star] n=1024 graph_seed=0
+  colors=1024 fill=1.00 score=204.35ms certificate=2.4e-10
+family               n  colors  fill   score(ms)  cert       pattern
+binary tree            64       4  1.00       1.94 0.0e+00 1.000/1.000
+binary tree           256       4  1.00       2.03 0.0e+00 1.000/1.000
+binary tree           576       4  1.00       2.22 0.0e+00 1.000/1.000
+binary tree          1024       4  1.00       2.60 3.6e-12 1.000/1.000
+2D lattice             64       7  1.99       2.00 2.3e-13 1.000/1.000
+2D lattice            256       7  2.85       2.62 9.1e-13 1.000/1.000
+2D lattice            576       7  3.41       3.93 3.6e-12 1.000/1.000
+2D lattice           1024       7  3.83       6.31 3.6e-12 1.000/1.000
+planar geometric       64      13  1.82       2.10 4.5e-13 1.000/1.000
+planar geometric      256      14  2.38       3.13 0.0e+00 1.000/1.000
+planar geometric      576      15  2.66       5.08 0.0e+00 1.000/1.000
+planar geometric     1024      15  3.05       8.63 7.3e-12 1.000/1.000
+3-regular expander     64       7  2.37       1.99 4.5e-13 1.000/1.000
+3-regular expander    256       8  4.63       3.25 9.1e-13 1.000/1.000
+3-regular expander    576       7  8.35      11.66 1.8e-12 1.000/1.000
+3-regular expander   1024       8 13.19      54.74 3.6e-12 1.000/1.000
+star                   64      64  1.00       2.14 0.0e+00 1.000/1.000
+star                  256     256  1.00       6.70 1.8e-12 1.000/1.000
+star                  576     576  1.00      40.54 3.1e-11 1.000/1.000
+star                 1024    1024  1.00     204.35 2.4e-10 1.000/1.000
+wrote /home/runner/work/repro-audit-2026/repro-audit-2026/target/results/runs/graph_gmrf_suite.json
+wrote /home/runner/work/repro-audit-2026/repro-audit-2026/target/results/runs/graph_gmrf_suite.pdf
+wrote /home/runner/work/repro-audit-2026/repro-audit-2026/target/results/runs/graph_gmrf_suite.png

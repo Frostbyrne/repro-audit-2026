@@ -1,0 +1,13 @@
+{
+ "id": "2611.30895",
+ "repo": "bhc6/speak-when-you-see-it",
+ "commit": "4e51adada04e1b209a31565c3c2327d13eed8f56",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.5,
+ "observed": 14.3,
+ "reported": 14.3,
+ "tolerance": 0.05,
+ "abs_diff": 0.0,
+ "total_seconds": 0.9
+}

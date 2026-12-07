@@ -1,0 +1,13 @@
+{
+ "id": "2610.22321",
+ "repo": "Tsuki0512/AVC-Reward",
+ "commit": "eb0659862ff6888dcc8e92e3bf69c7590d59d54d",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 3.9,
+ "observed": 0.72806,
+ "reported": 0.728,
+ "tolerance": 0.001,
+ "abs_diff": 6.0000000000060005e-05,
+ "total_seconds": 18.5
+}

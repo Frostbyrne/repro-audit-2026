@@ -1,0 +1,21 @@
+
+$ python scripts/recompute_paper_tables.py
+Recomputed paper tables, Figure 3 counts, and recorded resource usage.
+{
+  "end_to_end": {
+    "Full": 81,
+    "SMT-only": 57,
+    "Lean-only": 60,
+    "One-shot": 63
+  },
+  "mean_seconds": {
+    "all_lean_seconds": 579.1677058128407,
+    "full_seconds": 119.31085774074074,
+    "composite_seconds": 94.27728945063427
+  },
+  "tokens_per_certificate_k": {
+    "all_lean_tokens_k": 24.87304938271605,
+    "full_tokens_k": 8.335777777777778,
+    "composite_tokens_k": 9.146913580246913
+  }
+}

@@ -1,0 +1,32 @@
+
+$ python vocab.py --datasets Wikitext --run_tag repro
+
+Loading Wikitext (streaming, capped at 100,000 documents)...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Collecting Wikitext corpus:   0%|          | 0/100000 [00:00<?, ?it/s]Collecting Wikitext corpus:   0%|          | 1/100000 [00:00<23:53:09,  1.16it/s]Collecting Wikitext corpus:   1%|          | 858/100000 [00:00<01:21, 1221.86it/s]Collecting Wikitext corpus:   2%|▏         | 1575/100000 [00:01<00:44, 2227.66it/s]Collecting Wikitext corpus:   2%|▏         | 2256/100000 [00:01<00:31, 3118.77it/s]Collecting Wikitext corpus:   3%|▎         | 2935/100000 [00:01<00:24, 3915.81it/s]Collecting Wikitext corpus:   4%|▎         | 3610/100000 [00:01<00:21, 4587.28it/s]Collecting Wikitext corpus:   4%|▍         | 4291/100000 [00:01<00:18, 5148.89it/s]Collecting Wikitext corpus:   5%|▌         | 5140/100000 [00:01<00:15, 6034.11it/s]Collecting Wikitext corpus:   6%|▌         | 5984/100000 [00:01<00:14, 6695.10it/s]Collecting Wikitext corpus:   7%|▋         | 6811/100000 [00:01<00:13, 7136.92it/s]Collecting Wikitext corpus:   8%|▊         | 7664/100000 [00:01<00:12, 7535.68it/s]Collecting Wikitext corpus:   8%|▊         | 8468/100000 [00:01<00:12, 7332.00it/s]Collecting Wikitext corpus:   9%|▉         | 9297/100000 [00:02<00:11, 7601.53it/s]Collecting Wikitext corpus:  10%|█         | 10084/100000 [00:02<00:12, 7445.74it/s]Collecting Wikitext corpus:  11%|█         | 10848/100000 [00:02<00:12, 7333.19it/s]Collecting Wikitext corpus:  12%|█▏        | 11595/100000 [00:02<00:12, 7178.32it/s]Collecting Wikitext corpus:  12%|█▏        | 12329/100000 [00:02<00:12, 7221.11it/s]Collecting Wikitext corpus:  13%|█▎        | 13162/100000 [00:02<00:11, 7539.02it/s]Collecting Wikitext corpus:  14%|█▍        | 14018/100000 [00:02<00:10, 7834.33it/s]Collecting Wikitext corpus:  15%|█▍        | 14807/100000 [00:02<00:11, 7478.06it/s]Collecting Wikitext corpus:  16%|█▌        | 15562/100000 [00:02<00:11, 7240.06it/s]Collecting Wikitext corpus:  16%|█▋        | 16292/100000 [00:03<00:11, 7105.05it/s]Collecting Wikitext corpus:  17%|█▋        | 17007/100000 [00:03<00:11, 7021.75it/s]Collecting Wikitext corpus:  18%|█▊        | 17770/100000 [00:03<00:11, 7194.95it/s]Collecting Wikitext corpus:  19%|█▊        | 18519/100000 [00:03<00:11, 7278.17it/s]Collecting Wikitext corpus:  19%|█▉        | 19338/100000 [00:03<00:10, 7543.55it/s]Collecting Wikitext corpus:  20%|██        | 20184/100000 [00:03<00:10, 7812.61it/s]Collecting Wikitext corpus:  21%|██        | 20968/100000 [00:03<00:10, 7714.73it/s]Collecting Wikitext corpus:  22%|██▏       | 21742/100000 [00:03<00:10, 7581.62it/s]Collecting Wikitext corpus:  23%|██▎       | 22611/100000 [00:03<00:09, 7903.60it/s]Collecting Wikitext corpus:  23%|██▎       | 23463/100000 [00:03<00:09, 8080.57it/s]Collecting Wikitext corpus:  24%|██▍       | 24273/100000 [00:04<00:09, 7685.86it/s]Collecting Wikitext corpus:  25%|██▌       | 25047/100000 [00:04<00:10, 7416.31it/s]Collecting Wikitext corpus:  26%|██▌       | 25870/100000 [00:04<00:09, 7645.65it/s]Collecting Wikitext corpus:  27%|██▋       | 26719/100000 [00:09<02:22, 512.54it/s] Collecting Wikitext corpus:  31%|███       | 30684/100000 [00:09<00:45, 1530.71it/s]Collecting Wikitext corpus:  35%|███▍      | 34622/100000 [00:09<00:22, 2886.95it/s]Collecting Wikitext corpus:  37%|███▋      | 36718/100000 [00:09<00:16, 3804.45it/s]
+Wikitext: corpus=23,767 docs | held-out eval=2,461 | train eval=5,000
+Evaluating Wikitext with vocab size 4096000...
+  Training llama on 23,767 documents...
+
+
+
+  Training llama_functionalizer on 23,767 documents...
+
+
+
+Losslessness [Wikitext / llama]: verified=197 failed=0 bypassed(OOV/UNK)=3
+Losslessness [Wikitext / llama_functionalizer]: verified=196 failed=0 bypassed(OOV/UNK)=4
+
+===============================================================================================================================================================================================
+ TOKENIZER COMPARISON SUMMARY
+===============================================================================================================================================================================================
++------------------------------+----------+--------+------------+-----------+----------+-------------+-----------------+-------------------+-----------------+---------------+----------------+
+| Tokenizer                    | Dataset  | Target | Actual Voc | Exhausted | Concepts | Density (%) | Chars/Tok (val) | Chars/Tok (train) | Chars/Tok Δ (%) | Density Δ (%) | Vocab Diff (%) |
++------------------------------+----------+--------+------------+-----------+----------+-------------+-----------------+-------------------+-----------------+---------------+----------------+
+| Llama Split Only             | Wikitext | 4096k  | 106023     | yes       | 86356    | 81.45       | 4.6045          | 4.7738            | -               | -             | -              |
+| Llama Split + Functionalizer | Wikitext | 4096k  | 90531      | yes       | 84712    | 93.57       | 3.9464          | 4.1007            | -14.29%         | +14.88%       | -14.61%        |
++------------------------------+----------+--------+------------+-----------+----------+-------------+-----------------+-------------------+-----------------+---------------+----------------+
+
+Vocabulary analysis finished!
+Results saved to ./results/vocab_results_repro.json
+Report saved to ./results/vocab_report_repro.md

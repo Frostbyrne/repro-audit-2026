@@ -1,0 +1,15 @@
+
+$ python scripts/report_cost.py
+| Correction | Generation | Forward at the sampler's weights | Update | Step | Copies in 40 steps | runs |
+|---|---|---|---|---|---|---|
+| On-policy training | 6.5 | 0.1 | 37.1 | 50.4 | 40.0 | 3 |
+| Score centering | 14.7 | 0.1 | 42.1 | 62.2 | 0.0 | 3 |
+| Importance sampling | 6.7 | 0.1 | 40.8 | 53.2 | 0.0 | 3 |
+| Importance sampling with resynchronization | 7.0 | 0.1 | 39.5 | 52.7 | 3.7 | 3 |
+| DLC w/o resynchronization | 14.5 | 56.6 | 41.7 | 118.2 | 0.0 | 3 |
+| DLC | 13.7 | 54.2 | 40.1 | 113.2 | 1.0 | 3 |
+
+Cells show the value computed here; a value in brackets is the paper's where the two differ after rounding.
+on-policy copy time per step: 1.17 s
+Importance sampling with resynchronization: copies per run [2, 4, 5], longest copy 1.76 s
+DLC: copies per run [1, 1, 1], longest copy 1.54 s

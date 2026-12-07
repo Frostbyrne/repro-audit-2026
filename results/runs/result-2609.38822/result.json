@@ -1,0 +1,13 @@
+{
+ "id": "2609.38822",
+ "repo": "guanqun-yang/SkillSeek",
+ "commit": "573a98be7ae4ee537463d1759f09e4511d333f66",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 9.8,
+ "observed": 0.5458,
+ "reported": 0.546,
+ "tolerance": 0.001,
+ "abs_diff": 0.000200000000000089,
+ "total_seconds": 89.9
+}

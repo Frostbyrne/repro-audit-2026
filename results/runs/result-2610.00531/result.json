@@ -1,0 +1,13 @@
+{
+ "id": "2610.00531",
+ "repo": "yerimoh/ScientificSlop",
+ "commit": "c21ab06c5bea3e6f311f2d2e230d8cc00dc3a76d",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.5,
+ "observed": 0.859,
+ "reported": 0.859,
+ "tolerance": 0.000859,
+ "abs_diff": 0.0,
+ "total_seconds": 12.8
+}

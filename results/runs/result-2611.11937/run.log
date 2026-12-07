@@ -1,0 +1,6 @@
+
+$ python max_retrieval/max_retrieval.py demo cold_count/seed0 --sizes 16,16384
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 3 files:  33%|███▎      | 1/3 [00:00<00:00,  9.15it/s]Fetching 3 files:  67%|██████▋   | 2/3 [00:00<00:00,  2.33it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00,  3.64it/s]
+cold_count/seed0  n =     16  cold: 100.00%   (recorded: cold 100.00)
+cold_count/seed0  n = 16,384  cold: 99.97%   (recorded: cold 99.97)

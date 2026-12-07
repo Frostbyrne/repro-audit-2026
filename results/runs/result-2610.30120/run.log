@@ -1,0 +1,37 @@
+
+$ cd eval/libero_policy && python scripts/analyze_policies.py paper --check
+63 policies, 189 evaluations, 94500 rollouts
+
+Tab. 2: success in %, mean of three evaluations x 10 tasks x 50 initial states
+  instruction embedded by BERT
+    CLIP-B/16            56.3     74.1     76.5     93.2   mean 75.0
+    SigLIP 2-B/16        72.3     78.8     84.1     90.3   mean 81.4
+    DINOv2-B/14          66.5     78.6     80.5     88.1   mean 78.4
+    DINOv3-B/16          68.4     72.7     80.7     94.4   mean 79.0
+    C-RADIOv3-B          66.0     79.9     74.9     92.3   mean 78.2
+    ALPS (Stage 1)       68.9     84.3     76.8     94.3   mean 81.1
+    ALPS                 69.7     85.1     86.5     92.2   mean 83.4
+  instruction embedded by own text tower
+    CLIP-B/16            61.5     84.3     79.1     91.9   mean 79.2
+    SigLIP 2-B/16        73.3     90.2     84.1     91.7   mean 84.8
+    C-RADIOv3-B          73.4     89.5     82.9     81.4   mean 81.8
+    ALPS                 78.5     87.4     82.6     93.7   mean 85.5
+
+Tab. S8: success [95% interval] worst task, tasks >= 80
+    CLIP-B/16        BERT            56.3 [43, 69] 23 1 | 74.1 [63, 84] 37 4 | 76.5 [70, 82] 56 5 | 93.2 [89, 97] 79 9
+    SigLIP 2-B/16    BERT            72.3 [55, 87] 29 6 | 78.8 [68, 88] 47 5 | 84.1 [75, 92] 55 8 | 90.3 [84, 95] 67 9
+    DINOv2-B/14      BERT            66.5 [54, 78] 29 3 | 78.6 [71, 87] 63 4 | 80.5 [74, 87] 62 4 | 88.1 [82, 93] 69 9
+    DINOv3-B/16      BERT            68.4 [57, 78] 40 4 | 72.7 [63, 82] 51 3 | 80.7 [73, 87] 52 7 | 94.4 [92, 97] 89 10
+    C-RADIOv3-B      BERT            66.0 [53, 78] 39 5 | 79.9 [70, 89] 53 6 | 74.9 [67, 83] 58 4 | 92.3 [88, 96] 77 9
+    ALPS (Stage 1)   BERT            68.9 [57, 80] 33 2 | 84.3 [76, 91] 61 7 | 76.8 [65, 86] 32 5 | 94.3 [92, 97] 88 10
+    ALPS             BERT            69.7 [59, 80] 44 3 | 85.1 [79, 91] 71 6 | 86.5 [81, 91] 73 7 | 92.2 [88, 96] 79 9
+    CLIP-B/16        own text tower  61.5 [50, 73] 31 1 | 84.3 [74, 93] 53 7 | 79.1 [71, 87] 47 6 | 91.9 [89, 95] 87 10
+    SigLIP 2-B/16    own text tower  73.3 [63, 83] 46 3 | 90.2 [83, 96] 69 8 | 84.1 [77, 91] 68 6 | 91.7 [87, 96] 77 9
+    C-RADIOv3-B      own text tower  73.4 [61, 84] 36 4 | 89.5 [83, 94] 67 9 | 82.9 [76, 89] 63 7 | 81.4 [66, 93] 24 7
+    ALPS             own text tower  78.5 [68, 88] 51 5 | 87.4 [79, 94] 57 8 | 82.6 [74, 90] 55 5 | 93.7 [90, 97] 84 10
+
+Sec. S3: SigLIP 2 + Stage 2 with BERT: LIBERO-Long 74.4, LIBERO-Goal 79.0, LIBERO-Spatial 82.4
+
+Retrainings of ALPS (3 per suite and embedding): BERT 82.1%, own text tower 85.2%, gain +3.1 points, 95% interval [-0.9, +7.1]; per training seed {0: 3.2, 1: 6.2, 2: -0.2}
+
+check against /home/runner/work/repro-audit-2026/repro-audit-2026/target/eval/libero_policy/paper_numbers.json: 560 of 560 printed values reproduced

@@ -1,0 +1,13 @@
+{
+ "id": "2610.30524",
+ "repo": "FormalCert-AI/llm2cert",
+ "commit": "37b6a0484fc8b532bb29588b56f5993193c42fcc",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.2,
+ "observed": 119.31085774074074,
+ "reported": 119.31,
+ "tolerance": 0.11931,
+ "abs_diff": 0.0008577407407415194,
+ "total_seconds": 23.2
+}

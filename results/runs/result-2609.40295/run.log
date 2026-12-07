@@ -1,0 +1,5 @@
+
+$ python -m wildai.laws.run --targets c4 --workers 4 && grep '^ours_logshare_11,c4,all,,,' results/laws/scores.csv
+118 fits (387 s)
+wrote /home/runner/work/repro-audit-2026/repro-audit-2026/target/results/laws (388 s)
+ours_logshare_11,c4,all,,,74,51,12,0.0008294850692260997,0.0006403155702156476,0.01409018416839698,0.014225270495371032

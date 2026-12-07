@@ -1,0 +1,13 @@
+{
+ "id": "2610.06191",
+ "repo": "bennidict23/judged-useless-queried-anyway",
+ "commit": "d0eb065e4f1e522fc824ec34bda3f194d48537e3",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 28.6,
+ "observed": 0.478,
+ "reported": 0.478,
+ "tolerance": 0.0006,
+ "abs_diff": 0.0,
+ "total_seconds": 29.0
+}

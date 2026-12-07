@@ -1,0 +1,11 @@
+
+$ make extract-paper-runs && mkdir -p results/figures && PYTHONPATH=. python scripts/plot_success_grid.py && python -c "import json; d=json.load(open('results/figures/success_grid_numbers.json')); print('gpt54mini_JH', d['gpt-5.4-mini']['J+H']['mean'])"
+extracting results/paper_runs/final-runs-gpt-5.4-mini.tar.gz
+extracting results/paper_runs/final-runs-gpt-oss-120b.tar.gz
+extracting results/paper_runs/final-runs-gpt-oss-20b.tar.gz
+extracting results/paper_runs/final-runs-qwen122b-llm.tar.gz
+extracting results/paper_runs/final-runs-qwen27b-llm.tar.gz
+extracting results/paper_runs/final-runs-qwen9b-llm.tar.gz
+paper runs extracted to results/bench/final/
+saved results/figures/success_grid_6models.{png,pdf} + success_grid_numbers.json
+gpt54mini_JH 93.0

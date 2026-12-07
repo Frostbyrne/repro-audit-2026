@@ -1,0 +1,236 @@
+
+$ python benchmark/scripts/benchmark_eval.py --csv benchmark/data/benchmark_all_data_all_models.csv --output_dir outputs/benchmark --deltas 0 0.05 0.1 0.15 0.2 0.25 0.3 0.5 && python -c "import pandas as pd; d=pd.read_csv('outputs/benchmark/benchmark_metrics.csv'); r=d[(d.predictor=='AVC-RewardModel (Ours)')&(d.dimension=='overall_arithmetic')&((d.delta-0.2).abs()<1e-9)].iloc[0]; print('DPAIR02=%.6f PLCC=%.6f SRCC=%.6f' % (r.pairwise_acc, r.PLCC_5PL, r.SRCC))"
+                     predictor          dimension   n  delta  pairwise_acc  pairwise_pairs  PLCC_5PL  PLCC_mapping_success      SRCC
+                Gemini-3.1-Pro              macro 706   0.00      0.541080          195119  0.197365                  True  0.103105
+                Gemini-3.1-Pro              macro 706   0.05      0.549106          161140  0.197365                  True  0.103105
+                Gemini-3.1-Pro              macro 706   0.10      0.565696          106171  0.197365                  True  0.103105
+                Gemini-3.1-Pro              macro 706   0.15      0.593876           82508  0.197365                  True  0.103105
+                Gemini-3.1-Pro              macro 706   0.20      0.619320           56642  0.197365                  True  0.103105
+                Gemini-3.1-Pro              macro 706   0.25      0.622892           50882  0.197365                  True  0.103105
+                Gemini-3.1-Pro              macro 706   0.30      0.623016           45860  0.197365                  True  0.103105
+                Gemini-3.1-Pro              macro 706   0.50      0.623717           38491  0.197365                  True  0.103105
+                Gemini-3.1-Pro           temporal 706   0.00      0.530209          194397  0.204731                  True  0.075892
+                Gemini-3.1-Pro           temporal 706   0.05      0.535303          167137  0.204731                  True  0.075892
+                Gemini-3.1-Pro           temporal 706   0.10      0.543453          111236  0.204731                  True  0.075892
+                Gemini-3.1-Pro           temporal 706   0.15      0.559930           87352  0.204731                  True  0.075892
+                Gemini-3.1-Pro           temporal 706   0.20      0.580657           57131  0.204731                  True  0.075892
+                Gemini-3.1-Pro           temporal 706   0.25      0.586122           51520  0.204731                  True  0.075892
+                Gemini-3.1-Pro           temporal 706   0.30      0.584625           47421  0.204731                  True  0.075892
+                Gemini-3.1-Pro           temporal 706   0.50      0.584223           38968  0.204731                  True  0.075892
+                Gemini-3.1-Pro       fine_grained 706   0.00      0.533529          204763  0.181894                  True  0.088059
+                Gemini-3.1-Pro       fine_grained 706   0.05      0.544190          167876  0.181894                  True  0.088059
+                Gemini-3.1-Pro       fine_grained 706   0.10      0.555261          116121  0.181894                  True  0.088059
+                Gemini-3.1-Pro       fine_grained 706   0.15      0.577701           90591  0.181894                  True  0.088059
+                Gemini-3.1-Pro       fine_grained 706   0.20      0.605088           64194  0.181894                  True  0.088059
+                Gemini-3.1-Pro       fine_grained 706   0.25      0.616940           57944  0.181894                  True  0.088059
+                Gemini-3.1-Pro       fine_grained 706   0.30      0.620836           53883  0.181894                  True  0.088059
+                Gemini-3.1-Pro       fine_grained 706   0.50      0.627737           45985  0.181894                  True  0.088059
+                Gemini-3.1-Pro overall_arithmetic 706   0.00      0.541579          232716  0.245762                  True  0.117660
+                Gemini-3.1-Pro overall_arithmetic 706   0.05      0.556662          166029  0.245762                  True  0.117660
+                Gemini-3.1-Pro overall_arithmetic 706   0.10      0.575448          116199  0.245762                  True  0.117660
+                Gemini-3.1-Pro overall_arithmetic 706   0.15      0.602182           86224  0.245762                  True  0.117660
+                Gemini-3.1-Pro overall_arithmetic 706   0.20      0.615718           70352  0.245762                  True  0.117660
+                Gemini-3.1-Pro overall_arithmetic 706   0.25      0.631421           60485  0.245762                  True  0.117660
+                Gemini-3.1-Pro overall_arithmetic 706   0.30      0.641473           53579  0.245762                  True  0.117660
+                Gemini-3.1-Pro overall_arithmetic 706   0.50      0.654608           31512  0.245762                  True  0.117660
+Qwen3-Omni-Thinking (Baseline)              macro 706   0.00      0.554746          195119  0.211587                  True  0.142778
+Qwen3-Omni-Thinking (Baseline)              macro 706   0.05      0.556994          161140  0.211587                  True  0.142778
+Qwen3-Omni-Thinking (Baseline)              macro 706   0.10      0.567043          106171  0.211587                  True  0.142778
+Qwen3-Omni-Thinking (Baseline)              macro 706   0.15      0.566448           82508  0.211587                  True  0.142778
+Qwen3-Omni-Thinking (Baseline)              macro 706   0.20      0.593394           56642  0.211587                  True  0.142778
+Qwen3-Omni-Thinking (Baseline)              macro 706   0.25      0.602846           50882  0.211587                  True  0.142778
+Qwen3-Omni-Thinking (Baseline)              macro 706   0.30      0.618927           45860  0.211587                  True  0.142778
+Qwen3-Omni-Thinking (Baseline)              macro 706   0.50      0.617378           38491  0.211587                  True  0.142778
+Qwen3-Omni-Thinking (Baseline)           temporal 706   0.00      0.552519          194397  0.344182                  True  0.129666
+Qwen3-Omni-Thinking (Baseline)           temporal 706   0.05      0.561838          167137  0.344182                  True  0.129666
+Qwen3-Omni-Thinking (Baseline)           temporal 706   0.10      0.562439          111236  0.344182                  True  0.129666
+Qwen3-Omni-Thinking (Baseline)           temporal 706   0.15      0.564566           87352  0.344182                  True  0.129666
+Qwen3-Omni-Thinking (Baseline)           temporal 706   0.20      0.590424           57131  0.344182                  True  0.129666
+Qwen3-Omni-Thinking (Baseline)           temporal 706   0.25      0.598622           51520  0.344182                  True  0.129666
+Qwen3-Omni-Thinking (Baseline)           temporal 706   0.30      0.600472           47421  0.344182                  True  0.129666
+Qwen3-Omni-Thinking (Baseline)           temporal 706   0.50      0.617096           38968  0.344182                  True  0.129666
+Qwen3-Omni-Thinking (Baseline)       fine_grained 706   0.00      0.552031          204763  0.288718                  True  0.133554
+Qwen3-Omni-Thinking (Baseline)       fine_grained 706   0.05      0.558713          167876  0.288718                  True  0.133554
+Qwen3-Omni-Thinking (Baseline)       fine_grained 706   0.10      0.568355          116121  0.288718                  True  0.133554
+Qwen3-Omni-Thinking (Baseline)       fine_grained 706   0.15      0.581382           90591  0.288718                  True  0.133554
+Qwen3-Omni-Thinking (Baseline)       fine_grained 706   0.20      0.618033           64194  0.288718                  True  0.133554
+Qwen3-Omni-Thinking (Baseline)       fine_grained 706   0.25      0.621065           57944  0.288718                  True  0.133554
+Qwen3-Omni-Thinking (Baseline)       fine_grained 706   0.30      0.613032           53883  0.288718                  True  0.133554
+Qwen3-Omni-Thinking (Baseline)       fine_grained 706   0.50      0.639121           45985  0.288718                  True  0.133554
+Qwen3-Omni-Thinking (Baseline) overall_arithmetic 706   0.00      0.554895          232716  0.347351                  True  0.153919
+Qwen3-Omni-Thinking (Baseline) overall_arithmetic 706   0.05      0.566088          166029  0.347351                  True  0.153919
+Qwen3-Omni-Thinking (Baseline) overall_arithmetic 706   0.10      0.569596          116199  0.347351                  True  0.153919
+Qwen3-Omni-Thinking (Baseline) overall_arithmetic 706   0.15      0.582228           86224  0.347351                  True  0.153919
+Qwen3-Omni-Thinking (Baseline) overall_arithmetic 706   0.20      0.605200           70352  0.347351                  True  0.153919
+Qwen3-Omni-Thinking (Baseline) overall_arithmetic 706   0.25      0.630834           60485  0.347351                  True  0.153919
+Qwen3-Omni-Thinking (Baseline) overall_arithmetic 706   0.30      0.640549           53579  0.347351                  True  0.153919
+Qwen3-Omni-Thinking (Baseline) overall_arithmetic 706   0.50      0.698654           31512  0.347351                  True  0.153919
+           Qwen3-Omni-Instruct              macro 706   0.00      0.543571          195119  0.202854                  True  0.110727
+           Qwen3-Omni-Instruct              macro 706   0.05      0.548985          161140  0.202854                  True  0.110727
+           Qwen3-Omni-Instruct              macro 706   0.10      0.570721          106171  0.202854                  True  0.110727
+           Qwen3-Omni-Instruct              macro 706   0.15      0.580235           82508  0.202854                  True  0.110727
+           Qwen3-Omni-Instruct              macro 706   0.20      0.609645           56642  0.202854                  True  0.110727
+           Qwen3-Omni-Instruct              macro 706   0.25      0.617065           50882  0.202854                  True  0.110727
+           Qwen3-Omni-Instruct              macro 706   0.30      0.626668           45860  0.202854                  True  0.110727
+           Qwen3-Omni-Instruct              macro 706   0.50      0.625809           38491  0.202854                  True  0.110727
+           Qwen3-Omni-Instruct           temporal 706   0.00      0.564767          194397  0.226172                  True  0.161811
+           Qwen3-Omni-Instruct           temporal 706   0.05      0.568444          167137  0.226172                  True  0.161811
+           Qwen3-Omni-Instruct           temporal 706   0.10      0.571573          111236  0.226172                  True  0.161811
+           Qwen3-Omni-Instruct           temporal 706   0.15      0.569735           87352  0.226172                  True  0.161811
+           Qwen3-Omni-Instruct           temporal 706   0.20      0.561166           57131  0.226172                  True  0.161811
+           Qwen3-Omni-Instruct           temporal 706   0.25      0.553562           51520  0.226172                  True  0.161811
+           Qwen3-Omni-Instruct           temporal 706   0.30      0.559204           47421  0.226172                  True  0.161811
+           Qwen3-Omni-Instruct           temporal 706   0.50      0.573355           38968  0.226172                  True  0.161811
+           Qwen3-Omni-Instruct       fine_grained 706   0.00      0.540381          204763  0.205959                  True  0.105623
+           Qwen3-Omni-Instruct       fine_grained 706   0.05      0.549212          167876  0.205959                  True  0.105623
+           Qwen3-Omni-Instruct       fine_grained 706   0.10      0.553255          116121  0.205959                  True  0.105623
+           Qwen3-Omni-Instruct       fine_grained 706   0.15      0.561667           90591  0.205959                  True  0.105623
+           Qwen3-Omni-Instruct       fine_grained 706   0.20      0.589222           64194  0.205959                  True  0.105623
+           Qwen3-Omni-Instruct       fine_grained 706   0.25      0.587826           57944  0.205959                  True  0.105623
+           Qwen3-Omni-Instruct       fine_grained 706   0.30      0.582484           53883  0.205959                  True  0.105623
+           Qwen3-Omni-Instruct       fine_grained 706   0.50      0.600598           45985  0.205959                  True  0.105623
+           Qwen3-Omni-Instruct overall_arithmetic 706   0.00      0.548011          232716  0.256623                  True  0.136380
+           Qwen3-Omni-Instruct overall_arithmetic 706   0.05      0.560197          166029  0.256623                  True  0.136380
+           Qwen3-Omni-Instruct overall_arithmetic 706   0.10      0.564248          116199  0.256623                  True  0.136380
+           Qwen3-Omni-Instruct overall_arithmetic 706   0.15      0.575275           86224  0.256623                  True  0.136380
+           Qwen3-Omni-Instruct overall_arithmetic 706   0.20      0.589194           70352  0.256623                  True  0.136380
+           Qwen3-Omni-Instruct overall_arithmetic 706   0.25      0.611780           60485  0.256623                  True  0.136380
+           Qwen3-Omni-Instruct overall_arithmetic 706   0.30      0.624312           53579  0.256623                  True  0.136380
+           Qwen3-Omni-Instruct overall_arithmetic 706   0.50      0.687532           31512  0.256623                  True  0.136380
+        AVC-RewardModel (Ours)              macro 706   0.00      0.560571          195119  0.410433                  True  0.187903
+        AVC-RewardModel (Ours)              macro 706   0.05      0.576551          161140  0.410433                  True  0.187903
+        AVC-RewardModel (Ours)              macro 706   0.10      0.602782          106171  0.410433                  True  0.187903
+        AVC-RewardModel (Ours)              macro 706   0.15      0.625739           82508  0.410433                  True  0.187903
+        AVC-RewardModel (Ours)              macro 706   0.20      0.687776           56642  0.410433                  True  0.187903
+        AVC-RewardModel (Ours)              macro 706   0.25      0.701260           50882  0.410433                  True  0.187903
+        AVC-RewardModel (Ours)              macro 706   0.30      0.709856           45860  0.410433                  True  0.187903
+        AVC-RewardModel (Ours)              macro 706   0.50      0.708516           38491  0.410433                  True  0.187903
+        AVC-RewardModel (Ours)           temporal 706   0.00      0.577403          194397  0.407971                  True  0.197232
+        AVC-RewardModel (Ours)           temporal 706   0.05      0.588368          167137  0.407971                  True  0.197232
+        AVC-RewardModel (Ours)           temporal 706   0.10      0.630875          111236  0.407971                  True  0.197232
+        AVC-RewardModel (Ours)           temporal 706   0.15      0.649046           87352  0.407971                  True  0.197232
+        AVC-RewardModel (Ours)           temporal 706   0.20      0.717185           57131  0.407971                  True  0.197232
+        AVC-RewardModel (Ours)           temporal 706   0.25      0.734152           51520  0.407971                  True  0.197232
+        AVC-RewardModel (Ours)           temporal 706   0.30      0.748065           47421  0.407971                  True  0.197232
+        AVC-RewardModel (Ours)           temporal 706   0.50      0.761663           38968  0.407971                  True  0.197232
+        AVC-RewardModel (Ours)       fine_grained 706   0.00      0.585692          204763  0.458817                  True  0.228841
+        AVC-RewardModel (Ours)       fine_grained 706   0.05      0.606921          167876  0.458817                  True  0.228841
+        AVC-RewardModel (Ours)       fine_grained 706   0.10      0.650481          116121  0.458817                  True  0.228841
+        AVC-RewardModel (Ours)       fine_grained 706   0.15      0.678130           90591  0.458817                  True  0.228841
+        AVC-RewardModel (Ours)       fine_grained 706   0.20      0.742850           64194  0.458817                  True  0.228841
+        AVC-RewardModel (Ours)       fine_grained 706   0.25      0.754245           57944  0.458817                  True  0.228841
+        AVC-RewardModel (Ours)       fine_grained 706   0.30      0.764109           53883  0.458817                  True  0.228841
+        AVC-RewardModel (Ours)       fine_grained 706   0.50      0.776753           45985  0.458817                  True  0.228841
+        AVC-RewardModel (Ours) overall_arithmetic 706   0.00      0.586395          232716  0.493454                  True  0.244059
+        AVC-RewardModel (Ours) overall_arithmetic 706   0.05      0.619292          166029  0.493454                  True  0.244059
+        AVC-RewardModel (Ours) overall_arithmetic 706   0.10      0.660582          116199  0.493454                  True  0.244059
+        AVC-RewardModel (Ours) overall_arithmetic 706   0.15      0.699799           86224  0.493454                  True  0.244059
+        AVC-RewardModel (Ours) overall_arithmetic 706   0.20      0.728060           70352  0.493454                  True  0.244059
+        AVC-RewardModel (Ours) overall_arithmetic 706   0.25      0.745309           60485  0.493454                  True  0.244059
+        AVC-RewardModel (Ours) overall_arithmetic 706   0.30      0.756649           53579  0.493454                  True  0.244059
+        AVC-RewardModel (Ours) overall_arithmetic 706   0.50      0.831112           31512  0.493454                  True  0.244059
+            SFT Only (Table 4)              macro 686   0.00      0.577899          183448  0.230795                  True  0.210062
+            SFT Only (Table 4)              macro 686   0.05      0.593735          151587  0.230795                  True  0.210062
+            SFT Only (Table 4)              macro 686   0.10      0.618427           98913  0.230795                  True  0.210062
+            SFT Only (Table 4)              macro 686   0.15      0.621019           76856  0.230795                  True  0.210062
+            SFT Only (Table 4)              macro 686   0.20      0.642075           52444  0.230795                  True  0.210062
+            SFT Only (Table 4)              macro 686   0.25      0.642014           46918  0.230795                  True  0.210062
+            SFT Only (Table 4)              macro 686   0.30      0.644823           42431  0.230795                  True  0.210062
+            SFT Only (Table 4)              macro 686   0.50      0.642118           35840  0.230795                  True  0.210062
+            SFT Only (Table 4)           temporal 686   0.00      0.552757          183151  0.229681                  True  0.143686
+            SFT Only (Table 4)           temporal 686   0.05      0.558251          157138  0.229681                  True  0.143686
+            SFT Only (Table 4)           temporal 686   0.10      0.584395          104189  0.229681                  True  0.143686
+            SFT Only (Table 4)           temporal 686   0.15      0.598859           81495  0.229681                  True  0.143686
+            SFT Only (Table 4)           temporal 686   0.20      0.645989           53398  0.229681                  True  0.143686
+            SFT Only (Table 4)           temporal 686   0.25      0.648276           48241  0.229681                  True  0.143686
+            SFT Only (Table 4)           temporal 686   0.30      0.649877           44303  0.229681                  True  0.143686
+            SFT Only (Table 4)           temporal 686   0.50      0.660563           36565  0.229681                  True  0.143686
+            SFT Only (Table 4)       fine_grained 686   0.00      0.566475          192786  0.282527                  True  0.177435
+            SFT Only (Table 4)       fine_grained 686   0.05      0.583391          158357  0.282527                  True  0.177435
+            SFT Only (Table 4)       fine_grained 686   0.10      0.612410          109394  0.282527                  True  0.177435
+            SFT Only (Table 4)       fine_grained 686   0.15      0.629941           85577  0.282527                  True  0.177435
+            SFT Only (Table 4)       fine_grained 686   0.20      0.683636           60168  0.282527                  True  0.177435
+            SFT Only (Table 4)       fine_grained 686   0.25      0.698009           54447  0.282527                  True  0.177435
+            SFT Only (Table 4)       fine_grained 686   0.30      0.693490           51124  0.282527                  True  0.177435
+            SFT Only (Table 4)       fine_grained 686   0.50      0.713728           43649  0.282527                  True  0.177435
+            SFT Only (Table 4) overall_arithmetic 686   0.00      0.584750          219541  0.295176                  True  0.244439
+            SFT Only (Table 4) overall_arithmetic 686   0.05      0.609295          156645  0.295176                  True  0.244439
+            SFT Only (Table 4) overall_arithmetic 686   0.10      0.636099          108814  0.295176                  True  0.244439
+            SFT Only (Table 4) overall_arithmetic 686   0.15      0.663326           80615  0.295176                  True  0.244439
+            SFT Only (Table 4) overall_arithmetic 686   0.20      0.678781           65902  0.295176                  True  0.244439
+            SFT Only (Table 4) overall_arithmetic 686   0.25      0.687189           56622  0.295176                  True  0.244439
+            SFT Only (Table 4) overall_arithmetic 686   0.30      0.693816           50388  0.295176                  True  0.244439
+            SFT Only (Table 4) overall_arithmetic 686   0.50      0.742876           29620  0.295176                  True  0.244439
+                      AV-Align overall_arithmetic 706   0.00      0.577337          232716  0.301107                  True  0.214636
+                      AV-Align overall_arithmetic 706   0.05      0.600335          166029  0.301107                  True  0.214636
+                      AV-Align overall_arithmetic 706   0.10      0.629644          116199  0.301107                  True  0.214636
+                      AV-Align overall_arithmetic 706   0.15      0.654162           86224  0.301107                  True  0.214636
+                      AV-Align overall_arithmetic 706   0.20      0.673847           70352  0.301107                  True  0.214636
+                      AV-Align overall_arithmetic 706   0.25      0.682194           60485  0.301107                  True  0.214636
+                      AV-Align overall_arithmetic 706   0.30      0.687788           53579  0.301107                  True  0.214636
+                      AV-Align overall_arithmetic 706   0.50      0.714252           31512  0.301107                  True  0.214636
+                        DeSync overall_arithmetic 706   0.00      0.520589          232716  0.280336                  True  0.061500
+                        DeSync overall_arithmetic 706   0.05      0.529389          166029  0.280336                  True  0.061500
+                        DeSync overall_arithmetic 706   0.10      0.544011          116199  0.280336                  True  0.061500
+                        DeSync overall_arithmetic 706   0.15      0.563909           86224  0.280336                  True  0.061500
+                        DeSync overall_arithmetic 706   0.20      0.580197           70352  0.280336                  True  0.061500
+                        DeSync overall_arithmetic 706   0.25      0.576771           60485  0.280336                  True  0.061500
+                        DeSync overall_arithmetic 706   0.30      0.581982           53579  0.280336                  True  0.061500
+                        DeSync overall_arithmetic 706   0.50      0.620605           31512  0.280336                  True  0.061500
+                     ImageBind overall_arithmetic 706   0.00      0.555643          232716  0.218842                  True  0.154225
+                     ImageBind overall_arithmetic 706   0.05      0.569557          166029  0.218842                  True  0.154225
+                     ImageBind overall_arithmetic 706   0.10      0.579360          116199  0.218842                  True  0.154225
+                     ImageBind overall_arithmetic 706   0.15      0.595901           86224  0.218842                  True  0.154225
+                     ImageBind overall_arithmetic 706   0.20      0.625128           70352  0.218842                  True  0.154225
+                     ImageBind overall_arithmetic 706   0.25      0.636654           60485  0.218842                  True  0.154225
+                     ImageBind overall_arithmetic 706   0.30      0.643517           53579  0.218842                  True  0.154225
+                     ImageBind overall_arithmetic 706   0.50      0.663811           31512  0.218842                  True  0.154225
+                         PEAVS overall_arithmetic 706   0.00      0.490598          232716  0.075000                  True -0.026042
+                         PEAVS overall_arithmetic 706   0.05      0.485740          166029  0.075000                  True -0.026042
+                         PEAVS overall_arithmetic 706   0.10      0.491863          116199  0.075000                  True -0.026042
+                         PEAVS overall_arithmetic 706   0.15      0.499658           86224  0.075000                  True -0.026042
+                         PEAVS overall_arithmetic 706   0.20      0.504968           70352  0.075000                  True -0.026042
+                         PEAVS overall_arithmetic 706   0.25      0.504299           60485  0.075000                  True -0.026042
+                         PEAVS overall_arithmetic 706   0.30      0.496668           53579  0.075000                  True -0.026042
+                         PEAVS overall_arithmetic 706   0.50      0.487465           31512  0.075000                  True -0.026042
+                    JavisScore overall_arithmetic 706   0.00      0.553555          232716  0.180364                  True  0.147229
+                    JavisScore overall_arithmetic 706   0.05      0.566383          166029  0.180364                  True  0.147229
+                    JavisScore overall_arithmetic 706   0.10      0.574101          116199  0.180364                  True  0.147229
+                    JavisScore overall_arithmetic 706   0.15      0.587377           86224  0.180364                  True  0.147229
+                    JavisScore overall_arithmetic 706   0.20      0.611113           70352  0.180364                  True  0.147229
+                    JavisScore overall_arithmetic 706   0.25      0.622535           60485  0.180364                  True  0.147229
+                    JavisScore overall_arithmetic 706   0.30      0.627111           53579  0.180364                  True  0.147229
+                    JavisScore overall_arithmetic 706   0.50      0.646452           31512  0.180364                  True  0.147229
+                      AVHScore overall_arithmetic 706   0.00      0.540092          232716  0.170796                  True  0.109868
+                      AVHScore overall_arithmetic 706   0.05      0.549862          166029  0.170796                  True  0.109868
+                      AVHScore overall_arithmetic 706   0.10      0.554506          116199  0.170796                  True  0.109868
+                      AVHScore overall_arithmetic 706   0.15      0.568751           86224  0.170796                  True  0.109868
+                      AVHScore overall_arithmetic 706   0.20      0.595065           70352  0.170796                  True  0.109868
+                      AVHScore overall_arithmetic 706   0.25      0.606828           60485  0.170796                  True  0.109868
+                      AVHScore overall_arithmetic 706   0.30      0.610631           53579  0.170796                  True  0.109868
+                      AVHScore overall_arithmetic 706   0.50      0.632013           31512  0.170796                  True  0.109868
+               AVSyncEvaluator overall_arithmetic 706   0.00      0.502522          232716  0.108487                  True  0.007595
+               AVSyncEvaluator overall_arithmetic 706   0.05      0.499919          166029  0.108487                  True  0.007595
+               AVSyncEvaluator overall_arithmetic 706   0.10      0.505732          116199  0.108487                  True  0.007595
+               AVSyncEvaluator overall_arithmetic 706   0.15      0.526240           86224  0.108487                  True  0.007595
+               AVSyncEvaluator overall_arithmetic 706   0.20      0.554071           70352  0.108487                  True  0.007595
+               AVSyncEvaluator overall_arithmetic 706   0.25      0.564421           60485  0.108487                  True  0.007595
+               AVSyncEvaluator overall_arithmetic 706   0.30      0.569169           53579  0.108487                  True  0.007595
+               AVSyncEvaluator overall_arithmetic 706   0.50      0.595186           31512  0.108487                  True  0.007595
+      AV-Consistency Evaluator overall_arithmetic 706   0.00      0.561502          232716  0.286308                  True  0.172755
+      AV-Consistency Evaluator overall_arithmetic 706   0.05      0.584964          166029  0.286308                  True  0.172755
+      AV-Consistency Evaluator overall_arithmetic 706   0.10      0.610065          116199  0.286308                  True  0.172755
+      AV-Consistency Evaluator overall_arithmetic 706   0.15      0.636111           86224  0.286308                  True  0.172755
+      AV-Consistency Evaluator overall_arithmetic 706   0.20      0.663641           70352  0.286308                  True  0.172755
+      AV-Consistency Evaluator overall_arithmetic 706   0.25      0.678466           60485  0.286308                  True  0.172755
+      AV-Consistency Evaluator overall_arithmetic 706   0.30      0.685054           53579  0.286308                  True  0.172755
+      AV-Consistency Evaluator overall_arithmetic 706   0.50      0.713982           31512  0.286308                  True  0.172755
+                    AGAV-Rater overall_arithmetic 706   0.00      0.580345          232716  0.261432                  True  0.226086
+                    AGAV-Rater overall_arithmetic 706   0.05      0.593496          166029  0.261432                  True  0.226086
+                    AGAV-Rater overall_arithmetic 706   0.10      0.602152          116199  0.261432                  True  0.226086
+                    AGAV-Rater overall_arithmetic 706   0.15      0.620199           86224  0.261432                  True  0.226086
+                    AGAV-Rater overall_arithmetic 706   0.20      0.646208           70352  0.261432                  True  0.226086
+                    AGAV-Rater overall_arithmetic 706   0.25      0.660428           60485  0.261432                  True  0.226086
+                    AGAV-Rater overall_arithmetic 706   0.30      0.662760           53579  0.261432                  True  0.226086
+                    AGAV-Rater overall_arithmetic 706   0.50      0.692942           31512  0.261432                  True  0.226086
+DPAIR02=0.728060 PLCC=0.493454 SRCC=0.244059

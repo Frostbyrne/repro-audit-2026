@@ -1,0 +1,13 @@
+{
+ "id": "2609.15991",
+ "repo": "connor-makowski/functionalizer",
+ "commit": "2b2750eab947aa7359b7b64d6e39412106ed5b1f",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 35.6,
+ "observed": -14.29,
+ "reported": -14.29,
+ "tolerance": 0.014289999999999999,
+ "abs_diff": 0.0,
+ "total_seconds": 170.1
+}

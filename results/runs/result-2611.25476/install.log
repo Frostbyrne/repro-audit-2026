@@ -1,0 +1,21 @@
+
+$ pip install uv
+Collecting uv
+  Downloading uv-0.13.13-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (11 kB)
+Downloading uv-0.13.13-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (17.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.9/17.9 MB 243.8 MB/s  0:00:00
+Installing collected packages: uv
+Successfully installed uv-0.13.13
+
+$ uv sync --locked
+Using CPython 3.14.10 interpreter at: /opt/hostedtoolcache/Python/3.14.10/x64/bin/python3.14
+Creating virtual environment at: .venv
+Resolved 70 packages in 0.84ms
+   Building weightcode @ file:///home/runner/work/repro-audit-2026/repro-audit-2026/target
+Downloading numpy (15.9MiB)
+ Downloaded numpy
+      Built weightcode @ file:///home/runner/work/repro-audit-2026/repro-audit-2026/target
+Prepared 2 packages in 609ms
+Installed 2 packages in 6ms
+ + numpy==2.5.4
+ + weightcode==0.0.1 (from file:///home/runner/work/repro-audit-2026/repro-audit-2026/target)

@@ -1,0 +1,6 @@
+
+$ python3 scripts/diagnose_benchmark.py data/benchmarks/MATH-500/difficulty.csv
+Items: 500
+Normalization: per-benchmark min-max to [0, 1]
+DDM: 0.163502
+Max Gap: 0.058498

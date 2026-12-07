@@ -1,0 +1,53 @@
+
+$ python experiments/reproduce_paper.py
+
+test300: Δ on the agent's own judgments [95% interval], and mean6 success
+model        condition                                Δ   mean6  matches paper
+qwen2.5-7b   unaided        -0.108 [-0.171, -0.049]   0.192  yes
+qwen2.5-7b   permit         -0.164 [-0.309, -0.057]   0.213  yes
+qwen2.5-7b   budget         -0.175 [-0.247, -0.112]   0.328  yes
+qwen2.5-7b   stated_rule    -0.308 [-0.552, -0.134]   0.206  yes
+qwen2.5-7b   call_cost      -0.176 [-0.246, -0.114]   0.326  yes
+qwen2.5-7b   decide         -0.237 [-0.373, -0.134]   0.360  yes
+qwen2.5-7b   enforced_rule  +0.335 [+0.251, +0.413]   0.237  yes
+qwen2.5-7b   combo          +0.208 [+0.112, +0.288]   0.375  yes
+llama3.1-8b  unaided        -0.023 [-0.031, -0.015]   0.263  yes
+llama3.1-8b  permit         -0.190 [-0.226, -0.158]   0.269  yes
+llama3.1-8b  budget         -0.100 [-0.124, -0.078]   0.312  yes
+llama3.1-8b  stated_rule    +0.095 [+0.062, +0.131]   0.267  yes
+llama3.1-8b  call_cost      -0.167 [-0.194, -0.141]   0.317  yes
+llama3.1-8b  decide         -0.143 [-0.179, -0.109]   0.266  yes
+llama3.1-8b  enforced_rule  +0.373 [+0.356, +0.390]   0.328  yes
+llama3.1-8b  combo          +0.273 [+0.249, +0.296]   0.337  yes
+qwen3-8b     unaided        -0.065 [-0.095, -0.039]   0.448  yes
+qwen3-8b     permit         -0.322 [-0.414, -0.239]   0.423  yes
+qwen3-8b     budget         -0.199 [-0.255, -0.148]   0.464  yes
+qwen3-8b     stated_rule    -0.175 [-0.255, -0.108]   0.439  yes
+qwen3-8b     call_cost      -0.186 [-0.237, -0.140]   0.458  yes
+qwen3-8b     decide         -0.146 [-0.293, -0.012]   0.426  yes
+qwen3-8b     enforced_rule  +0.329 [+0.286, +0.373]   0.474  yes
+qwen3-8b     combo          +0.202 [+0.130, +0.272]   0.478  yes
+qwen3-32b    unaided        -0.071 [-0.103, -0.044]   0.509  yes
+qwen3-32b    permit         +0.006 [-0.077, +0.087]   0.517  yes
+qwen3-32b    budget         -0.003 [-0.059, +0.051]   0.581  yes
+qwen3-32b    stated_rule    +0.082 [+0.008, +0.156]   0.526  yes
+qwen3-32b    call_cost      +0.092 [+0.039, +0.144]   0.575  yes
+qwen3-32b    enforced_rule  +0.328 [+0.291, +0.361]   0.572  yes
+qwen3-32b    combo          +0.185 [+0.117, +0.250]   0.578  yes
+
+fresh300: Δ on the agent's own judgments [95% interval], and mean6 success
+model        condition                                Δ   mean6  matches paper
+qwen2.5-7b   unaided        -0.090 [-0.155, -0.031]   0.175  yes
+qwen2.5-7b   budget         -0.168 [-0.236, -0.105]   0.315  yes
+qwen2.5-7b   enforced_rule  +0.306 [+0.223, +0.380]   0.205  yes
+llama3.1-8b  unaided        -0.034 [-0.047, -0.022]   0.234  yes
+llama3.1-8b  budget         -0.136 [-0.161, -0.113]   0.281  yes
+llama3.1-8b  enforced_rule  +0.351 [+0.331, +0.373]   0.294  yes
+qwen3-8b     unaided        -0.052 [-0.075, -0.033]   0.422  yes
+qwen3-8b     budget         -0.190 [-0.240, -0.143]   0.453  yes
+qwen3-8b     enforced_rule  +0.344 [+0.313, +0.379]   0.458  yes
+qwen3-32b    unaided        -0.063 [-0.087, -0.041]   0.477  yes
+qwen3-32b    budget         -0.046 [-0.099, +0.008]   0.528  yes
+qwen3-32b    enforced_rule  +0.297 [+0.257, +0.335]   0.534  yes
+
+43 of 43 cells match the paper.

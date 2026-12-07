@@ -1,0 +1,13 @@
+{
+ "id": "2611.02244",
+ "repo": "c-steve-wang/PaperTrace",
+ "commit": "38d6c05fa6545548f87bd36c2c5ffebf7fc067e9",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 3.5,
+ "observed": 0.607115,
+ "reported": 0.6071,
+ "tolerance": 0.0006071,
+ "abs_diff": 1.4999999999987246e-05,
+ "total_seconds": 13.5
+}

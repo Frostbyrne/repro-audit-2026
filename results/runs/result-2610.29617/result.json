@@ -1,0 +1,9 @@
+{
+ "id": "2610.29617",
+ "repo": "ReaganWu/TernScope",
+ "commit": "e3bbca79c40211a6f9fbe003f5ec2f7daf55c035",
+ "stage": "install_failed",
+ "install_error_cmd": "mkdir -p data && curl -L -o data/kvasir-seg.zip https://datasets.simula.no/downloads/kvasir-seg.zip && python -m zipfile -e data/kvasir-seg.zip data/",
+ "install_rc": 60,
+ "total_seconds": 26.7
+}

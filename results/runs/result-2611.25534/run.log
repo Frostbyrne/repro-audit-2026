@@ -1,0 +1,7 @@
+
+$ python3 -m experiments.evaluate retention
+SkillsBench · Round-30 retention, 0/10 18.7%, 10/10 82.8%
+LogicBench · Round-30 retention, 0/10 25.4%, 10/10 84.4%
+MedCalc-Bench · Round-30 retention, 0/10 25.2%, 10/10 85.3%
+Across models and benchmarks · 0/10 23.1%, 10/10 84.2%
+outputs/retention.png

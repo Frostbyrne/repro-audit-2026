@@ -1,0 +1,13 @@
+{
+ "id": "2610.30120",
+ "repo": "UCSC-VLAA/ALPS",
+ "commit": "30ab44b9fcdf3253fc67f5a53e31ea5141eb45c1",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 109.0,
+ "observed": 85.5,
+ "reported": 85.5,
+ "tolerance": 0.0855,
+ "abs_diff": 0.0,
+ "total_seconds": 113.1
+}

@@ -1,0 +1,13 @@
+{
+ "id": "2611.24025",
+ "repo": "zwang-devv/intent-contracts",
+ "commit": "fe824d11c748b38897091cf23e4beb8e4e79d2c7",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.7,
+ "observed": 209.8,
+ "reported": 209.8,
+ "tolerance": 0.20980000000000001,
+ "abs_diff": 0.0,
+ "total_seconds": 9.7
+}
