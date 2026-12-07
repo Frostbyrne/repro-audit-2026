@@ -1,23 +1,69 @@
 # repro-audit-2026: an execution-based reproducibility audit of 2026 ML papers
 
-**Question.** When a 2026 ML paper links public code and reports a result that should be reproducible
-on a CPU, does running the released code on a clean machine reproduce the number?
+**Question.** A 2026 ML paper links public code. Can an outsider with an ordinary CPU machine actually
+re-run it, and does it regenerate the paper's numbers?
 
-**Population.** Papers listed on Hugging Face Daily Papers between 2026-09-01 and 2026-11-30 that
-link a GitHub repository: 2,032 papers. We draw a seeded random sample of 400 (seed 20261207).
+## Headline findings (seeded random sample of 400 papers)
 
-**Protocol** (pre-registered per paper in `specs/`):
-1. Triage. Each sampled paper is classified from its repository and paper text: no code released;
-   needs a GPU or large compute; needs gated or unavailable data; no CPU-feasible reported number;
-   or a candidate.
-2. For each candidate, before anything is run, we record the exact claim (location in the paper,
-   metric, reported value, tolerance), the commit, and the README's install and run commands.
-3. Execution. A clean `ubuntu-latest` GitHub Actions runner (4 vCPU, 16 GB) runs the spec with a
-   25-minute budget (`harness/run_spec.py`). We record clone, install, run, metric parse, and
-   whether the value matches within tolerance.
-4. Failure taxonomy and dataset: `results/`.
+| Stage | Papers | Share of 400 |
+|---|---:|---:|
+| Linked repository contains **no code files at all** | 43 | 10.8% |
+| Results need a GPU or large compute | 220 | 55.0% |
+| Results need a **paid model API** | 53 | 13.3% |
+| Experiment code incomplete or missing | 20 | 5.0% |
+| Needs gated or very large data | 18 | 4.5% |
+| Code present, but no reported number regenerable on CPU | 11 | 2.8% |
+| Not an experimental paper | 4 | 1.0% |
+| **Some reported number regenerable on CPU (pre-registered and executed)** | **31** | **7.8%** |
 
-Related work: ReproRepo (arXiv 2606.18237) audits paper and repository snapshots *without* execution.
-This audit executes the code.
+Of those 31 pre-registered CPU checks:
 
-Status: in progress.
+| What the run re-executes | Claims | Reproduced within tolerance |
+|---|---:|---:|
+| **T1: an experiment or model evaluation** (training, checkpoint eval, simulation, compiler) | 12 | **9** |
+| **T2: an analysis from raw in-repo data** (fits, classifiers, agreement stats) | 3 | **3** |
+| **T3: re-aggregation of released result records** (recomputing tables from logged outputs) | 16 | **15** |
+
+Takeaways:
+1. **Only about 3% of these papers (12 of 400) let an outsider re-execute any experimental number without
+   a GPU, paid API or gated data.** One linked repository in nine has no code at all, and about one in seven
+   depends on paid frontier-model APIs. Results from paid APIs cannot be regenerated once the models are
+   deprecated.
+2. When CPU re-execution was possible, the released code usually worked: 9 of 12 T1 checks and 27 of 31 overall.
+3. More than half of the CPU-checkable claims (16 of 31) are T3 checks. "Reproduce" scripts that recompute
+   tables from logged outputs verify bookkeeping, not the experiment. This is increasingly the only
+   reproducibility affordance offered for LLM-agent papers.
+4. The four failures:
+   - an undeclared dependency (`chex`);
+   - a data file the pipeline expects but that was absent after the documented download (unverified
+     whether the release or the include pattern is at fault);
+   - an external data host with a broken TLS certificate;
+   - a torch/torchvision binary mismatch, plausibly caused by the audit's own CPU-torch install step and
+     therefore not attributed to the authors.
+
+## Population and protocol
+
+- **Population.** Papers on Hugging Face Daily Papers between 2026-09-01 and 2026-11-30 that link a GitHub
+  repository (2,032). Seeded random sample of 400 (seed 20261207, `data/sample400.json`).
+- **Triage** (`results/triage.json`). LLM agents read each repository's README, file tree and paper HTML and
+  assigned one category with a written reason. Agents did not execute code.
+- **Pre-registration.** For each CPU-feasible candidate, the exact claim (location, metric, reported value,
+  tolerance), the commit SHA, and the setup and run commands were written to `specs/<id>.json`. These were
+  committed (commit "Pre-registered specs…") before any execution.
+- **Execution.** A clean GitHub Actions `ubuntu-latest` runner (4 vCPU, 16 GB, no GPU) with a 25-minute budget
+  (`harness/run_spec.py`, workflow `run.yml`, run 47829073707). Per-paper logs are in `results/runs/`.
+- **Outcomes.** `results/outcomes.csv` gives the tier, stage, reported value, observed value and failure
+  attribution for each claim.
+
+## Limitations
+
+- The population is papers *featured on Hugging Face Daily Papers*. That skews toward large-model work, so the
+  GPU share is higher than for ML papers as a whole.
+- Triage used LLM agents, so individual classifications can be wrong. A human spot-check is pending, and
+  corrections are welcome as issues.
+- A successful T1 check reproduces **one** CPU-feasible number. It does not certify the paper's headline
+  (usually GPU-based) results.
+- Specs adapt GPU instructions to CPU where needed (for example, CPU torch wheels). Such adaptations are noted
+  in each spec.
+- Related work: ReproRepo (arXiv 2606.18237) audits repositories at scale **without** execution. This audit
+  executes, at smaller scale.
