@@ -1,0 +1,13 @@
+{
+ "id": "2611.24408",
+ "repo": "chuangwang123/strideworld",
+ "commit": "e7c175ee377894d83b584b70971b957510d61e38",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 76.0,
+ "observed": 83.1193868924885,
+ "reported": 83.1,
+ "tolerance": 0.0831,
+ "abs_diff": 0.01938689248851233,
+ "total_seconds": 103.8
+}

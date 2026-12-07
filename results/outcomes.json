@@ -10,7 +10,9 @@
   "observed": 1.044,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 63.9
+  "seconds": 63.9,
+  "final_stage": "reproduced",
+  "final_observed": 1.044
  },
  {
   "id": "2609.03254",
@@ -23,7 +25,9 @@
   "observed": 93.0,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 54.6
+  "seconds": 54.6,
+  "final_stage": "reproduced",
+  "final_observed": 93.0
  },
  {
   "id": "2609.15991",
@@ -36,7 +40,9 @@
   "observed": -14.29,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 170.1
+  "seconds": 170.1,
+  "final_stage": "reproduced",
+  "final_observed": -14.29
  },
  {
   "id": "2609.29233",
@@ -49,7 +55,9 @@
   "observed": 5.34,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 10.2
+  "seconds": 10.2,
+  "final_stage": "reproduced",
+  "final_observed": 5.34
  },
  {
   "id": "2609.35342",
@@ -62,7 +70,9 @@
   "observed": 0.08168152848193108,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 116.8
+  "seconds": 116.8,
+  "final_stage": "reproduced",
+  "final_observed": 0.08168152848193108
  },
  {
   "id": "2609.38822",
@@ -75,7 +85,9 @@
   "observed": 0.5458,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 89.9
+  "seconds": 89.9,
+  "final_stage": "reproduced",
+  "final_observed": 0.5458
  },
  {
   "id": "2609.40295",
@@ -88,7 +100,9 @@
   "observed": 0.0008294850692260997,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 403.1
+  "seconds": 403.1,
+  "final_stage": "reproduced",
+  "final_observed": 0.0008294850692260997
  },
  {
   "id": "2610.00531",
@@ -101,7 +115,9 @@
   "observed": 0.859,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 12.8
+  "seconds": 12.8,
+  "final_stage": "reproduced",
+  "final_observed": 0.859
  },
  {
   "id": "2610.06191",
@@ -114,7 +130,9 @@
   "observed": 0.478,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 29.0
+  "seconds": 29.0,
+  "final_stage": "reproduced",
+  "final_observed": 0.478
  },
  {
   "id": "2610.06693",
@@ -127,7 +145,9 @@
   "observed": 81.48,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 68.3
+  "seconds": 68.3,
+  "final_stage": "reproduced",
+  "final_observed": 81.48
  },
  {
   "id": "2610.14162",
@@ -140,7 +160,9 @@
   "observed": 99.55,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 376.1
+  "seconds": 376.1,
+  "final_stage": "reproduced",
+  "final_observed": 99.55
  },
  {
   "id": "2610.18677",
@@ -153,7 +175,9 @@
   "observed": null,
   "stage": "run_failed",
   "failure_attribution": "run failed: module chex not importable (not listed in requirements.txt)",
-  "seconds": 48.9
+  "seconds": 48.9,
+  "final_stage": "run_failed",
+  "final_observed": null
  },
  {
   "id": "2610.22321",
@@ -166,7 +190,9 @@
   "observed": 0.72806,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 18.5
+  "seconds": 18.5,
+  "final_stage": "reproduced",
+  "final_observed": 0.72806
  },
  {
   "id": "2610.29617",
@@ -179,7 +205,9 @@
   "observed": null,
   "stage": "install_failed",
   "failure_attribution": "install failed: dataset host TLS certificate verification error (external data host)",
-  "seconds": 26.7
+  "seconds": 26.7,
+  "final_stage": "install_failed",
+  "final_observed": null
  },
  {
   "id": "2610.29927",
@@ -192,7 +220,9 @@
   "observed": 0.163502,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 0.9
+  "seconds": 0.9,
+  "final_stage": "reproduced",
+  "final_observed": 0.163502
  },
  {
   "id": "2610.30120",
@@ -205,7 +235,9 @@
   "observed": 85.5,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 113.1
+  "seconds": 113.1,
+  "final_stage": "reproduced",
+  "final_observed": 85.5
  },
  {
   "id": "2610.30524",
@@ -218,7 +250,9 @@
   "observed": 119.31085774074074,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 23.2
+  "seconds": 23.2,
+  "final_stage": "reproduced",
+  "final_observed": 119.31085774074074
  },
  {
   "id": "2610.30970",
@@ -231,7 +265,9 @@
   "observed": 0.0283,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 61.1
+  "seconds": 61.1,
+  "final_stage": "reproduced",
+  "final_observed": 0.0283
  },
  {
   "id": "2610.33608",
@@ -244,7 +280,9 @@
   "observed": 0.75,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 12.8
+  "seconds": 12.8,
+  "final_stage": "reproduced",
+  "final_observed": 0.75
  },
  {
   "id": "2610.40945",
@@ -257,7 +295,9 @@
   "observed": 113.2,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 0.6
+  "seconds": 0.6,
+  "final_stage": "reproduced",
+  "final_observed": 113.2
  },
  {
   "id": "2611.02244",
@@ -270,7 +310,9 @@
   "observed": 0.607115,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 13.5
+  "seconds": 13.5,
+  "final_stage": "reproduced",
+  "final_observed": 0.607115
  },
  {
   "id": "2611.11937",
@@ -283,7 +325,9 @@
   "observed": 99.97,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 83.0
+  "seconds": 83.0,
+  "final_stage": "reproduced",
+  "final_observed": 99.97
  },
  {
   "id": "2611.13425",
@@ -295,8 +339,10 @@
   "reported": 37.47,
   "observed": null,
   "stage": "run_failed",
-  "failure_attribution": "environment conflict: torch/torchvision binary mismatch (possibly induced by the audit's CPU-torch install step)",
-  "seconds": 56.8
+  "failure_attribution": "v1 failure audit-induced (torch/torchvision install order); v2 (run 47833186696) runs and reports 37.53M params vs 37.47M in paper (outside deterministic tolerance; plausibly library-version differences)",
+  "seconds": 56.8,
+  "final_stage": "number_mismatch",
+  "final_observed": 37.53
  },
  {
   "id": "2611.15777",
@@ -309,7 +355,9 @@
   "observed": 90.3,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 15.3
+  "seconds": 15.3,
+  "final_stage": "reproduced",
+  "final_observed": 90.3
  },
  {
   "id": "2611.20595",
@@ -322,7 +370,9 @@
   "observed": 83.0,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 28.8
+  "seconds": 28.8,
+  "final_stage": "reproduced",
+  "final_observed": 83.0
  },
  {
   "id": "2611.20995",
@@ -335,7 +385,9 @@
   "observed": 3.83,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 44.9
+  "seconds": 44.9,
+  "final_stage": "reproduced",
+  "final_observed": 3.83
  },
  {
   "id": "2611.24025",
@@ -348,7 +400,9 @@
   "observed": 209.8,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 9.7
+  "seconds": 9.7,
+  "final_stage": "reproduced",
+  "final_observed": 209.8
  },
  {
   "id": "2611.24408",
@@ -360,8 +414,10 @@
   "reported": 83.1,
   "observed": null,
   "stage": "run_failed",
-  "failure_attribution": "run failed: expected released data file measurements/matrix-game-3.5/main_per_video.csv absent after documented download (unverified whether release or include-pattern issue)",
-  "seconds": 17.0
+  "failure_attribution": "v1/v2 failures were audit-side download-command errors (fixed in spec v3, run 47833687397); reproduces",
+  "seconds": 17.0,
+  "final_stage": "reproduced",
+  "final_observed": 83.1193868924885
  },
  {
   "id": "2611.25476",
@@ -374,7 +430,9 @@
   "observed": 99.8,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 81.6
+  "seconds": 81.6,
+  "final_stage": "reproduced",
+  "final_observed": 99.8
  },
  {
   "id": "2611.25534",
@@ -387,7 +445,9 @@
   "observed": 23.1,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 18.3
+  "seconds": 18.3,
+  "final_stage": "reproduced",
+  "final_observed": 23.1
  },
  {
   "id": "2611.30895",
@@ -400,6 +460,8 @@
   "observed": 14.3,
   "stage": "reproduced",
   "failure_attribution": "",
-  "seconds": 0.9
+  "seconds": 0.9,
+  "final_stage": "reproduced",
+  "final_observed": 14.3
  }
 ]

@@ -1,0 +1,92 @@
+
+$ bash scoring/reproduce_table2.sh sw_data ./work; python3 -c "import pandas as pd; r=pd.read_csv('scoring/tables/table2.csv').set_index('model'); print('HYWORLD2_COMPOSITION', r.loc['hy-world-2','comp'])"
+assembled 13 + 2 models, 4 fine-tuning runs, Rigidity frames of 15 models -> /home/runner/work/repro-audit-2026/repro-audit-2026/target/work
+solarwm-h3       SolarWM        solarwm-h3: all_scores.json, initial_view_depths.csv, unit_estimates.csv, main_per_video.csv, 1 obs; frames 128; external [86.5, 73.0, 60.8]
+hy-worldplay     HY-WorldPlay   hy-worldplay: all_scores.json, initial_view_depths.csv, unit_estimates.csv, main_per_video.csv, 1 obs; frames 64; external [76.77580115564933, 73.0433785284941, 58.05974900389889]
+registry /home/runner/work/repro-audit-2026/repro-audit-2026/target/scoring/registry_release.json: 2 model(s) after the thirteen; data /home/runner/work/repro-audit-2026/repro-audit-2026/target/work; outputs /home/runner/work/repro-audit-2026/repro-audit-2026/target/work/outputs
+                   response  hold  valid_routes  route  pair  composition  repeat_translation  view_translation
+matrix-game-2          84.3  64.8          90.6   49.6  49.6         49.6                15.6              42.0
+matrix-game-3          99.6  77.1          94.2   55.0  63.7         59.3                 4.8              25.3
+matrix-game-3.5        85.6  65.6          52.9   24.2  20.2         22.2                25.2              63.8
+sana-wm                99.4  76.2          62.4   31.5  25.2         28.3                14.4              36.8
+dreamx-world           99.0  46.4          87.7   23.1  25.3         24.2                23.8              38.6
+hunyuan-world-1.5      99.6  77.7          46.0   24.7  18.9         21.8                46.2              47.6
+hy-world-2             99.3  86.8          99.1   80.1  86.2         83.1                 2.5              38.2
+lingbot-world-v2       99.2  82.6          93.0   49.6  59.7         54.6                19.2              32.7
+alaya-world            75.5  19.8          47.9   11.7  10.3         11.0                53.0              98.1
+h3-world               91.9  24.9          30.2    7.3   7.8          7.6                77.0              84.0
+lyra2                  99.5  88.1          99.0   76.3  79.7         78.0                 3.6              29.2
+evoke-turbo            99.2  73.9          77.8   33.8  32.0         32.9                10.3              38.9
+worldcrafter-fast      99.4  80.2          97.9   50.1  63.5         56.8                12.8              34.1
+                        solarwm-h3
+response                     98.79
+atomic                       86.02
+hold                         85.38
+valid_routes                 97.59
+valid_routes_no_motion       99.73
+route                        62.00
+pair                         70.13
+valid_pairs                  96.61
+route_trans_valid            40.56
+pair_trans_valid             54.25
+route_err_median              1.61
+route_err_q25                 0.98
+route_err_q75                 2.40
+pair_err_median               0.89
+composition                  66.07
+view_translation             30.19
+view_turn                     6.09
+repeat_translation           19.12
+repeat_turn                   2.30
+response_A                   98.52
+response_D                   97.11
+response_S                   99.11
+response_W                   98.00
+response_YL                 100.00
+response_YR                 100.00
+                        hy-worldplay
+response                       99.77
+atomic                         74.96
+hold                           74.85
+valid_routes                   81.88
+valid_routes_no_motion         99.02
+route                          35.56
+pair                           41.26
+valid_pairs                    74.11
+route_trans_valid              25.98
+pair_trans_valid               37.47
+route_err_median                3.44
+route_err_q25                   2.14
+route_err_q75                   4.89
+pair_err_median                 1.83
+composition                    38.41
+view_translation               44.20
+view_turn                      16.99
+repeat_translation             34.65
+repeat_turn                    13.65
+response_A                     99.56
+response_D                     99.06
+response_S                    100.00
+response_W                    100.00
+response_YL                   100.00
+response_YR                   100.00
+                   hold_q25  hold_med  hold_q75     n
+model_key                                            
+alaya-world           2.201     4.167     9.453  2123
+dreamx-world          1.710     2.105     2.624  2336
+evoke-turbo           0.864     1.115     1.234  2181
+h3-world              0.991     1.292     1.955   916
+hunyuan-world-1.5     0.916     0.974     1.105  2484
+hy-world-2            0.950     1.004     1.052  2381
+hy-worldplay          0.980     1.105     1.386  2386
+lingbot-world-v2      0.853     0.944     1.030  2322
+lyra2                 0.923     1.011     1.081  2458
+matrix-game-2         0.844     0.961     1.082  1941
+matrix-game-3         0.860     0.965     1.048  2109
+matrix-game-3.5       0.807     0.946     1.200  2348
+sana-wm               1.002     1.094     1.276  2264
+solarwm-h3            0.864     0.943     0.998  2375
+worldcrafter-fast     0.978     1.075     1.197  2301
+all videos 16800 complete 16800
+Table 2: 15 models; max |difference| to the released table 1.42e-14 -> REPRODUCED
+HYWORLD2_COMPOSITION 83.1193868924885
