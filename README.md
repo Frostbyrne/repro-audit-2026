@@ -34,7 +34,7 @@ Takeaways:
    tables from logged outputs verify bookkeeping, not the experiment. This is increasingly the only
    reproducibility affordance offered for LLM-agent papers.
 4. Final non-reproductions (3 of 31):
-   - an undeclared dependency (`chex`, imported by the code but absent from `requirements.txt`/setup);
+   - an undeclared dependency (`chex`, imported by the code but absent from `requirements.txt`/setup; it was previously pulled in transitively by optax). Reported upstream: haldunbalim/GTPlanning#1;
    - an external dataset host whose TLS certificate fails verification, so the documented download breaks;
    - a deterministic parameter count of 37.53M against 37.47M reported.
 
