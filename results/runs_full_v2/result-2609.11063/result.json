@@ -1,0 +1,13 @@
+{
+ "id": "2609.11063",
+ "repo": "dariopicozzi/llm-geometry",
+ "commit": "32efecbe2720bc8b4d2328eb65c642ce83b9d1a3",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 402.5,
+ "observed": 0.9022568654415954,
+ "reported": 0.902,
+ "tolerance": 0.003,
+ "abs_diff": 0.0002568654415954219,
+ "total_seconds": 461.7
+}

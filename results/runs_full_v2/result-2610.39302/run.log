@@ -1,0 +1,5 @@
+
+$ python figures.py theory paper/data paper/figs
+Thm. 4 (i) distance / tau: 2848 informative cases, max 0.318, median 0.1066
+Thm. 4 (i) (k - tr C_f) / tau^2: 2848 informative cases, max 0.101, median 0.0114
+Thm. 4 (ii) error / bound: 307 informative cases, max 0.097, median 0.0078

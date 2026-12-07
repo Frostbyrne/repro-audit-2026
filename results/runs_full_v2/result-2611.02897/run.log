@@ -1,0 +1,29 @@
+
+$ python inference/reproduce.py --output-dir _repro_out
+[self-check] fcdb frame rows 17140, pids 1714, key mismatches (frame dpp_rank vs box-derived rank): 0
+[self-check]   fcdb_laion_aesthetic_scores           0/17140 rows misaligned  OK
+[self-check]   handcrafted_geometry_features         0/17140 rows misaligned  OK
+[self-check]   spatial_composition_features          0/17140 rows misaligned  OK
+[self-check]   subject_mask_features                 0/17140 rows misaligned  OK
+[self-check]   subject_composition_integrity_features      0/17140 rows misaligned  OK
+[self-check]   subject_composition_features          0/17140 rows misaligned  OK
+[self-check]   aesthetic_integrity_features          0/17140 rows misaligned  OK
+[self-check]   fgaesq_features                       0/17140 rows misaligned  OK
+[self-check]   clip_multi_prompt_features            0/17140 rows misaligned  OK
+[self-check] FCDB frame VERDICT: ALIGNED
+[cond] full FCDB 0.7660/0.0559/218/345  fast 0.7593/0.0584/210/345
+[frame] af10 (5000, 98) twins (4092, 97) nan(feat) 0
+[ff]   full FLMS 0.8563/0.0328/468/500  fast 0.8346/0.0412/424/500
+======================================================================================
+FOUR-CELL REPRODUCTION FROM SHIPPED ARTIFACTS (K3 selection, twins preserved)
+  cell       bench     mIoU      BDE     Acc  exp_mIoU  exp_BDE exp_Acc  verdict
+  cond_full   FCDB   0.7660   0.0559     218    0.7660   0.0559     218  PASS
+  cond_fast   FCDB   0.7593   0.0584     210    0.7593   0.0584     210  PASS
+  ff_full     FLMS   0.8563   0.0328     468    0.8563   0.0328     468  PASS
+  ff_fast     FLMS   0.8346   0.0412     424    0.8346   0.0412     424  PASS
+--------------------------------------------------------------------------------------
+  Reproduction: OK — all four cells PASS (tol 0.0005)
+[boxes] _repro_out/boxes_cond_full.csv (345 rows)
+[boxes] _repro_out/boxes_cond_fast.csv (345 rows)
+[boxes] _repro_out/boxes_ff_full.csv (500 rows)
+[boxes] _repro_out/boxes_ff_fast.csv (500 rows)

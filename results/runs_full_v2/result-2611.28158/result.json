@@ -1,0 +1,13 @@
+{
+ "id": "2611.28158",
+ "repo": "ORO-AI/smb-bench",
+ "commit": "00a7319ef215a8a166f5269076efc562db6b561b",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 1.7,
+ "observed": 2.18,
+ "reported": 2.18,
+ "tolerance": 0.005,
+ "abs_diff": 0.0,
+ "total_seconds": 19.4
+}

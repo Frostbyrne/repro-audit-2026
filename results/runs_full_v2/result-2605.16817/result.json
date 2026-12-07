@@ -1,0 +1,13 @@
+{
+ "id": "2605.16817",
+ "repo": "yifeipet/AFP_GIC",
+ "commit": "ccf9e637a66a7d90b730abf9cc7eabfd5fa88e37",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 774.8,
+ "observed": 0.051581,
+ "reported": 0.0516,
+ "tolerance": 0.000516,
+ "abs_diff": 1.8999999999998185e-05,
+ "total_seconds": 837.6
+}

@@ -1,0 +1,21 @@
+
+$ python evaluate.py --model lpips_alex --benchmarks csiq --device cpu
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Downloading: "https://download.pytorch.org/models/alexnet-owt-7be5be79.pth" to /home/runner/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth
+  0%|          | 0.00/233M [00:00<?, ?B/s] 13%|█▎        | 31.4M/233M [00:00<00:00, 328MB/s] 29%|██▉       | 68.2M/233M [00:00<00:00, 362MB/s] 47%|████▋     | 109M/233M [00:00<00:00, 392MB/s]  65%|██████▍   | 150M/233M [00:00<00:00, 408MB/s] 81%|████████  | 189M/233M [00:00<00:00, 404MB/s]100%|██████████| 233M/233M [00:00<00:00, 418MB/s]
+protocol: symmetric=True output=raw
+Traceback (most recent call last):
+  File "/home/runner/work/repro-audit-2026/repro-audit-2026/target/evaluate.py", line 57, in <module>
+    main()
+  File "/home/runner/work/repro-audit-2026/repro-audit-2026/target/evaluate.py", line 49, in main
+    results[name] = BENCHMARKS[name](model, f'{args.benchmark_dir}/{name}',
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repro-audit-2026/repro-audit-2026/target/evaluation.py", line 130, in evaluate_csiq
+    return _evaluate(model, load_csiq(root), 1.0, batch_size, device,
+                            ^^^^^^^^^^^^^^^
+  File "/home/runner/work/repro-audit-2026/repro-audit-2026/target/dataset.py", line 481, in load_csiq
+    raise FileNotFoundError(f"CSIQ {name} not found: {p}")
+FileNotFoundError: CSIQ src_imgs not found: benchmarks/csiq/src_imgs

@@ -1,0 +1,13 @@
+{
+ "id": "2609.24058",
+ "repo": "YesianRohn/ScriptMoE",
+ "commit": "5dde99867aaee6b4af3e75a3020b225eab17ac53",
+ "stage": "number_mismatch",
+ "run_rc": 0,
+ "run_seconds": 972.8,
+ "observed": 86.86,
+ "reported": 92.33,
+ "tolerance": 1.8466,
+ "abs_diff": 5.469999999999999,
+ "total_seconds": 1057.8
+}

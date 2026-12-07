@@ -1,0 +1,70 @@
+
+$ FLAGS_use_mkldnn=0 python run_cc_ocr_mlt.py --det ppv5 --det_thresh 0.0 --rec_thresh 0.7 --languages Korean --use_gpu false > cc_ocr_run.txt 2>&1; rc=$?; if grep -q 'OCR failed on' cc_ocr_run.txt; then grep 'OCR failed on' cc_ocr_run.txt | head -n 5; echo "SANITY GATE: $(grep -c 'OCR failed on' cc_ocr_run.txt) images failed in the detector; scores suppressed"; exit 3; fi; cat cc_ocr_run.txt; exit $rc
+[init] det=ppv5 mode=server det_thresh=0.0 rec_thresh=0.7 exp=ppv5_d0_r0.7
+/home/runner/work/repro-audit-2026/repro-audit-2026/target/E2EOCR/infer.py:145: UserWarning: `lang` and `ocr_version` will be ignored when model names or model directories are not `None`.
+  self.engine = PaddleOCR(**kwargs)
+[32mCreating model: ('PP-OCRv5_server_det', None, None)[0m
+[33mChecking connectivity to the model hosters, this may take a while. To bypass this check, set `PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK` to `True`.[0m
+[32mUsing official model (PP-OCRv5_server_det), the model files will be automatically downloaded and saved in `/home/runner/.paddlex/official_models/PP-OCRv5_server_det`.[0m
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  33%|███▎      | 2/6 [00:00<00:00, 19.34it/s]Fetching 6 files: 100%|██████████| 6/6 [00:01<00:00,  3.33it/s]Fetching 6 files: 100%|██████████| 6/6 [00:01<00:00,  3.63it/s]
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/paddle/utils/cpp_extension/extension_utils.py:718: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+[32mCreating model: ('PP-OCRv6_medium_rec', None, None)[0m
+[32mUsing official model (PP-OCRv6_medium_rec), the model files will be automatically downloaded and saved in `/home/runner/.paddlex/official_models/PP-OCRv6_medium_rec`.[0m
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  80%|████████  | 4/5 [00:00<00:00, 30.66it/s]Fetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  3.19it/s]
+ReduceMeanCheckIfOneDNNSupport
+ReduceMeanCheckIfOneDNNSupport
+ReduceMeanCheckIfOneDNNSupport
+ReduceMeanCheckIfOneDNNSupport
+ReduceMeanCheckIfOneDNNSupport
+ReduceMeanCheckIfOneDNNSupport
+[Korean] 1/150  t=6.42s boxes=6 kept=5
+[Korean] 10/150  t=5.07s boxes=1 kept=1
+[Korean] 20/150  t=7.25s boxes=18 kept=17
+[Korean] 30/150  t=6.56s boxes=24 kept=18
+[Korean] 40/150  t=7.46s boxes=6 kept=6
+[Korean] 50/150  t=2.76s boxes=11 kept=8
+[Korean] 60/150  t=8.07s boxes=7 kept=6
+[Korean] 70/150  t=5.55s boxes=3 kept=2
+[Korean] 80/150  t=5.90s boxes=6 kept=6
+[Korean] 90/150  t=5.55s boxes=3 kept=3
+[Korean] 100/150  t=5.55s boxes=5 kept=3
+[Korean] 110/150  t=2.59s boxes=7 kept=7
+[Korean] 120/150  t=5.68s boxes=4 kept=3
+[Korean] 130/150  t=5.44s boxes=5 kept=2
+[Korean] 140/150  t=9.27s boxes=32 kept=32
+[Korean] 150/150  t=1.70s boxes=4 kept=3
+== Korean done: 150 samples, took 958.1s  GT=/home/runner/work/repro-audit-2026/repro-audit-2026/target/cc_ocr_eval/data_root/data/multi_lan_ocr/Korean/Korean/label.json
+[inference] all languages finished in 958.1s
+[eval] launching evaluator: /home/runner/work/repro-audit-2026/repro-audit-2026/target/CC-OCR-MLT/eval/main.py
+--> skip: result file should be a json: but got: /home/runner/work/repro-audit-2026/repro-audit-2026/target/cc_ocr_eval/results/ppv5_d0_r0.7/Korean/det_rec
+--> exp evaluation results save at: /home/runner/work/repro-audit-2026/repro-audit-2026/target/cc_ocr_eval/results/ppv5_d0_r0.7/status.json
+| exp_name(macro_recall_2026-12-07 17:38)   |   Korean |   summary |
+|:------------------------------------------|---------:|----------:|
+| ppv5_d0_r0.7                              |    84.59 |     84.59 |
+
+| exp_name(macro_precision_2026-12-07 17:38)   |   Korean |   summary |
+|:---------------------------------------------|---------:|----------:|
+| ppv5_d0_r0.7                                 |    93.18 |     93.18 |
+
+| exp_name(macro_f1_score_2026-12-07 17:38)   |   Korean |   summary |
+|:--------------------------------------------|---------:|----------:|
+| ppv5_d0_r0.7                                |    86.86 |     86.86 |
+
+| exp_name(micro_recall_2026-12-07 17:38)   |   Korean |   summary |
+|:------------------------------------------|---------:|----------:|
+| ppv5_d0_r0.7                              |    89.42 |     89.42 |
+
+| exp_name(micro_precision_2026-12-07 17:38)   |   Korean |   summary |
+|:---------------------------------------------|---------:|----------:|
+| ppv5_d0_r0.7                                 |    95.44 |     95.44 |
+
+| exp_name(mirco_f1_score_2026-12-07 17:38)   |   Korean |   summary |
+|:--------------------------------------------|---------:|----------:|
+| ppv5_d0_r0.7                                |    92.33 |     92.33 |
+
+| exp_name(response_success_ratio_2026-12-07 17:38)   |   Korean |   summary |
+|:----------------------------------------------------|---------:|----------:|
+| ppv5_d0_r0.7                                        |      100 |       100 |
+--> info: summary saved at : /home/runner/work/repro-audit-2026/repro-audit-2026/target/cc_ocr_eval/results/summary.md
+[eval] done. summary.md at: /home/runner/work/repro-audit-2026/repro-audit-2026/target/cc_ocr_eval/results/summary.md

@@ -1,0 +1,285 @@
+
+$ pip install torch --index-url https://download.pytorch.org/whl/cpu
+Looking in indexes: https://download.pytorch.org/whl/cpu
+Collecting torch
+  Downloading torch-2.14.1%2Bcpu-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (37 kB)
+Collecting filelock (from torch)
+  Downloading filelock-4.1.0-py3-none-any.whl.metadata (2.0 kB)
+Collecting typing-extensions>=4.10.0 (from torch)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: setuptools>=77.0.3 in /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages (from torch) (79.0.1)
+Collecting sympy>=1.13.3 (from torch)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx>=2.5.1 (from torch)
+  Downloading networkx-3.4.2-py3-none-any.whl.metadata (6.3 kB)
+Collecting jinja2 (from torch)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec>=0.8.5 (from torch)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch)
+  Downloading markupsafe-3.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading torch-2.14.1%2Bcpu-cp310-cp310-manylinux_2_28_x86_64.whl (196.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 196.2/196.2 MB 102.5 MB/s  0:00:01
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading networkx-3.4.2-py3-none-any.whl (1.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 26.8 MB/s  0:00:00
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 9.7 MB/s  0:00:00
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 116.6 MB/s  0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading filelock-4.1.0-py3-none-any.whl (133 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+Installing collected packages: mpmath, typing-extensions, sympy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+
+Successfully installed MarkupSafe-3.0.3 filelock-4.1.0 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.4.2 sympy-1.14.0 torch-2.14.1+cpu typing-extensions-4.16.0
+
+$ pip install nnunetv2==2.3.1 fvcore
+Collecting nnunetv2==2.3.1
+  Downloading nnunetv2-2.3.1.tar.gz (182 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting fvcore
+  Downloading fvcore-0.1.5.post20221221.tar.gz (50 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: torch>=2.0.0 in /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages (from nnunetv2==2.3.1) (2.14.1+cpu)
+Collecting acvl-utils<0.3,>=0.2 (from nnunetv2==2.3.1)
+  Downloading acvl_utils-0.2.8-py3-none-any.whl.metadata (1.7 kB)
+Collecting dynamic-network-architectures<0.4,>=0.2 (from nnunetv2==2.3.1)
+  Downloading dynamic_network_architectures-0.3.1.tar.gz (20 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting tqdm (from nnunetv2==2.3.1)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting dicom2nifti (from nnunetv2==2.3.1)
+  Downloading dicom2nifti-2.6.2-py3-none-any.whl.metadata (1.5 kB)
+Collecting scipy (from nnunetv2==2.3.1)
+  Downloading scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting batchgenerators>=0.25 (from nnunetv2==2.3.1)
+  Downloading batchgenerators-0.25.6-py3-none-any.whl.metadata (22 kB)
+Collecting numpy (from nnunetv2==2.3.1)
+  Downloading numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+Collecting scikit-learn (from nnunetv2==2.3.1)
+  Downloading scikit_learn-1.7.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (11 kB)
+Collecting scikit-image>=0.19.3 (from nnunetv2==2.3.1)
+  Downloading scikit_image-0.25.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (14 kB)
+Collecting SimpleITK>=2.2.1 (from nnunetv2==2.3.1)
+  Downloading simpleitk-2.5.8-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (7.4 kB)
+Collecting pandas (from nnunetv2==2.3.1)
+  Downloading pandas-2.3.3-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (91 kB)
+Collecting graphviz (from nnunetv2==2.3.1)
+  Downloading graphviz-0.21-py3-none-any.whl.metadata (12 kB)
+Collecting tifffile (from nnunetv2==2.3.1)
+  Downloading tifffile-2025.5.10-py3-none-any.whl.metadata (31 kB)
+Collecting requests (from nnunetv2==2.3.1)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting nibabel (from nnunetv2==2.3.1)
+  Downloading nibabel-5.4.2-py3-none-any.whl.metadata (8.9 kB)
+Collecting matplotlib (from nnunetv2==2.3.1)
+  Downloading matplotlib-3.10.9-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (52 kB)
+Collecting seaborn (from nnunetv2==2.3.1)
+  Downloading seaborn-0.13.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting imagecodecs (from nnunetv2==2.3.1)
+  Downloading imagecodecs-2025.3.30-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+Collecting yacs (from nnunetv2==2.3.1)
+  Downloading yacs-0.1.8-py3-none-any.whl.metadata (639 bytes)
+Collecting connected-components-3d (from acvl-utils<0.3,>=0.2->nnunetv2==2.3.1)
+  Downloading connected_components_3d-4.1.1-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (33 kB)
+Collecting blosc2>=3.0.0b4 (from acvl-utils<0.3,>=0.2->nnunetv2==2.3.1)
+  Downloading blosc2-4.3.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.4 kB)
+Collecting pyyaml>=5.1 (from fvcore)
+  Downloading pyyaml-6.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting termcolor>=1.1 (from fvcore)
+  Downloading termcolor-3.3.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting Pillow (from fvcore)
+  Downloading pillow-12.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting tabulate (from fvcore)
+  Downloading tabulate-0.10.0-py3-none-any.whl.metadata (40 kB)
+Collecting iopath>=0.1.7 (from fvcore)
+  Downloading iopath-0.1.10.tar.gz (42 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting threadpoolctl (from batchgenerators>=0.25->nnunetv2==2.3.1)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting ndindex (from blosc2>=3.0.0b4->acvl-utils<0.3,>=0.2->nnunetv2==2.3.1)
+  Downloading ndindex-1.10.1-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.6 kB)
+Collecting msgpack (from blosc2>=3.0.0b4->acvl-utils<0.3,>=0.2->nnunetv2==2.3.1)
+  Downloading msgpack-1.2.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting numexpr>=2.14.1 (from blosc2>=3.0.0b4->acvl-utils<0.3,>=0.2->nnunetv2==2.3.1)
+  Downloading numexpr-2.14.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.0 kB)
+Collecting pydantic (from blosc2>=3.0.0b4->acvl-utils<0.3,>=0.2->nnunetv2==2.3.1)
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Requirement already satisfied: typing_extensions in /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages (from iopath>=0.1.7->fvcore) (4.16.0)
+Collecting portalocker (from iopath>=0.1.7->fvcore)
+  Downloading portalocker-4.4.2-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: networkx>=3.0 in /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages (from scikit-image>=0.19.3->nnunetv2==2.3.1) (3.4.2)
+Collecting imageio!=2.35.0,>=2.33 (from scikit-image>=0.19.3->nnunetv2==2.3.1)
+  Downloading imageio-2.38.0-py3-none-any.whl.metadata (9.7 kB)
+Collecting packaging>=21 (from scikit-image>=0.19.3->nnunetv2==2.3.1)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting lazy-loader>=0.4 (from scikit-image>=0.19.3->nnunetv2==2.3.1)
+  Downloading lazy_loader-0.6-py3-none-any.whl.metadata (6.0 kB)
+Requirement already satisfied: filelock in /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages (from torch>=2.0.0->nnunetv2==2.3.1) (4.1.0)
+Requirement already satisfied: setuptools>=77.0.3 in /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages (from torch>=2.0.0->nnunetv2==2.3.1) (79.0.1)
+Requirement already satisfied: sympy>=1.13.3 in /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages (from torch>=2.0.0->nnunetv2==2.3.1) (1.14.0)
+Requirement already satisfied: jinja2 in /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages (from torch>=2.0.0->nnunetv2==2.3.1) (3.1.6)
+Requirement already satisfied: fsspec>=0.8.5 in /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages (from torch>=2.0.0->nnunetv2==2.3.1) (2026.9.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages (from sympy>=1.13.3->torch>=2.0.0->nnunetv2==2.3.1) (1.3.0)
+Collecting pydicom>=3.0.0 (from dicom2nifti->nnunetv2==2.3.1)
+  Downloading pydicom-3.0.2-py3-none-any.whl.metadata (9.4 kB)
+Collecting python-gdcm (from dicom2nifti->nnunetv2==2.3.1)
+  Downloading python_gdcm-3.2.6-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Requirement already satisfied: MarkupSafe>=2.0 in /opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages (from jinja2->torch>=2.0.0->nnunetv2==2.3.1) (3.0.3)
+Collecting contourpy>=1.0.1 (from matplotlib->nnunetv2==2.3.1)
+  Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib->nnunetv2==2.3.1)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib->nnunetv2==2.3.1)
+  Downloading fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (125 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib->nnunetv2==2.3.1)
+  Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (5.2 kB)
+Collecting pyparsing>=3 (from matplotlib->nnunetv2==2.3.1)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting python-dateutil>=2.7 (from matplotlib->nnunetv2==2.3.1)
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl.metadata (8.2 kB)
+Collecting six>=1.6 (from python-dateutil>=2.7->matplotlib->nnunetv2==2.3.1)
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting tzdata (from python-dateutil>=2.7->matplotlib->nnunetv2==2.3.1)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting importlib-resources>=5.12 (from nibabel->nnunetv2==2.3.1)
+  Downloading importlib_resources-7.1.0-py3-none-any.whl.metadata (4.0 kB)
+Collecting pytz>=2020.1 (from pandas->nnunetv2==2.3.1)
+  Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting annotated-types>=0.6.0 (from pydantic->blosc2>=3.0.0b4->acvl-utils<0.3,>=0.2->nnunetv2==2.3.1)
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic->blosc2>=3.0.0b4->acvl-utils<0.3,>=0.2->nnunetv2==2.3.1)
+  Downloading pydantic_core-2.50.5-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic->blosc2>=3.0.0b4->acvl-utils<0.3,>=0.2->nnunetv2==2.3.1)
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting charset_normalizer<4,>=2 (from requests->nnunetv2==2.3.1)
+  Downloading charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests->nnunetv2==2.3.1)
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests->nnunetv2==2.3.1)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests->nnunetv2==2.3.1)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting joblib>=1.2.0 (from scikit-learn->nnunetv2==2.3.1)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.2.0->scikit-learn->nnunetv2==2.3.1)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Downloading acvl_utils-0.2.8-py3-none-any.whl (32 kB)
+Downloading batchgenerators-0.25.6-py3-none-any.whl (108 kB)
+Downloading blosc2-4.3.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 46.5 MB/s  0:00:00
+Downloading numexpr-2.14.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (440 kB)
+Downloading numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.8/16.8 MB 109.4 MB/s  0:00:00
+Downloading pillow-12.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 137.5 MB/s  0:00:00
+Downloading pyyaml-6.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (798 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 798.9/798.9 kB 179.3 MB/s  0:00:00
+Downloading scikit_image-0.25.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (14.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.8/14.8 MB 105.3 MB/s  0:00:00
+Downloading imageio-2.38.0-py3-none-any.whl (328 kB)
+Downloading lazy_loader-0.6-py3-none-any.whl (8.8 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 37.7/37.7 MB 109.5 MB/s  0:00:00
+Downloading simpleitk-2.5.8-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (52.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 52.8/52.8 MB 85.9 MB/s  0:00:00
+Downloading termcolor-3.3.0-py3-none-any.whl (7.7 kB)
+Downloading tifffile-2025.5.10-py3-none-any.whl (226 kB)
+Downloading yacs-0.1.8-py3-none-any.whl (14 kB)
+Downloading connected_components_3d-4.1.1-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 74.3 MB/s  0:00:00
+Downloading dicom2nifti-2.6.2-py3-none-any.whl (43 kB)
+Downloading pydicom-3.0.2-py3-none-any.whl (2.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.4/2.4 MB 125.6 MB/s  0:00:00
+Downloading graphviz-0.21-py3-none-any.whl (47 kB)
+Downloading imagecodecs-2025.3.30-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (43.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.4/43.4 MB 77.0 MB/s  0:00:00
+Downloading matplotlib-3.10.9-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (8.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.8/8.8 MB 63.6 MB/s  0:00:00
+Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (325 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 103.2 MB/s  0:00:00
+Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 187.2 MB/s  0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading msgpack-1.2.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (461 kB)
+Downloading ndindex-1.10.1-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (495 kB)
+Downloading nibabel-5.4.2-py3-none-any.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 138.1 MB/s  0:00:00
+Downloading importlib_resources-7.1.0-py3-none-any.whl (37 kB)
+Downloading pandas-2.3.3-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 88.0 MB/s  0:00:00
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading portalocker-4.4.2-py3-none-any.whl (129 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 225.4 MB/s  0:00:00
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading python_gdcm-3.2.6-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (13.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.3/13.3 MB 72.1 MB/s  0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading scikit_learn-1.7.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.7/9.7 MB 105.7 MB/s  0:00:00
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading seaborn-0.13.2-py3-none-any.whl (294 kB)
+Downloading tabulate-0.10.0-py3-none-any.whl (39 kB)
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Building wheels for collected packages: nnunetv2, dynamic-network-architectures, fvcore, iopath
+  Building wheel for nnunetv2 (pyproject.toml): started
+  Building wheel for nnunetv2 (pyproject.toml): finished with status 'done'
+  Created wheel for nnunetv2: filename=nnunetv2-2.3.1-py3-none-any.whl size=243655 sha256=6218300cc9a075e9878e381f9f2f03ca015305bde8797ad593a879dc04423557
+  Stored in directory: /home/runner/.cache/pip/wheels/e4/79/47/12548cb5c6faefb5501511f716fc1432120ea4088ecf82bd56
+  Building wheel for dynamic-network-architectures (pyproject.toml): started
+  Building wheel for dynamic-network-architectures (pyproject.toml): finished with status 'done'
+  Created wheel for dynamic-network-architectures: filename=dynamic_network_architectures-0.3.1-py3-none-any.whl size=30109 sha256=f5b7181ec59d90a5305823aa70b205e9eb8a84a24d900cd286490319421e7eb4
+  Stored in directory: /home/runner/.cache/pip/wheels/55/1b/13/a6419c8dbf998b9343710355ec3edc5c8e24d9b7b22eec95fb
+  Building wheel for fvcore (pyproject.toml): started
+  Building wheel for fvcore (pyproject.toml): finished with status 'done'
+  Created wheel for fvcore: filename=fvcore-0.1.5.post20221221-py3-none-any.whl size=61447 sha256=f14619d38c0588d7890defc9cedd51afd46cf0f11a0a7d6a0ad77fd050d3950a
+  Stored in directory: /home/runner/.cache/pip/wheels/01/c0/af/77c1cf53a1be9e42a52b48e5af2169d40ec2e89f7362489dd0
+  Building wheel for iopath (pyproject.toml): started
+  Building wheel for iopath (pyproject.toml): finished with status 'done'
+  Created wheel for iopath: filename=iopath-0.1.10-py3-none-any.whl size=31598 sha256=f13c8e2f27865119743090bc2a11ad36f00caf8591a7150f04f23c740764e187
+  Stored in directory: /home/runner/.cache/pip/wheels/9a/a3/b6/ac0fcd1b4ed5cfeb3db92e6a0e476cfd48ed0df92b91080c1d
+Successfully built nnunetv2 dynamic-network-architectures fvcore iopath
+Installing collected packages: SimpleITK, pytz, urllib3, tzdata, typing-inspection, tqdm, threadpoolctl, termcolor, tabulate, six, pyyaml, python-gdcm, pyparsing, pydicom, pydantic-core, portalocker, Pillow, packaging, numpy, ndindex, msgpack, kiwisolver, importlib-resources, idna, graphviz, fonttools, cycler, cloudpickle, charset_normalizer, certifi, annotated-types, yacs, tifffile, scipy, requests, python-dateutil, pydantic, numexpr, nibabel, lazy-loader, joblib, iopath, imageio, imagecodecs, contourpy, connected-components-3d, scikit-learn, scikit-image, pandas, matplotlib, fvcore, dynamic-network-architectures, dicom2nifti, blosc2, seaborn, batchgenerators, acvl-utils, nnunetv2
+
+Successfully installed Pillow-12.3.0 SimpleITK-2.5.8 acvl-utils-0.2.8 annotated-types-0.8.0 batchgenerators-0.25.6 blosc2-4.3.3 certifi-2026.11.20 charset_normalizer-3.5.3 cloudpickle-3.1.3 connected-components-3d-4.1.1 contourpy-1.3.2 cycler-0.12.1 dicom2nifti-2.6.2 dynamic-network-architectures-0.3.1 fonttools-4.65.0 fvcore-0.1.5.post20221221 graphviz-0.21 idna-3.21 imagecodecs-2025.3.30 imageio-2.38.0 importlib-resources-7.1.0 iopath-0.1.10 joblib-1.6.0 kiwisolver-1.5.1 lazy-loader-0.6 matplotlib-3.10.9 msgpack-1.2.4 ndindex-1.10.1 nibabel-5.4.2 nnunetv2-2.3.1 numexpr-2.14.1 numpy-2.2.6 packaging-26.4 pandas-2.3.3 portalocker-4.4.2 pydantic-2.14.4 pydantic-core-2.50.5 pydicom-3.0.2 pyparsing-3.3.3 python-dateutil-3.0.0 python-gdcm-3.2.6 pytz-2026.6 pyyaml-6.0.4 requests-2.34.2 scikit-image-0.25.2 scikit-learn-1.7.2 scipy-1.15.3 seaborn-0.13.2 six-1.17.0 tabulate-0.10.0 termcolor-3.3.0 threadpoolctl-3.8.0 tifffile-2025.5.10 tqdm-4.70.1 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0 yacs-0.1.8
+
+$ cp nnUNetTrainer_LightMIS.py nnUNetTrainer_LightMIS_S.py nnUNetTrainer_LightMIS_T.py "$(python -c 'import nnunetv2,os;print(os.path.join(os.path.dirname(nnunetv2.__file__),"training","nnUNetTrainer"))')/"

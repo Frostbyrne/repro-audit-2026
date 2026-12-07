@@ -1,0 +1,13 @@
+{
+ "id": "2611.15348",
+ "repo": "ivanpodd/Breath-Dx",
+ "commit": "b5d5cc375e09702391d76384717e58e9ca82b76a",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 3.6,
+ "observed": 0.9229,
+ "reported": 0.923,
+ "tolerance": 0.012,
+ "abs_diff": 9.999999999998899e-05,
+ "total_seconds": 25.7
+}

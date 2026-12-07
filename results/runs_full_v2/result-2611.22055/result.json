@@ -1,0 +1,10 @@
+{
+ "id": "2611.22055",
+ "repo": "effl-lab/Weight-Space-Programming",
+ "commit": "c3324efa7e8aeec9ff7b7303094799b67a20793b",
+ "stage": "run_failed",
+ "run_rc": 127,
+ "run_seconds": 0.1,
+ "observed": null,
+ "total_seconds": 57.0
+}

@@ -1,0 +1,6 @@
+
+$ python experiment_release/cyclic_relational/runner.py static --output results_static_weekdays --device cpu --threads 1 && python -c "import json; print('rot_angle', json.load(open('results_static_weekdays/result.json'))['result']['L12']['rot_angle'])"
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  54%|█████▍    | 158/292 [00:00<00:00, 1562.58it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 1750.07it/s]
+Loaded pretrained model EleutherAI/pythia-410m into HookedTransformer
+Completed static; wrote results_static_weekdays/result.json
+rot_angle 0.9022568654415954

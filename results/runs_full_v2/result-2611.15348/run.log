@@ -1,0 +1,19 @@
+
+$ cd scripts && python run_exp_article_catboost_demographic_z00_a15.py
+Dataset has 1234 patients
+
+============================================================
+STRATEGY: temporal, demographic features only
+============================================================
+
+--- Features: age_only (['Patient_age']) ---
+  Mean AUC: 0.7124 +/- 0.0323
+
+--- Features: gender_only (['Patient_gender']) ---
+  Mean AUC: 0.8031 +/- 0.0000
+
+--- Features: age_gender (['Patient_age', 'Patient_gender']) ---
+  Mean AUC: 0.9229 +/- 0.0095
+
+Experiment completed
+Results saved to exp_binary_article_catboost_demographic_temporal.csv

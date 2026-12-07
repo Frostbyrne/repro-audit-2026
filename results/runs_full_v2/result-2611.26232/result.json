@@ -1,0 +1,13 @@
+{
+ "id": "2611.26232",
+ "repo": "jmaasch/itpd",
+ "commit": "7230d44ac8678a6833318fd9a8e18e0d68054b8c",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 308.5,
+ "observed": 0.961,
+ "reported": 0.961,
+ "tolerance": 0.002,
+ "abs_diff": 0.0,
+ "total_seconds": 331.2
+}

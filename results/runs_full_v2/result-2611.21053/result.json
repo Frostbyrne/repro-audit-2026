@@ -1,0 +1,13 @@
+{
+ "id": "2611.21053",
+ "repo": "eltzanis/SystemOneAgents",
+ "commit": "a4fcca8a26d26972e811caf5e8b659d66443369b",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 8.4,
+ "observed": 93.9,
+ "reported": 93.9,
+ "tolerance": 0.09390000000000001,
+ "abs_diff": 0.0,
+ "total_seconds": 34.9
+}

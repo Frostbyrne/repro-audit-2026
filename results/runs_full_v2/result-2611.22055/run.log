@@ -1,0 +1,11 @@
+
+$ export WSP_DATA_ROOT=$PWD/.wsp_data HF_HOME=$PWD/.hf_home && mkdir -p $WSP_DATA_ROOT && (hf download allenai/ai2_arc --repo-type dataset || huggingface-cli download allenai/ai2_arc --repo-type dataset) && python -m harness.score_model models/opus/free5-arc_blind_K0_r1
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/bin/hf", line 3, in <module>
+    from huggingface_hub.cli.hf import main
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/huggingface_hub/cli/hf.py", line 19, in <module>
+    from huggingface_hub.cli._cli_utils import check_cli_update, typer_factory
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/huggingface_hub/cli/_cli_utils.py", line 27, in <module>
+    import click
+ModuleNotFoundError: No module named 'click'
+/bin/sh: 1: huggingface-cli: not found

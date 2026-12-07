@@ -1,0 +1,13 @@
+{
+ "id": "2609.24797",
+ "repo": "OpenEuroLLM/ComplexKDA",
+ "commit": "8ebf36f0d68a881f3f43093f77966928fdad3397",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 699.9,
+ "observed": 0.0007,
+ "reported": 0.0007,
+ "tolerance": 0.0003,
+ "abs_diff": 0.0,
+ "total_seconds": 711.9
+}

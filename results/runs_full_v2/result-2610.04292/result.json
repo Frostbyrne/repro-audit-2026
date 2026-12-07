@@ -1,0 +1,13 @@
+{
+ "id": "2610.04292",
+ "repo": "Lumos-Jiateng/LMBuild",
+ "commit": "57b8d7c7c45dea0a4d8e35fea81168e1cab0ac77",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 60.6,
+ "observed": 63.05,
+ "reported": 63.0,
+ "tolerance": 0.063,
+ "abs_diff": 0.04999999999999716,
+ "total_seconds": 113.4
+}

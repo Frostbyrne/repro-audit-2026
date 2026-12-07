@@ -1,0 +1,13 @@
+{
+ "id": "2609.28327",
+ "repo": "AndreiiArhire/LightMIS",
+ "commit": "0eb82177ab3f1eae8d2a7f3001f87106aac7edf5",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 7.1,
+ "observed": 0.575,
+ "reported": 0.575,
+ "tolerance": 0.001,
+ "abs_diff": 0.0,
+ "total_seconds": 56.5
+}

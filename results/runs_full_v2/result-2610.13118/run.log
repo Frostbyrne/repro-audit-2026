@@ -1,0 +1,12 @@
+
+$ python3 easagru_evaluate.py --run gru_s1 --use-champion --episodes 100 --workers 4
+[eval] gru_s1: condition=gru, task=small, existing champion, 100 test episodes per mode, workers=4
+[champion] using existing runs/gru_s1/champion.npy on task small
+pybullet build time: Jan 29 2025 23:20:52
+pybullet build time: Jan 29 2025 23:20:52
+pybullet build time: Jan 29 2025 23:20:52
+pybullet build time: Jan 29 2025 23:20:52
+signal normal  fitness 0.5970 +- 0.0275 (sem) | both on food  87.0% | emitting  58.0% of time
+signal off     fitness 0.4416 +- 0.0248 (sem) | both on food  55.0% | emitting  45.3% of time
+signal random  fitness 0.3367 +- 0.0176 (sem) | both on food   9.0% | emitting  34.2% of time
+[saved] runs/gru_s1/evaluation_gru_s1.csv, evaluation_gru_s1_summary.txt

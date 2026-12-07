@@ -1,0 +1,13 @@
+{
+ "id": "2610.39302",
+ "repo": "galilai-group/prh-proof",
+ "commit": "5f660895d370083eeecb6a8da86407835cf50ceb",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 401.7,
+ "observed": 2848.0,
+ "reported": 2848.0,
+ "tolerance": 2.848,
+ "abs_diff": 0.0,
+ "total_seconds": 494.0
+}

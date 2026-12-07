@@ -1,0 +1,13 @@
+{
+ "id": "2611.02897",
+ "repo": "NTUneillee/PhotoGuider",
+ "commit": "84ea88be04dc8ac10b33901197b8e00d6db3d58b",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 22.0,
+ "observed": 0.766,
+ "reported": 0.766,
+ "tolerance": 0.0007660000000000001,
+ "abs_diff": 0.0,
+ "total_seconds": 91.7
+}

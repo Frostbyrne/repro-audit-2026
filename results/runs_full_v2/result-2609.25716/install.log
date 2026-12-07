@@ -1,0 +1,291 @@
+
+$ pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cpu
+Looking in indexes: https://download.pytorch.org/whl/cpu
+Collecting torch==2.9.1
+  Downloading torch-2.9.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (29 kB)
+Collecting torchvision==0.24.1
+  Downloading torchvision-0.24.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (5.9 kB)
+Collecting filelock (from torch==2.9.1)
+  Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+Collecting typing-extensions>=4.10.0 (from torch==2.9.1)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting setuptools (from torch==2.9.1)
+  Downloading setuptools-78.1.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting sympy>=1.13.3 (from torch==2.9.1)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx>=2.5.1 (from torch==2.9.1)
+  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting jinja2 (from torch==2.9.1)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec>=0.8.5 (from torch==2.9.1)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting numpy (from torchvision==0.24.1)
+  Downloading numpy-2.5.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting pillow!=8.3.*,>=5.3.0 (from torchvision==0.24.1)
+  Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.9.1)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.9.1)
+  Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading torch-2.9.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl (184.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 184.4/184.4 MB 90.5 MB/s  0:00:02
+Downloading torchvision-0.24.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl (1.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 91.9 MB/s  0:00:00
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 66.6 MB/s  0:00:00
+Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 88.3 MB/s  0:00:00
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 134.0 MB/s  0:00:00
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 128.6 MB/s  0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading numpy-2.5.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.7/16.7 MB 119.6 MB/s  0:00:00
+Downloading setuptools-78.1.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 268.7 MB/s  0:00:00
+Installing collected packages: mpmath, typing-extensions, sympy, setuptools, pillow, numpy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch, torchvision
+
+Successfully installed MarkupSafe-3.0.3 filelock-4.2.4 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 numpy-2.5.4 pillow-13.0.0 setuptools-78.1.0 sympy-1.14.0 torch-2.9.1+cpu torchvision-0.24.1+cpu typing-extensions-4.16.0
+
+$ pip install transformers==4.57.3 "huggingface_hub<1.0" lpips==0.1.4 DISTS-pytorch==0.1 dreamsim==0.2.1 peft numpy scipy pillow tqdm
+Collecting transformers==4.57.3
+  Downloading transformers-4.57.3-py3-none-any.whl.metadata (43 kB)
+Collecting huggingface_hub<1.0
+  Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+Collecting lpips==0.1.4
+  Downloading lpips-0.1.4-py3-none-any.whl.metadata (10 kB)
+Collecting DISTS-pytorch==0.1
+  Downloading DISTS_pytorch-0.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting dreamsim==0.2.1
+  Downloading dreamsim-0.2.1.tar.gz (24 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting peft
+  Downloading peft-0.22.0-py3-none-any.whl.metadata (15 kB)
+Requirement already satisfied: numpy in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (2.5.4)
+Collecting scipy
+  Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Requirement already satisfied: pillow in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (13.0.0)
+Collecting tqdm
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Requirement already satisfied: filelock in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from transformers==4.57.3) (4.2.4)
+Collecting packaging>=20.0 (from transformers==4.57.3)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pyyaml>=5.1 (from transformers==4.57.3)
+  Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting regex!=2019.12.17 (from transformers==4.57.3)
+  Downloading regex-2026.12.6-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)
+Collecting requests (from transformers==4.57.3)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting tokenizers<=0.23.0,>=0.22.0 (from transformers==4.57.3)
+  Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+Collecting safetensors>=0.4.3 (from transformers==4.57.3)
+  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Requirement already satisfied: torch>=0.4.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from lpips==0.1.4) (2.9.1+cpu)
+Requirement already satisfied: torchvision>=0.2.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from lpips==0.1.4) (0.24.1+cpu)
+Collecting open-clip-torch (from dreamsim==0.2.1)
+  Downloading open_clip_torch-4.2.2-py3-none-any.whl.metadata (42 kB)
+Collecting timm (from dreamsim==0.2.1)
+  Downloading timm-1.0.31-py3-none-any.whl.metadata (42 kB)
+Requirement already satisfied: fsspec>=2023.5.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from huggingface_hub<1.0) (2026.9.0)
+Collecting hf-xet<2.0.0,>=1.1.3 (from huggingface_hub<1.0)
+  Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from huggingface_hub<1.0) (4.16.0)
+Collecting psutil (from peft)
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Collecting accelerate>=0.21.0 (from peft)
+  Downloading accelerate-1.16.0-py3-none-any.whl.metadata (19 kB)
+Requirement already satisfied: setuptools in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from torch>=0.4.0->lpips==0.1.4) (78.1.0)
+Requirement already satisfied: sympy>=1.13.3 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from torch>=0.4.0->lpips==0.1.4) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from torch>=0.4.0->lpips==0.1.4) (3.7)
+Requirement already satisfied: jinja2 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from torch>=0.4.0->lpips==0.1.4) (3.1.6)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from sympy>=1.13.3->torch>=0.4.0->lpips==0.1.4) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from jinja2->torch>=0.4.0->lpips==0.1.4) (3.0.3)
+Collecting ftfy (from open-clip-torch->dreamsim==0.2.1)
+  Downloading ftfy-6.3.1-py3-none-any.whl.metadata (7.3 kB)
+Collecting tiktoken (from open-clip-torch->dreamsim==0.2.1)
+  Downloading tiktoken-0.14.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (6.7 kB)
+Collecting wcwidth (from ftfy->open-clip-torch->dreamsim==0.2.1)
+  Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (26 kB)
+Collecting charset_normalizer<4,>=2 (from requests->transformers==4.57.3)
+  Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests->transformers==4.57.3)
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests->transformers==4.57.3)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests->transformers==4.57.3)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Downloading transformers-4.57.3-py3-none-any.whl (12.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 140.7 MB/s  0:00:00
+Downloading lpips-0.1.4-py3-none-any.whl (53 kB)
+Downloading DISTS_pytorch-0.1-py3-none-any.whl (20 kB)
+Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 139.2 MB/s  0:00:00
+Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 85.2 MB/s  0:00:00
+Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 211.6 MB/s  0:00:00
+Downloading peft-0.22.0-py3-none-any.whl (886 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 886.7/886.7 kB 194.8 MB/s  0:00:00
+Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 131.1 MB/s  0:00:00
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading accelerate-1.16.0-py3-none-any.whl (389 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 182.8 MB/s  0:00:00
+Downloading regex-2026.12.6-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (822 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 822.7/822.7 kB 153.4 MB/s  0:00:00
+Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+Downloading open_clip_torch-4.2.2-py3-none-any.whl (1.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 242.8 MB/s  0:00:00
+Downloading timm-1.0.31-py3-none-any.whl (2.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.8/2.8 MB 149.4 MB/s  0:00:00
+Downloading ftfy-6.3.1-py3-none-any.whl (44 kB)
+Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading tiktoken-0.14.0-cp312-cp312-manylinux_2_28_x86_64.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 246.8 MB/s  0:00:00
+Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (827 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 827.3/827.3 kB 124.1 MB/s  0:00:00
+Building wheels for collected packages: dreamsim
+  Building wheel for dreamsim (pyproject.toml): started
+  Building wheel for dreamsim (pyproject.toml): finished with status 'done'
+  Created wheel for dreamsim: filename=dreamsim-0.2.1-py3-none-any.whl size=22276 sha256=0e779607c363f8d7ad4f9d6ca342e5da28899c889588692a13123b408d59f0d7
+  Stored in directory: /home/runner/.cache/pip/wheels/a0/62/7a/fb07c8403c05e754d3be9dbf18bd1c19872a5ccf32c3e0ee54
+Successfully built dreamsim
+Installing collected packages: wcwidth, urllib3, tqdm, scipy, safetensors, regex, pyyaml, psutil, packaging, idna, hf-xet, charset_normalizer, certifi, requests, ftfy, tiktoken, huggingface_hub, DISTS-pytorch, tokenizers, timm, lpips, accelerate, transformers, open-clip-torch, peft, dreamsim
+
+Successfully installed DISTS-pytorch-0.1 accelerate-1.16.0 certifi-2026.11.20 charset_normalizer-3.5.3 dreamsim-0.2.1 ftfy-6.3.1 hf-xet-1.8.0 huggingface_hub-0.36.2 idna-3.21 lpips-0.1.4 open-clip-torch-4.2.2 packaging-26.4 peft-0.22.0 psutil-7.2.2 pyyaml-6.0.4 regex-2026.12.6 requests-2.34.2 safetensors-0.8.0 scipy-1.18.1 tiktoken-0.14.0 timm-1.0.31 tokenizers-0.22.2 tqdm-4.70.1 transformers-4.57.3 urllib3-2.8.0 wcwidth-0.9.6
+
+$ pip install -e .
+Obtaining file:///home/runner/work/repro-audit-2026/repro-audit-2026/target
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  /tmp/pip-build-env-u601b7ie/overlay/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+  
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+  
+          By 2027-Feb-18, you need to update your project and remove deprecated calls
+          or your builds will no longer be supported.
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    corresp(dist, value, root_dir)
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+  /tmp/pip-build-env-u601b7ie/overlay/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+  
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+  
+          By 2027-Feb-18, you need to update your project and remove deprecated calls
+          or your builds will no longer be supported.
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    corresp(dist, value, root_dir)
+Requirement already satisfied: torch>=2.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from fomo-iqa==0.1.1) (2.9.1+cpu)
+Requirement already satisfied: torchvision in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from fomo-iqa==0.1.1) (0.24.1+cpu)
+Requirement already satisfied: transformers>=4.56 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from fomo-iqa==0.1.1) (4.57.3)
+Requirement already satisfied: huggingface_hub in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from fomo-iqa==0.1.1) (0.36.2)
+Requirement already satisfied: lpips>=0.1.4 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from fomo-iqa==0.1.1) (0.1.4)
+Requirement already satisfied: DISTS-pytorch>=0.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from fomo-iqa==0.1.1) (0.1)
+Requirement already satisfied: dreamsim>=0.2.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from fomo-iqa==0.1.1) (0.2.1)
+Requirement already satisfied: peft in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from fomo-iqa==0.1.1) (0.22.0)
+Requirement already satisfied: numpy in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from fomo-iqa==0.1.1) (2.5.4)
+Requirement already satisfied: pillow in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from fomo-iqa==0.1.1) (13.0.0)
+Requirement already satisfied: open-clip-torch in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from dreamsim>=0.2.1->fomo-iqa==0.1.1) (4.2.2)
+Requirement already satisfied: timm in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from dreamsim>=0.2.1->fomo-iqa==0.1.1) (1.0.31)
+Requirement already satisfied: scipy in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from dreamsim>=0.2.1->fomo-iqa==0.1.1) (1.18.1)
+Requirement already satisfied: tqdm>=4.28.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from lpips>=0.1.4->fomo-iqa==0.1.1) (4.70.1)
+Requirement already satisfied: filelock in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from torch>=2.1->fomo-iqa==0.1.1) (4.2.4)
+Requirement already satisfied: typing-extensions>=4.10.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from torch>=2.1->fomo-iqa==0.1.1) (4.16.0)
+Requirement already satisfied: setuptools in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from torch>=2.1->fomo-iqa==0.1.1) (78.1.0)
+Requirement already satisfied: sympy>=1.13.3 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from torch>=2.1->fomo-iqa==0.1.1) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from torch>=2.1->fomo-iqa==0.1.1) (3.7)
+Requirement already satisfied: jinja2 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from torch>=2.1->fomo-iqa==0.1.1) (3.1.6)
+Requirement already satisfied: fsspec>=0.8.5 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from torch>=2.1->fomo-iqa==0.1.1) (2026.9.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from sympy>=1.13.3->torch>=2.1->fomo-iqa==0.1.1) (1.3.0)
+Requirement already satisfied: packaging>=20.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from transformers>=4.56->fomo-iqa==0.1.1) (26.4)
+Requirement already satisfied: pyyaml>=5.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from transformers>=4.56->fomo-iqa==0.1.1) (6.0.4)
+Requirement already satisfied: regex!=2019.12.17 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from transformers>=4.56->fomo-iqa==0.1.1) (2026.12.6)
+Requirement already satisfied: requests in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from transformers>=4.56->fomo-iqa==0.1.1) (2.34.2)
+Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from transformers>=4.56->fomo-iqa==0.1.1) (0.22.2)
+Requirement already satisfied: safetensors>=0.4.3 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from transformers>=4.56->fomo-iqa==0.1.1) (0.8.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from huggingface_hub->fomo-iqa==0.1.1) (1.8.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from jinja2->torch>=2.1->fomo-iqa==0.1.1) (3.0.3)
+Requirement already satisfied: ftfy in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from open-clip-torch->dreamsim>=0.2.1->fomo-iqa==0.1.1) (6.3.1)
+Requirement already satisfied: tiktoken in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from open-clip-torch->dreamsim>=0.2.1->fomo-iqa==0.1.1) (0.14.0)
+Requirement already satisfied: wcwidth in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from ftfy->open-clip-torch->dreamsim>=0.2.1->fomo-iqa==0.1.1) (0.9.6)
+Requirement already satisfied: psutil in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from peft->fomo-iqa==0.1.1) (7.2.2)
+Requirement already satisfied: accelerate>=0.21.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from peft->fomo-iqa==0.1.1) (1.16.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from requests->transformers>=4.56->fomo-iqa==0.1.1) (3.5.3)
+Requirement already satisfied: idna<4,>=2.5 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from requests->transformers>=4.56->fomo-iqa==0.1.1) (3.21)
+Requirement already satisfied: urllib3<3,>=1.26 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from requests->transformers>=4.56->fomo-iqa==0.1.1) (2.8.0)
+Requirement already satisfied: certifi>=2023.5.7 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from requests->transformers>=4.56->fomo-iqa==0.1.1) (2026.11.20)
+Building wheels for collected packages: fomo-iqa
+  Building editable for fomo-iqa (pyproject.toml): started
+  Building editable for fomo-iqa (pyproject.toml): finished with status 'done'
+  /tmp/pip-build-env-u601b7ie/overlay/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+  
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+  
+          By 2027-Feb-18, you need to update your project and remove deprecated calls
+          or your builds will no longer be supported.
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    corresp(dist, value, root_dir)
+  /tmp/pip-build-env-u601b7ie/overlay/lib/python3.12/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+  !!
+  
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+  Created wheel for fomo-iqa: filename=fomo_iqa-0.1.1-0.editable-py3-none-any.whl size=12244 sha256=de3654f96087108f69a8f2f9739c005370a819698942c5b3ed5fda62dac3a2c7
+  Stored in directory: /tmp/pip-ephem-wheel-cache-t1zq9v58/wheels/e4/f4/6e/691d035fb5a67c917f540e077dbdad22d09004db808bdcf6c5
+Successfully built fomo-iqa
+Installing collected packages: fomo-iqa
+Successfully installed fomo-iqa-0.1.1
+
+$ huggingface-cli download chaofengc/IQA-PyTorch-Datasets --repo-type dataset --include csiq.tgz --local-dir ./hf_iqa
+[33m⚠️  Warning: 'huggingface-cli download' is deprecated. Use 'hf download' instead.[0m
+Fetching 1 files:   0%|          | 0/1 [00:00<?, ?it/s]Downloading 'csiq.tgz' to 'hf_iqa/.cache/huggingface/download/Cx9LJj6_4UDTMiq2l6GXfQIzL8Q=.e34c372c98e751c5490dadeb536e37666296b6c4f651df30cc04c0547ffee5b0.incomplete'
+Download complete. Moving file to hf_iqa/csiq.tgz
+Fetching 1 files: 100%|██████████| 1/1 [00:10<00:00, 10.81s/it]Fetching 1 files: 100%|██████████| 1/1 [00:10<00:00, 10.81s/it]
+/home/runner/work/repro-audit-2026/repro-audit-2026/target/hf_iqa
+
+$ mkdir -p ./benchmarks && tar -xzf ./hf_iqa/csiq.tgz -C ./benchmarks

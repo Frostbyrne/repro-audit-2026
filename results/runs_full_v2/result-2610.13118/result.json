@@ -1,0 +1,13 @@
+{
+ "id": "2610.13118",
+ "repo": "ferdiex/easagru",
+ "commit": "b37752900c158bc62870a21c9278ed240fbc10e5",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 247.5,
+ "observed": 0.597,
+ "reported": 0.588,
+ "tolerance": 0.0588,
+ "abs_diff": 0.009000000000000008,
+ "total_seconds": 263.7
+}

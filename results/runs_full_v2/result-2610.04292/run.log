@@ -1,0 +1,3 @@
+
+$ python scripts/make_tables.py --json /tmp/lmbuild_tables.json > /tmp/lmbuild_tables.md && python -c "import json; v = json.load(open('/tmp/lmbuild_tables.json'))['main']['gpt-6-astra']['A.1']; print('GPT6_ASTRA_A1', round(v, 2))"
+GPT6_ASTRA_A1 63.05
