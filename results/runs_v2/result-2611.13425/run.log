@@ -1,0 +1,4 @@
+
+$ python tools/benchmark.py
+Parameters: 37.53 M (frozen text encoder excluded)
+MACs (thop): 6.64 G
