@@ -1,0 +1,24 @@
+{
+ "id": "2611.15777",
+ "repo": "holdrain/SO-Arena",
+ "commit": "8eda83856875db2d413118877b9cb77a3691159e",
+ "python": "3.12",
+ "setup": [
+  "python -m pip install huggingface_hub",
+  "./jev fetch-data --output \"$PWD/../so-arena-data\"",
+  "hf download SO-Arena/SO-Arena results/records.tar.gz --repo-type dataset --local-dir .",
+  "tar -xzf results/records.tar.gz -C results/"
+ ],
+ "run": "python3 reliability/build_variants.py --data \"$PWD/../so-arena-data\" --out variants && python3 results/verify_paper_values.py --variants variants",
+ "parse": "\\| Kev-27B \\| \\d+ \\| [0-9.,]* \\| [0-9.]+ \\| [^|]* \\| [^|]* \\| ([0-9.,]+) / ",
+ "claim": {
+  "location": "Table 5 (Latency per task, ms), row 'Kev-27B', column 'Mean'",
+  "metric": "mean latency per task (ms) over 1,109 timed tasks",
+  "reported": 90.3,
+  "tol_abs": 0.05,
+  "tol_rel": 0.001,
+  "notes": "Deterministic re-summarization of the released latency timing records (HF dataset results/records.tar.gz, about 24 MB) with latency/summarize_latency.py via results/verify_paper_values.py. The capture is the 'Reproduced, as printed' mean (1 decimal below 100 ms). The same script also recomputes reliability S/N/R."
+ },
+ "timeout_min": 15,
+ "triage_notes": "Running models needs GPUs or APIs, but results/README.md gives CPU-only stdlib commands that recompute the paper's reliability and latency values from released records. The HF dataset is about 78 MB in total. The jev launcher calls python3.12 (override with JEV_PYTHON if needed). The records tarball is assumed to extract to results/records/, the default --records path of verify_paper_values.py."
+}

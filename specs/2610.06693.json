@@ -1,0 +1,23 @@
+{
+  "id": "2610.06693",
+  "repo": "Maximilianb1/zen-focus-tabular-anomaly-detection",
+  "commit": "c98975ed74a0fb33ff1feb82f4165189a49b01c1",
+  "python": "3.11",
+  "setup": [
+    "pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu",
+    "pip install numpy==2.4.6 scipy==1.17.1 scikit-learn==1.9.0 pyod==3.6.1 pandas==3.0.3 requests==2.34.2 pytest==9.1.1",
+    "python scripts/download_data.py --smoke"
+  ],
+  "run": "python scripts/run_baselines.py --dataset 45_wine --device cpu && python scripts/aggregate.py --regime noisy --allow-partial",
+  "parse": "(?m)^\\s*ECOD\\s+([0-9.]+)\\s+rank",
+  "claim": {
+    "location": "Table 4 (Appendix B.2, per-dataset AUROC, contaminated regime), row 'wine', column 'ECOD'",
+    "metric": "AUROC x100, mean over seeds 0-4",
+    "reported": 81.5,
+    "tol_abs": 0.1,
+    "tol_rel": 0.001,
+    "notes": "ECOD is a deterministic PyOD detector; splits are seeded by the shared loader. Released results/official/per_dataset_auroc.json holds noisy/ECOD/45_wine = 0.81481. tol_abs covers the paper's one-decimal rounding. tabpfn/tabpfn-extensions are deliberately not installed (pinned versions of requirements.txt otherwise), so run_baselines.py skips the two TabPFN-based baselines per its have_tabpfn() check, as the README documents for CPU machines; the 12 PyOD detectors, DTE and TCCM run on CPU on the 129-row wine dataset."
+  },
+  "timeout_min": 20,
+  "triage_notes": "Headline ZEN/FOCUS need a CUDA GPU and TabPFN-3 weights (upstream license/access), so they are out of scope; the per-dataset baseline AUROC is a genuine CPU re-execution of the paper's pipeline (shared loader, splits, scoring). Data: ADBench Classical smoke subset (14_glass, 45_wine) auto-downloaded, a few MB. aggregate.py prints '  ECOD  <mean_auroc>  rank ...' per method over the run cells."
+}

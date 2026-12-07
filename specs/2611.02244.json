@@ -1,0 +1,21 @@
+{
+  "id": "2611.02244",
+  "repo": "c-steve-wang/PaperTrace",
+  "commit": "38d6c05fa6545548f87bd36c2c5ffebf7fc067e9",
+  "python": "3.11",
+  "setup": [
+    "pip install -r requirements.txt"
+  ],
+  "run": "python code/analyze.py && python -c \"import json; d=json.load(open('results/analysis.json')); r=[x for x in d['prediction'] if x['model']=='gpt-5.5'][0]; print('GPT55_MEAN_FOLD_AUC=%.6f' % r['mean_fold_auc'])\"",
+  "parse": "GPT55_MEAN_FOLD_AUC=([0-9.]+)",
+  "claim": {
+    "location": "Appendix Table 19, row GPT-5.5, column AUC",
+    "metric": "mean five-fold held-out AUC of logistic classifier predicting neutral score increase from 12 revision indicators",
+    "reported": 0.6071,
+    "tol_abs": 0.0005,
+    "tol_rel": 0.001,
+    "notes": "Deterministic computation from released review results (review/results/*.jsonl.gz) and released folds (data/revision_pairs.jsonl.gz); README states 'python code/analyze.py' computes the key analyses with no API calls. The analysis writes results/analysis.json; the second command only prints the mean_fold_auc field the script computes. Paper notes analysis used NumPy 1.26.4 / scikit-learn 1.6.1 (pinned in requirements.txt)."
+  },
+  "timeout_min": 10,
+  "triage_notes": "All inputs are in-repo (~70 MB gzipped JSONL). Pure numpy/scipy/sklearn on CPU. Secondary checks also available in analysis.json: agreement.common_pairs (1,414), agreement.unanimous_increases (7), agreement.opposite_directions (385)."
+}

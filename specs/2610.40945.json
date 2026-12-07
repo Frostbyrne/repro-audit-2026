@@ -1,0 +1,19 @@
+{
+ "id": "2610.40945",
+ "repo": "Skylanding/Training-Inference-Mismatch",
+ "commit": "98e8f9fa15200f294c9395626969f745771ee460",
+ "python": "3.11",
+ "setup": [],
+ "run": "python scripts/report_cost.py",
+ "parse": "\\| DLC \\| [0-9.]+(?: \\([0-9.]+\\))? \\| [0-9.]+(?: \\([0-9.]+\\))? \\| [0-9.]+(?: \\([0-9.]+\\))? \\| ([0-9.]+)",
+ "claim": {
+  "location": "Table 7 (appendix step-cost table), row 'DLC (ours)', column 'Step'",
+  "metric": "wall-clock seconds per training step (mean over steps 1-40 and 3 runs)",
+  "reported": 113.2,
+  "tol_abs": 0.05,
+  "tol_rel": 0.001,
+  "notes": "Deterministic aggregation of the in-repo verl training logs (results/train_logs_resync_1.7b/s7d_budget_split_seed*.jsonl). It does not retrain anything, because training needs H100/B200 GPUs. The script prints the value to 1 decimal."
+ },
+ "timeout_min": 5,
+ "triage_notes": "All training and measurement needs H100/B200 GPUs with verl and vLLM. The README lists 'python scripts/report_cost.py' (pure stdlib) under 'Measurements and tables'. It rebuilds Table 7 from the logs committed in results/. This checks the reported table against the released logs, not that the experiment can be re-run."
+}

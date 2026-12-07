@@ -1,0 +1,23 @@
+{
+  "id": "2610.29617",
+  "repo": "ReaganWu/TernScope",
+  "commit": "e3bbca79c40211a6f9fbe003f5ec2f7daf55c035",
+  "python": "3.11",
+  "setup": [
+    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+    "python -m pip install -r software/requirements.txt",
+    "mkdir -p data && curl -L -o data/kvasir-seg.zip https://datasets.simula.no/downloads/kvasir-seg.zip && python -m zipfile -e data/kvasir-seg.zip data/"
+  ],
+  "run": "python software/evaluate.py --kvasir data/Kvasir-SEG --output runs/evaluation",
+  "parse": "\"dataset\": \"Kvasir_test\", \"count\": 200, \"dice\": ([0-9]*\\.?[0-9]+)",
+  "claim": {
+    "location": "Table I (and README 'Paper-reported segmentation results'), row TernScope-Net (Ours), column Kvasir-SEG Dice",
+    "metric": "Per-image mean Dice on fixed Kvasir-SEG test split (200 images), threshold 0.5",
+    "reported": 0.8158,
+    "tol_abs": 0.0005,
+    "tol_rel": 0.001,
+    "notes": "Deterministic evaluation of the bundled W2A8 checkpoint (weights/ternscope_w2a8.pth) on CPU (evaluate.py defaults to --device cpu). Kvasir-SEG is publicly downloadable (~46 MB) from Simula without registration; README says to obtain it from the original provider and arrange as images/ and masks/, which matches the zip layout (Kvasir-SEG/images, Kvasir-SEG/masks). Small differences from PIL/torch versions in resize could perturb the 4th decimal. Paper also reports IoU 0.7247."
+  },
+  "timeout_min": 15,
+  "triage_notes": "Tiny model (0.25M params), 200 test images at 256x256 on CPU: seconds to a minute. Only Kvasir needed; ClinicDB/ColonDB are optional args and omitted. Training (TPQ) needs CUDA and an external FP32 initializer, not audited. Data download URL is the official Simula dataset URL, not given in the README itself."
+}

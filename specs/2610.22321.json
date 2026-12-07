@@ -1,0 +1,21 @@
+{
+  "id": "2610.22321",
+  "repo": "Tsuki0512/AVC-Reward",
+  "commit": "eb0659862ff6888dcc8e92e3bf69c7590d59d54d",
+  "python": "3.11",
+  "setup": [
+    "python -m pip install -r benchmark/requirements.txt"
+  ],
+  "run": "python benchmark/scripts/benchmark_eval.py --csv benchmark/data/benchmark_all_data_all_models.csv --output_dir outputs/benchmark --deltas 0 0.05 0.1 0.15 0.2 0.25 0.3 0.5 && python -c \"import pandas as pd; d=pd.read_csv('outputs/benchmark/benchmark_metrics.csv'); r=d[(d.predictor=='AVC-RewardModel (Ours)')&(d.dimension=='overall_arithmetic')&((d.delta-0.2).abs()<1e-9)].iloc[0]; print('DPAIR02=%.6f PLCC=%.6f SRCC=%.6f' % (r.pairwise_acc, r.PLCC_5PL, r.SRCC))\"",
+  "parse": "DPAIR02=([0-9.]+)",
+  "claim": {
+    "location": "Table 2 (Main results on AVC-Benchmark, 706 samples), row 'AVC-Reward (Ours)', column 'Delta-Pairwise (Delta>0.2)'",
+    "metric": "Delta-Pairwise accuracy at Delta=0.2 of AVC-Reward overall score vs human overall score",
+    "reported": 0.728,
+    "tol_abs": 0.001,
+    "tol_rel": 0.001,
+    "notes": "Deterministic recomputation from the released 706-row score table (model predictions already stored in the CSV; no inference). The README command is followed literally except output_dir is placed in the repo instead of $WORK_ROOT and the conda env is replaced by the plain python; the trailing python -c only reads the evaluator's output CSV. Same row also reports PLCC 0.494 and SRCC 0.244 (printed for reference; PLCC uses a curve_fit 5PL mapping). Paper rounds to 3 decimals."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Reward model (Qwen3-Omni, vLLM GPU) and LTX-2 19B generation are GPU-only; training code not released. The benchmark scorer runs on CPU over the in-repo CSV of stored predictions and human scores, so it regenerates Table 2 metrics deterministically. This audits the metric computation, not model inference."
+}

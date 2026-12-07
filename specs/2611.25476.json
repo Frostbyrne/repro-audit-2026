@@ -1,0 +1,22 @@
+{
+  "id": "2611.25476",
+  "repo": "Gen-Verse/WeightCode",
+  "commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+  "python": "3.14",
+  "setup": [
+    "pip install uv",
+    "uv sync --locked"
+  ],
+  "run": "uv run weightcode reproduce scan",
+  "parse": "new commands with 'jump' \\(2,568\\)\\s+[\\d.]+%\\s+([\\d.]+)%",
+  "claim": {
+    "location": "Abstract / Fig. 1b (left) / Table A.2 row 'SCAN, add primitive': new-command exact match after the weight program",
+    "metric": "exact match (%) on 2,568 held-out SCAN test commands composing 'jump', after the edit",
+    "reported": 99.8,
+    "tol_abs": 0.1,
+    "tol_rel": 0.001,
+    "notes": "Deterministic rerun of the published weight program (no LLM); README says it rebuilds a network bit-identical to the published one. Downloads ~10 MB from HF dataset Boom5426/WeightCode and SCAN from GitHub."
+  },
+  "timeout_min": 15,
+  "triage_notes": "README 'Try it' section: no GPU, no API key, ~2 minutes on CPU. uv manages Python 3.14 per .python-version. ImageNet reproduction excluded (gated HF data)."
+}

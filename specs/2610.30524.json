@@ -1,0 +1,22 @@
+{
+  "id": "2610.30524",
+  "repo": "FormalCert-AI/llm2cert",
+  "commit": "37b6a0484fc8b532bb29588b56f5993193c42fcc",
+  "python": "3.12",
+  "setup": [
+    "python -m pip install -e llm2cert/framework",
+    "python scripts/unpack_records.py"
+  ],
+  "run": "python scripts/recompute_paper_tables.py",
+  "parse": "\"full_seconds\": ([0-9.]+)",
+  "claim": {
+    "location": "Table 10 (Mean verification time per verified certificate), row 'Overall', column 'Full'; also stated in text: 'Full records 119.31 s'",
+    "metric": "Mean verification time (seconds) per verified certificate for the Full strategy over the 81-certificate cohort",
+    "reported": 119.31,
+    "tol_abs": 0.005,
+    "tol_rel": 0.001,
+    "notes": "Deterministic recomputation from archived execution records (README 'Recorded results' section: 'The calculations use saved records and make no model calls'; docs/PAPER_RESULT_MAP.md says to run scripts/recompute_paper_tables.py). The script prints a JSON block with mean_seconds.full_seconds as a float (unrounded); paper reports 2 decimals. Note the script itself asserts round(...,2)==119.31, so a crash (AssertionError) also indicates mismatch. Other printed values: end_to_end Full=81 (paper 81/105), all_lean_seconds 579.17, composite_seconds 94.28."
+  },
+  "timeout_min": 10,
+  "triage_notes": "New experiments need a paid LLM API (openai/gpt-5.6-sol) plus Lean 4 and SMT solvers; not reproducible end-to-end. Only bookkeeping over released records (records.tar.gz archives in results/) is CPU-regenerable, so this audits the release's internal consistency rather than the LLM experiment. Python 3.12 is required by the framework package."
+}

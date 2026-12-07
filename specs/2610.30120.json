@@ -1,0 +1,19 @@
+{
+  "id": "2610.30120",
+  "repo": "UCSC-VLAA/ALPS",
+  "commit": "30ab44b9fcdf3253fc67f5a53e31ea5141eb45c1",
+  "python": "3.11",
+  "setup": ["pip install numpy"],
+  "run": "cd eval/libero_policy && python scripts/analyze_policies.py paper --check",
+  "parse": "(?m)^\\s+ALPS\\s{2,}.*mean ([0-9.]+)",
+  "claim": {
+    "location": "Table 2, 'Instruction embedded by the encoder's own text tower' block, row ALPS, column mean",
+    "metric": "LIBERO mean policy success (%) over Long/Goal/Spatial/Object",
+    "reported": 85.5,
+    "tol_abs": 0.05,
+    "tol_rel": 0.001,
+    "notes": "Re-analysis of the released per-rollout records (paper_records/) of the 63 paper policies; deterministic aggregation (mean over 3 evals x 10 tasks x 50 init states). Last regex match is the own-text-tower ALPS row (the BERT ALPS row, 83.4, prints earlier). Does not retrain/re-roll policies (that needs GPU + LIBERO)."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Headline training/eval needs GPU + LIBERO data; README documents a CPU-only 'paper --check' mode that recomputes Tab. 2/S8/S9 from bundled rollout records (only numpy needed). This is a records-to-table reproduction, not a re-execution of policies."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "2611.30895",
+  "repo": "bhc6/speak-when-you-see-it",
+  "commit": "4e51adada04e1b209a31565c3c2327d13eed8f56",
+  "python": "3.11",
+  "setup": [],
+  "run": "python3 repro/reproduce_tables.py",
+  "parse": "LONG/mc/on_time \\{.*?'diff': (-?[0-9.]+)",
+  "claim": {
+    "location": "Supplement Table S9 (long mistake-free steps), row 'On time, Ego-MC-Bench (84)', column 'ECT - + clean'; also quoted in Appendix C text",
+    "metric": "Difference in on-time confirmation rate (percentage points), ECT minus '+ clean', Ego-MC-Bench long steps",
+    "reported": 14.3,
+    "tol_abs": 0.05,
+    "tol_rel": 0.001,
+    "notes": "Deterministic recomputation from bundled per-video counts (repro/long_steps_per_video.csv), stdlib only; README says it recomputes the long-step and same-validation-alarm-cap tables incl. seeded bootstrap CIs (paper CI [+5.8, +24.4]) and prints ALL MATCH. Does not rerun any model; checks analysis code against frozen per-video counts."
+  },
+  "timeout_min": 10,
+  "triage_notes": "README states four CPU commands run from a fresh clone with stdlib only, no data/GPU. Model training/eval (Qwen3-VL LoRA on video) is GPU and gated datasets; only the statistical analysis from bundled counts is CPU-reproducible. Number is a deterministic recomputation of Table S9."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "2609.03254",
+  "repo": "ntt-dkiku/llm-revision-propagation",
+  "commit": "37bf2ee4cdd046cc3d8f8349044c3d2f18c63caf",
+  "python": "3.11",
+  "setup": ["pip install -e ."],
+  "run": "make extract-paper-runs && mkdir -p results/figures && PYTHONPATH=. python scripts/plot_success_grid.py && python -c \"import json; d=json.load(open('results/figures/success_grid_numbers.json')); print('gpt54mini_JH', d['gpt-5.4-mini']['J+H']['mean'])\"",
+  "parse": "gpt54mini_JH ([0-9.]+)",
+  "claim": {
+    "location": "Section 4.1 'Importance of conversation history' text and success-grid figure: gpt-5.4-mini, j+h baseline",
+    "metric": "completion rate (%) on the 120-case test split, mean over 5 seeds",
+    "reported": 93.0,
+    "tol_abs": 0.06,
+    "tol_rel": 0.001,
+    "notes": "Re-scoring of the provided cached evaluation outputs (results/paper_runs/*.tar.gz) per README 'Visualization only' path (steps 6.1 -> 6.2). README runs the figure scripts inside a Docker runner; here they are run directly with the package installed from pyproject. Deterministic; paper rounds to 1 decimal."
+  },
+  "timeout_min": 15,
+  "triage_notes": "Full evaluation needs vLLM GPUs / OpenAI API; README explicitly supports reproducing paper figures/numbers from provided outputs. Deviation: Docker runner replaced by pip install -e . + direct script call (the Makefile 'figures' target only wraps these python scripts in docker exec)."
+}

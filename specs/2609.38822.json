@@ -1,0 +1,24 @@
+{
+  "id": "2609.38822",
+  "repo": "guanqun-yang/SkillSeek",
+  "commit": "573a98be7ae4ee537463d1759f09e4511d333f66",
+  "python": "3.12",
+  "setup": [
+    "pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -r requirements.txt",
+    "pip install uv",
+    "SKIP_34K=1 bash scripts/setup.sh"
+  ],
+  "run": "(MCP_TRANSPORT=http MCP_PORT=8002 MCP_EMBED_CACHE=cache/192.npy nohup python mcp_server/skills_mcp.py > mcp_server.log 2>&1 &) && for i in $(seq 1 90); do curl -s -o /dev/null http://127.0.0.1:8002/mcp && break; sleep 2; done && python scripts/eval_retrieval.py --pool skillsbench --methods bm25",
+  "parse": "'R@5': ([0-9.]+)",
+  "claim": {
+    "location": "Table 5 (First-stage recall ceiling), row 'Stage 1 bm25', column '192 pool R@5'",
+    "metric": "Recall@5 of BM25 skill retrieval against SkillsBench gold skills on the 192-skill pool (query = task name)",
+    "reported": 0.546,
+    "tol_abs": 0.001,
+    "tol_rel": 0.001,
+    "notes": "Deterministic BM25 (rank_bm25 over name+description; independent of Tool-REX text variant). Commands follow docs/reproduce.md ('Start the Servers for One Pool' for the 192 pool, then 'Measure Retrieval Quality Against Gold Skills') restricted to --methods bm25 to avoid the 2.3 GB bge-reranker-v2-m3 download. Paper rounds to 3 decimals; script prints 4. Also reported: BGE-base 0.546, +bge-reranker-v2-m3 0.581 on the 192 pool (could be added with --methods embed,rerank, CPU-feasible but larger downloads)."
+  },
+  "timeout_min": 20,
+  "triage_notes": "Headline agent pass rates require OpenRouter API + Docker agent sweeps (paid). Retrieval-quality numbers in Table 5 are computable on CPU. setup.sh clones SkillsBench/Skill-Usage/OpenHands SDK at pinned commits and runs 'uv sync' for the SDK (needs uv; network), then builds pools/skillsbench_192. The server must run in the background during eval; the run command polls the port before evaluating."
+}

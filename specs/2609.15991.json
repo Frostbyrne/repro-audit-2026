@@ -1,0 +1,24 @@
+{
+  "id": "2609.15991",
+  "repo": "connor-makowski/functionalizer",
+  "commit": "2b2750eab947aa7359b7b64d6e39412106ed5b1f",
+  "python": "3.11",
+  "setup": [
+    "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal",
+    "pip install torch==2.12.1 --index-url https://download.pytorch.org/whl/cpu || pip install torch --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -r requirements.txt",
+    "PATH=\"$HOME/.cargo/bin:$PATH\" pip install git+https://github.com/connor-makowski/tokenizers.git@functionalizer#subdirectory=bindings/python"
+  ],
+  "run": "python vocab.py --datasets Wikitext --run_tag repro",
+  "parse": "Llama Split \\+ Functionalizer\\s*\\|\\s*Wikitext\\s*\\|[^|]*\\|[^|]*\\|[^|]*\\|[^|]*\\|[^|]*\\|[^|]*\\|[^|]*\\|\\s*([+-]?\\d+\\.\\d+)%",
+  "claim": {
+    "location": "Table 2, row Wikitext, column Chars/Token Diff",
+    "metric": "Relative change in chars/token (held-out val) of Llama Split + Functionalizer vs Llama Split baseline, percent",
+    "reported": -14.29,
+    "tol_abs": 0.01,
+    "tol_rel": 0.001,
+    "notes": "Deterministic BPE training on wikitext-2-raw-v1 (23,767 non-empty train docs; capped streaming mode with default --corpus_samples 100000 and shuffle seed 42). Parsed from the stdout summary table column 'Chars/Tok Δ (%)'. Same run also prints baseline vocab 106023 / func 90531 (Vocab Diff -14.61%) and chars/token 4.6045 / 3.9464 for cross-check."
+  },
+  "timeout_min": 20,
+  "triage_notes": "Tokenizer-level experiment (vocab.py) runs on CPU only; --datasets flag lets us restrict to Wikitext (small, ~11 MB auto-downloaded from HF). README requires a Rust toolchain to build the forked tokenizers bindings; installed via rustup (no sudo). The Rust build happens in setup, not run. Other datasets (FineWeb-Edu, GitHub-Code) and model training (125M GPT-2, 50k steps) are excluded as too heavy."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "2610.00531",
+  "repo": "yerimoh/ScientificSlop",
+  "commit": "c21ab06c5bea3e6f311f2d2e230d8cc00dc3a76d",
+  "python": "3.11",
+  "setup": [
+    "pip install numpy scipy pandas pyarrow"
+  ],
+  "run": "python3 -c 'import pandas as pd\ns = pd.read_parquet(\"scislopbench/data/scores.parquet\")\ndef pair_acc(col, direction=+1):\n    w = s.pivot_table(index=\"pair_id\", columns=\"label\", values=col).dropna()\n    d = (w[1] - w[0]) * direction\n    return round(((d > 0).sum() + 0.5 * (d == 0).sum()) / len(d), 3), len(d)\nprint(\"SciSlop\", pair_acc(\"scislop_aggregate\"))\nprint(\"Binoculars\", pair_acc(\"binoculars\", -1))\n'",
+  "parse": "SciSlop \\((?:np\\.float64\\()?(\\d+\\.\\d+)\\)?, 390\\)",
+  "claim": {
+    "location": "Table 2, row 'SciSlop (ours)', column PairAcc (also abstract: 85.9%)",
+    "metric": "pair accuracy on 390 SciSlopBench pairs",
+    "reported": 0.859,
+    "tol_abs": 0.0005,
+    "tol_rel": 0.001,
+    "notes": "Deterministic aggregation of released per-paper scores (scores.parquet) using the README Quick start step 1 snippet verbatim. Only core (non-GPU) packages installed since README marks GPU packages optional; full requirements.txt includes vllm/torch which are not needed here. This checks the released scores reproduce Table 2, not re-running the measures. Parse regex tolerates numpy>=2 repr 'np.float64(0.859)' inside the printed tuple."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Model-based measures (Qwen2.5-32B, VL-32B), detectors (falcon-7b etc.) and harness (Claude CLI) are GPU/paid; deterministic measure re-runs exist but no README-supported command prints a pair accuracy for them alone. Quick-start step 1 is the honest CPU target."
+}

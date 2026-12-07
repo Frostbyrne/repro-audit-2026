@@ -1,0 +1,22 @@
+{
+  "id": "2611.20995",
+  "repo": "vicgalle/conga",
+  "commit": "807d788066dd822d62e21c3c1ed7880b6f6afce3",
+  "python": "3.12",
+  "setup": [
+    "pip install uv",
+    "uv sync --extra experiments --extra dev"
+  ],
+  "run": "uv run python -m experiments.graph_gmrf",
+  "parse": "2D lattice\\s+1024\\s+\\d+\\s+([0-9.]+)",
+  "claim": {
+    "location": "Appendix B.1, Table 3 (Sparse backend at n=1024), row '2D lattice', column 'fill'",
+    "metric": "Cholesky fill ratio (factor nnz / precision lower nnz) of the sparse KR backend on the 1024-node 2D lattice",
+    "reported": 3.83,
+    "tol_abs": 0.005,
+    "tol_rel": 0.001,
+    "notes": "Deterministic structural quantity (graph and fill-reducing ordering are deterministic for the lattice, seed 0). The driver's final summary table prints 'family n colors fill score cert pattern' rows; the regex takes the fill column of the '2D lattice 1024' row. Colors for this row should be 7. Locked artifact results/paper/graph_gmrf_suite.json records fill_ratio 3.8258. Full (non-quick) driver default is the paper setting; locked run took ~7 s total."
+  },
+  "timeout_min": 20,
+  "triage_notes": "CPU-only Bayesian inference compiler (torch/numpy/scipy). graph_gmrf suite is cheap (36 graph/size cells, ~7 s on the authors' machine). uv sync uses uv.lock, which may pull a large torch wheel; no datasets needed (synthetic graphs from seeds). Timings in Table 3 are hardware-dependent and not used."
+}

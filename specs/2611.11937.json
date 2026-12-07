@@ -1,0 +1,22 @@
+{
+  "id": "2611.11937",
+  "repo": "NeoVand/cold-attention",
+  "commit": "ba996bb14430b330ed9d40fafc1f00f084b2d1ec",
+  "python": "3.11",
+  "setup": [
+    "pip install 'jax==0.8.0' 'jaxlib==0.8.0'",
+    "pip install -e '.[hub]'"
+  ],
+  "run": "python max_retrieval/max_retrieval.py demo cold_count/seed0 --sizes 16,16384",
+  "parse": "n =\\s+16,384\\s+cold: ([0-9.]+)%",
+  "claim": {
+    "location": "Section 6.1 (Maximum retrieval) text and Fig. 3b: cold pair count, sets of 16,384 items",
+    "metric": "accuracy (% of 10,240 test sets correct), cold read",
+    "reported": 99.97,
+    "tol_abs": 0.03,
+    "tol_rel": 0.0,
+    "notes": "Paper: 'right on at least 99.95% of sets at every size up to 16,384 on every one of ten seeds (99.97% on average at the hardest size)'. We read the released seed0 model only, so the check is against the 10-seed mean with tol_abs 0.03 (the paper bounds every seed to [99.95, 100]). Test sets are drawn by jax PRNG; docstring says they were drawn with jax 0.8.0 on CPU, hence the pin. The demo also prints the recorded per-model score for comparison. Model downloaded from HF mohsenvand/cold-attention-max-retrieval (tiny)."
+  },
+  "timeout_min": 20,
+  "triage_notes": "Docstring/README: 'python max_retrieval.py demo [cold_count/seed0] [--sizes 16,1024] (downloads the model; a CPU is enough)'. REPRODUCE.md: max-retrieval models were checked on CPU (4 cores). CLRS-30 headline needs dm-clrs data generation and per-task reads; max retrieval chosen as the cleanest CPU number."
+}

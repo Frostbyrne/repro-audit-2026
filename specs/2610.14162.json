@@ -1,0 +1,24 @@
+{
+  "id": "2610.14162",
+  "repo": "HazyResearch/ncm",
+  "commit": "d1acbf2acbac25a790b6c178a9aad1a7e32580a4",
+  "python": "3.11",
+  "setup": [
+    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -r requirements.txt",
+    "hf download hazyresearch/ncm-checkpoints --include \"sudoku/easy/*\" --local-dir artifacts",
+    "hf download hazyresearch/ncm-datasets --repo-type dataset --include \"sudoku/easy/*\" --local-dir data"
+  ],
+  "run": "python evaluate.py --config config/eval/sudoku-easy.yaml --checkpoint-dir artifacts/sudoku/easy --data-dir data/sudoku/easy",
+  "parse": "([\\d.]+)\\s+\\d+/\\d+\\s",
+  "claim": {
+    "location": "Table 3 (Sudoku), row 'NCM 25M', column Easy",
+    "metric": "Completely solved boards (%) on Sudoku easy test set (2000 boards)",
+    "reported": 99.5,
+    "tol_abs": 0.0,
+    "tol_rel": 0.02,
+    "notes": "Released checkpoint eval, greedy decoding (temperature 0) with config-default soft decisions; README table reports 99.55 for Easy. On CPU evaluate.py runs one shard in FP32 instead of H100 BF16, so small differences possible. Easy chosen because README Medium/Hard (97.75/90.05) differ from paper Table 3 (96.5/86.1), likely due to soft-decision defaults."
+  },
+  "timeout_min": 20,
+  "triage_notes": "25M-param generator, 12 levels, 2000 boards; ~160 MB checkpoints and <1 MB data from HF. evaluate.py falls back to CPU (single shard) when no CUDA. Prints 'solved %  solved  cell %  valid %' row from scripts/eval_merge.py."
+}

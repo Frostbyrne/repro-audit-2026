@@ -1,0 +1,22 @@
+{
+  "id": "2611.13425",
+  "repo": "moeinheidari7829/P2Echo",
+  "commit": "29871e97e0df06add502c1f6adfd53e0fe3ebf75",
+  "python": "3.11",
+  "setup": [
+    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -r requirements.txt"
+  ],
+  "run": "python tools/benchmark.py",
+  "parse": "Parameters:\\s*([0-9.]+)\\s*M",
+  "claim": {
+    "location": "Table IV, row 'P2Echo (Ours)', Params (M) column (also README: '37.47 M parameters')",
+    "metric": "Number of trainable model parameters in millions (frozen text encoder excluded)",
+    "reported": 37.47,
+    "tol_abs": 0.005,
+    "tol_rel": 0.001,
+    "notes": "Deterministic parameter count from tools/benchmark.py (the README's Table VII command). The --checkpoint flag is optional in the script and does not change the parameter count, so the Google Drive checkpoint is not downloaded. The script also prints thop MACs (paper reports 6.90 GFLOPs) but the parameter count is the pre-registered claim. GPU latency is skipped automatically on CPU. Segmentation (Dice) results need non-redistributable datasets (CAMUS etc.) and are not tested."
+  },
+  "timeout_min": 15,
+  "triage_notes": "Headline Dice numbers need manually downloaded/registration datasets; only the architecture-size number in Table IV is CPU-reproducible. Model construction does not download pretrained weights (pretrained_encoder=None by default)."
+}

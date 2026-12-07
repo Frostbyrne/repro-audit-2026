@@ -1,0 +1,22 @@
+{
+  "id": "2610.30970",
+  "repo": "tardellirs/crivo-decision-encoders",
+  "commit": "afe322bb13781f294af8d66dfdf6d4b4ddb79927",
+  "python": "3.12",
+  "setup": [
+    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -r requirements.txt"
+  ],
+  "run": "python gpu4/compare.py --gpu2 results_gpu2 --gpu3 results_gpu3 --gpu4 results_gpu4 --out /tmp/compare_gpu4.json",
+  "parse": "\\(P - Jcomp\\) \\[GPU-3\\]\\s*\\n\\s*pub15_skill\\s+([+-]?\\d+\\.\\d+)",
+  "claim": {
+    "location": "Abstract and Table (A1 ablation, 'Differences, Welch 95% CI over seeds'), row P - J-comp (matched compute), column public-suite skill (pub15)",
+    "metric": "difference in mean public-suite chance-corrected skill, per-option reader minus compute-matched joint reader (3 seeds each)",
+    "reported": 0.028,
+    "tol_abs": 0.0006,
+    "tol_rel": 0.001,
+    "notes": "Deterministic re-aggregation (Welch contrast) of the shipped per-seed evaluation score files results_gpu{2,3,4}/ev/*/*.score.json; does not retrain or re-evaluate models (that needed an A100). Paper value is rounded to 3 decimals; script prints 4 decimals (expected +0.0283). tol_abs covers rounding."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Training/eval experiments need A100 GPU and undistributed training data; only analysis from shipped result files is CPU-feasible. README: 'Run on the repository files, it reproduces results_gpu4/compare.txt except the per-run training lines'. Only numpy/scipy actually needed by compare.py; requirements.txt installed per README. This is a weak (analysis-only) reproduction."
+}

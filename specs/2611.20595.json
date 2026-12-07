@@ -1,0 +1,21 @@
+{
+  "id": "2611.20595",
+  "repo": "Sajib-006/silentguard",
+  "commit": "db8995ee830e21809d2ffebe478c0bc46ed74114",
+  "python": "3.11",
+  "setup": [
+    "pip install -e \".[bench]\""
+  ],
+  "run": "python examples/02_benchmark_faults.py",
+  "parse": "drop_field\\s+\\d+%\\s+\\d+%\\s+(\\d+)%",
+  "claim": {
+    "location": "Appendix I, 'Check budget' paragraph and Table 30 (harness alone, no model, 36 count tasks): the full check catches an ignored field (drop_field fault) in 83.3% of tasks",
+    "metric": "% of drop_field-faulted count tasks flagged/withheld by the full SilentGuard count check",
+    "reported": 83.3,
+    "tol_abs": 0.6,
+    "tol_rel": 0.0,
+    "notes": "Example 02 prints the 'guard withheld' share per fault rounded to integer percent (README shows 83% for drop_field); 30/36 = 83.3%. tol_abs 0.6 covers integer rounding of the printed value. Deterministic (no model, local Flask services on synthetic seed data)."
+  },
+  "timeout_min": 15,
+  "triage_notes": "No-model harness experiment on AgentOrchBench count suite; local Flask services (ports 8001-8008), no Docker, no API keys. README says it takes about a minute. LLM-agent results (Tables 2-5) need model endpoints and are out of scope."
+}

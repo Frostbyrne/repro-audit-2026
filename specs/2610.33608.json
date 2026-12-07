@@ -1,0 +1,23 @@
+{
+  "id": "2610.33608",
+  "repo": "lmeribal/mycelium",
+  "commit": "289be4f1c1268a0c1f4babadcfa7e661bb60f1c9",
+  "python": "3.11",
+  "setup": [
+    "pip install -r validation/requirements.txt",
+    "mkdir -p data/mu-shroom/en",
+    "curl --fail --location 'https://huggingface.co/datasets/Helsinki-NLP/mu-shroom/resolve/main/en/test-00000-of-00001.parquet?download=true' --output data/mu-shroom/en/test-00000-of-00001.parquet"
+  ],
+  "run": "python validation/mushroom_interannotator.py --parquet data/mu-shroom/en/test-00000-of-00001.parquet --output-dir validation/output/en_test --bootstrap 2000 && cat validation/output/en_test/paper_table.tex",
+  "parse": "All LOO comparisons & \\d+ & ([0-9]+\\.[0-9]+) &",
+  "claim": {
+    "location": "Table 1, row 'Span Coverage F1', column 'LOO Union' (also validation/README.md Main results)",
+    "metric": "Span Coverage F1 (macro, leave-one-annotator-out, union reference) on Mu-SHROOM English test",
+    "reported": 0.75,
+    "tol_abs": 0.0005,
+    "tol_rel": 0.001,
+    "notes": "Deterministic computation (bootstrap affects only CIs, not the mean). paper_table.tex row 'All LOO comparisons' uses LOO union summary; first numeric after n_comparisons is span_coverage_f1_mean printed with 3 decimals. Dataset downloaded via README's curl fallback (no git-lfs needed)."
+  },
+  "timeout_min": 20,
+  "triage_notes": "Small pure-Python metrics package; validation script per validation/README.md. Pure-Python bootstrap with 2000 replicates may take several minutes."
+}

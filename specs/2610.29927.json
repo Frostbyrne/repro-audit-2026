@@ -1,0 +1,19 @@
+{
+  "id": "2610.29927",
+  "repo": "ASTRAL-Group/benchmark-difficulty-measure",
+  "commit": "e1e53274e64974530f72196e5f151a4696efae35",
+  "python": "3.11",
+  "setup": [],
+  "run": "python3 scripts/diagnose_benchmark.py data/benchmarks/MATH-500/difficulty.csv",
+  "parse": "DDM: ([0-9]*\\.?[0-9]+)",
+  "claim": {
+    "location": "Table 1, row MATH-500, column DDM",
+    "metric": "Difficulty Distribution Mismatch (1-Wasserstein distance of min-max normalized IRT difficulties to uniform reference)",
+    "reported": 0.164,
+    "tol_abs": 0.0005,
+    "tol_rel": 0.001,
+    "notes": "Deterministic computation from the released per-item IRT difficulties (data/benchmarks/MATH-500/difficulty.csv, 500 items). Paper reports 3 decimals, so tol_abs covers rounding. Script needs only the Python stdlib. Same table also reports Max Gap 0.058 for MATH-500 (script prints 'Max Gap: ...')."
+  },
+  "timeout_min": 5,
+  "triage_notes": "Diagnostic script per README 'Diagnose a benchmark' section; IRT fitting and BenchFill generation need multi-GPU LLM serving and are not audited. Released difficulty artifact is in-repo. README's AIME24 example (DDM 0.077077, Max Gap 0.178623) matches Table 1 (0.077, 0.179); MATH-500 chosen to test a row not shown in the README."
+}

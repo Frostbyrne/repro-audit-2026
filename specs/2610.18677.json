@@ -1,0 +1,23 @@
+{
+  "id": "2610.18677",
+  "repo": "haldunbalim/GTPlanning",
+  "commit": "ec5ff66c976757c195cbde487cfad7942d136331",
+  "python": "3.11",
+  "setup": [
+    "sed -i 's/^jax\\[cuda12\\]==0.6.0/jax==0.6.0/' requirements.txt",
+    "pip install -r requirements.txt",
+    "pip install -e ."
+  ],
+  "run": "python scripts/eval.py --model fetchpush --step 1M --episodes 100",
+  "parse": "success rate\\s+([0-9.]+)%",
+  "claim": {
+    "location": "Table 2, row 'Ours GTP', column FetchPush",
+    "metric": "success rate (%) at 1M environment interactions",
+    "reported": 100,
+    "tol_abs": 3,
+    "tol_rel": 0.0,
+    "notes": "Paper reports 100 +/- 0 (mean and s.e. over 5 seeds, 100 eval trials per seed). The README's eval.py evaluates the released Hugging Face checkpoint (fetchpush, 1M step); we use 100 episodes to match the paper's trial count. Released model is a single trained model, not the 5-seed mean, so tol_abs 3 points allows a few failed episodes."
+  },
+  "timeout_min": 25,
+  "triage_notes": "Only CPU adaptation: requirements pins jax[cuda12]; replaced with CPU jax==0.6.0 (same version). State-based Fetch env (gymnasium-robotics, MuJoCo) needs no rendering. Checkpoint downloaded from HF repo haldunbalim/GTPlanning (small JAX/flax msgpack). 100 episodes x 50 steps in batches of 20 vectorized envs = 250 jitted planning calls (H=8, 32 candidates); paper reports 34 ms/step on GPU, CPU expected a few seconds/call at most. Risk: unpinned gymnasium-robotics may require a newer mujoco than the pinned 3.2.6."
+}

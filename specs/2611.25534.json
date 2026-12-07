@@ -1,0 +1,21 @@
+{
+  "id": "2611.25534",
+  "repo": "LitaoGuo/How-Self-Evolution-Reshapes-Skills",
+  "commit": "db2cdbde29e752ebc9cc81817f17400b64056c40",
+  "python": "3.11",
+  "setup": [
+    "python3 -m pip install -r requirements.txt"
+  ],
+  "run": "python3 -m experiments.evaluate retention",
+  "parse": "Across models and benchmarks \\S 0/10 ([0-9.]+)%",
+  "claim": {
+    "location": "Section on item retention (text: 'Averaged across the six models and three benchmarks, only 23.1% of the former survive'); README 'Rewriting loses content outside the prior first'",
+    "metric": "Round-30 retention (%) of original items absent from all ten self-written drafts, averaged across models and benchmarks",
+    "reported": 23.1,
+    "tol_abs": 0.05,
+    "tol_rel": 0.001,
+    "notes": "Deterministic aggregation of the released figure data data/curves.csv by experiments/evaluate.py (README 'Plot the reported curves' command). Same command also prints the companion 84.2% (10/10) value. Does not rerun the LLM rewriting/judging, which needs paid model APIs; this checks only that released curve data and analysis code reproduce the paper's summary number."
+  },
+  "timeout_min": 5,
+  "triage_notes": "Underlying experiments (rewriting, judging, SkillsBench runs) require paid LLM APIs (codex backend, GPT-5.6-Luna etc.). The README provides a no-API command that recomputes the paper's headline summary statistics from the in-repo data/curves.csv. Output line format: 'Across models and benchmarks · 0/10 X%, 10/10 Y%'. Alternative claims from same script: 'performance' -> SkillsBench Round-30 score change -14.6 pp; 'restoration' -> SkillsBench +8.8 / +4.4 pp."
+}

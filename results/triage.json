@@ -1,0 +1,2144 @@
+[
+ {
+  "id": "2610.06679",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Headline results (win rates, gap closed, ranks) come from a 38-dataset x 9-budget x 5-repeat sweep that the authors fan out on Modal, and create_figures.py reads only from that cache. TabPFN-3 weights need a browser license login. Even the per-dataset sample-efficiency table needs a full alpha sweep of foundation-model forward passes, which is not feasible on CPU in 20 min.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.19771",
+  "category": "gpu_or_heavy_compute",
+  "reason": "JEPA4R trains point-cloud JEPA world models and policies in simulated robotics environments (MetaWorld, OGBench, Adroit), with a PAGE-4D decoder. Reported success rates need GPU training or rollouts.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.12177",
+  "category": "needs_paid_api",
+  "reason": "Embodied First Exam is an agentic robotics benchmark that evaluates coding agents (frontier LLM APIs) on 1,156 tasks in Docker simulation environments. Results need paid LLM agent APIs and heavy simulation.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.02497",
+  "category": "no_cpu_reproducible_number",
+  "reason": "RoboColosseum reports evaluations on physical robots across distributed sites. The released repo is a client for robot hardware and a policy server. No reported number can be regenerated without physical robots.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.21783",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Act3D does SFT and GRPO RL of a Qwen3.5 VLM using verl and vLLM with CUDA. It also needs ScanNet, ARKitScenes and Matterport3D meshes, which require registration. Evaluation needs a large VLM on GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.30564",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The GeoDecisions benchmark evaluates large decision/VLM models (27-31B, gated pplx-decider, GPT via API) on large image datasets (fMoW, iNat, YFCC). It needs GPU inference, gated weights and API keys.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.25053",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The experiment transfers Qwen3.5 4B to 9B inference state, which needs GPU and large checkpoints. The repo's CPU scripts only re-aggregate frozen per-document NLLs from derived CSVs. That is an arithmetic check of released results, not a re-execution of the experiment.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.22951",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The MambaAct VLA is built on the PI0.5 backbone (multi-billion parameters) with Mamba3 CUDA kernels. LIBERO success rates need 2,000 simulated trials per checkpoint on GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.28679",
+  "category": "needs_paid_api",
+  "reason": "VerifierBench and Gavel evaluate verifiers written by agent harnesses (GPT, Claude, Gemini CLIs) on Harbor/Docker tasks. Reported BA_norm numbers need paid LLM APIs.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.05076",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The README says model runs need a CUDA GPU. The canonical results use TTT-E2E 125M/760M/3B models on 128K-token streams over 6 books x 5 seeds, and the 3B checkpoint is not linked. The bundled data only drives figure plotting.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.11317",
+  "category": "incomplete_code",
+  "reason": "The paper's numbers (scale-tile percentages, notch residual std over 14 executions, 45% debris reduction) come from an experimental archive of GPT-image edit chains that the repo does not include. Only 5 before/after showcase JPEGs are in the repo, and regeneration needs a paid image API. No script maps to a reported number.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.30006",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The detectors are Gemma-2-2b (>1B parameters) plus SAEs, evaluated on the COLING 2025 and RAID benchmarks. Running residual-stream extraction over the test sets on CPU would far exceed 20 min, the pipeline stages for the models need GPU, and autointerpretation needs the Gemini API.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.09634",
+  "category": "gpu_or_heavy_compute",
+  "reason": "LambdaMix: multi-objective GRPO RL training of LoRA adapters on 4B-9B LMs (Qwen3/Qwen3.5/OLMo3); README requires a GPU environment and vLLM.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.27963",
+  "category": "gpu_or_heavy_compute",
+  "reason": "NoPeWorld: video world models (LingBot-World, HY-WorldPlay, etc.) plus a NoPeBench evaluation that requires generating videos with large models.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.38839",
+  "category": "gpu_or_heavy_compute",
+  "reason": "FrameMorrow: long-horizon video generation with Self-Forcing/LongLive generators; needs CUDA 12.8 and large video diffusion models.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.38537",
+  "category": "needs_paid_api",
+  "reason": "Evaluates GPT 6 Astra as an embodied policy (hybrid with pi0.5) in the RoboDojo simulator; needs paid GPT API access plus a GPU VLA policy and simulator assets that are not included.",
+  "spec_written": false
+ },
+ {
+  "id": "2603.19233",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Mechanistic interpretability of 0.45B-7B VLA models (X-VLA, GR00T, Pi0.5, OpenVLA-OFT) through LIBERO rollouts, SAE training and ablations; README installs CUDA torch. The in-repo JSONs are only visualization data.",
+  "spec_written": false
+ },
+ {
+  "id": "2608.09444",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Continuous Depth Batching inference framework (Loop-SGLang) with CUDA kernels; throughput results need GPU serving of the Ouro/Huginn looped LMs.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.03526",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Library of Layers: pretraining 360M-scale transformers on FineWeb-Edu, math and other corpora; multi-GPU training far beyond 20 min of CPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.20995",
+  "category": "candidate",
+  "reason": "CONGA is a CPU Bayesian-inference compiler. The experiments.graph_gmrf driver (locked run about 7 s) prints Table 3's deterministic structural quantities. The spec targets the 2D lattice fill ratio at n=1024 (reported 3.83).",
+  "spec_written": true
+ },
+ {
+  "id": "2611.19247",
+  "category": "gpu_or_heavy_compute",
+  "reason": "GameWM: interaction-centric video world models from 5B to 33B (Wan2.2, H3); training and inference need multi-GPU sequence parallelism.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.01939",
+  "category": "needs_paid_api",
+  "reason": "PyRUA-Lean: a coding agent for robots whose headline results use a GPT-6.1 Sol planner in RoboDojo/LIBERO/RoboTwin simulators; the 4B coder results need GPU GRPO training.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.04047",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Periscope: training-free long-context reading through a vLLM-served model (e.g. Qwen3.5-27B); README says every result runs on a single A100 80GB.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.20456",
+  "category": "gpu_or_heavy_compute",
+  "reason": "COUNT: n-gram-augmented LM pretraining from 60M to 1B parameters with n-gram tables of up to 797 GB, built on OLMo-core; needs GPU training and huge data.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.11765",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Results come from serving LLMs such as Qwen3-4B and DeepSeek through an OpenAI-compatible endpoint, plus an LLM judge for EIR. The repo has no weights or recorded outputs to rescore, so it can't run on CPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.12934",
+  "category": "gated_or_large_data",
+  "reason": "scripts/reproduce.py rebuilds the tables from the released results, but it needs questions.jsonl and references.jsonl from a gated HF dataset (terms acceptance plus login). Full runs also need paid agent APIs, Docker and about 680 GB of data.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.07862",
+  "category": "incomplete_code",
+  "reason": "The paper reports the Gan Jiang agent's DeltaXRDbench accuracies (Tables 1-2). The repo only has the XDecomposer component and a notebook that outputs MP-IDs. The agent, the benchmark and the bundled datasets/ directory are missing; checkpoints are an 800 MB release asset.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.02476",
+  "category": "gated_or_large_data",
+  "reason": "ASR on a 39k-hour corpus. Evaluation needs GigaSpeechBench and external Arabic test sets that users prepare as manifests themselves; there is no ready eval command, and training and decoding need GPU and k2/icefall.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.35932",
+  "category": "no_cpu_reproducible_number",
+  "reason": "Compact per-case JSONL records are released, but no script or README command turns them into the paper's numbers. Generating them needs open-weight LLMs (Qwen3-8B etc.) served by vLLM on GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.03685",
+  "category": "needs_paid_api",
+  "reason": "League of Legends agent benchmark. Needs Windows, a signed-in game client and OpenAI or Anthropic API keys.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.34920",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Full-duplex voice-agent benchmark using large open-weight speech models (MiniCPM-o, Moshi, Freeze-Omni, etc.) and/or API models. Needs GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.26659",
+  "category": "needs_paid_api",
+  "reason": "Evaluation queries a VLM API (VLM_API_KEY) for 100 turns per task. Scene resources are supplied separately and the installer needs sudo/apt.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.32821",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Router repair and analysis of merged MoE checkpoints, using CUDA and FlashAttention. The CPU JSONL analysis needs measured records that aren't released.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.15863",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Video diffusion model with 16-38 GiB DiT checkpoints, run through ComfyUI. Needs GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.19118",
+  "category": "needs_paid_api",
+  "reason": "Robustness results come from querying decision-model APIs (JEV, Liquid, OpenAI keys) or GPU checkpoints. The offline demo uses synthetic data, and the README says its numbers aren't benchmark results.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.25534",
+  "category": "candidate",
+  "reason": "The rewriting experiments need paid LLM APIs. However, `python3 -m experiments.evaluate retention` deterministically recomputes the paper's 23.1% retention average from the in-repo data/curves.csv on CPU in seconds. This is a weak check: it re-aggregates released figure data and doesn't rerun any experiment.",
+  "spec_written": true
+ },
+ {
+  "id": "2609.02272",
+  "category": "needs_paid_api",
+  "reason": "PaperCompiler generation and evaluation both require an OpenAI API key (README), and the Paper2Code benchmark plus the gold repos have to be fetched separately.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.00531",
+  "category": "candidate",
+  "reason": "Running the README Quick-start snippet on the in-repo scores.parquet recomputes the Table 2 SciSlop pair accuracy (0.859, 390 pairs) deterministically on CPU. The model-based measures and baselines need a GPU or the Claude CLI.",
+  "spec_written": true
+ },
+ {
+  "id": "2610.10409",
+  "category": "needs_paid_api",
+  "reason": "RobotWorld benchmarks Claude Code and Codex agents (configs for paid providers) across 20 robot simulators. The reported numbers come from paid-API agent runs, which are also heavy to simulate.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.31094",
+  "category": "gpu_or_heavy_compute",
+  "reason": "LoopRes finetunes and evaluates Qwen3 LLMs (1.7B-30B) using Triton/CUDA kernels and mini-sglang serving, so it needs a GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.24944",
+  "category": "incomplete_code",
+  "reason": "The Epi agent itself is not released. The repo holds only result artifacts and certificates, plus one Tuza checker that outputs pass/fail. The agent runs also depend on paid LLMs.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.40599",
+  "category": "gpu_or_heavy_compute",
+  "reason": "HairDeck is a large image-to-hair-card generative model with GPU/MPS inference. Its evaluations need the model weights and rendering.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.36203",
+  "category": "gpu_or_heavy_compute",
+  "reason": "StereoHand needs an NVIDIA GPU with CUDA extensions (bundle adjustment kernels) and Pi3/FoundationStereo backbones.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.08650",
+  "category": "gpu_or_heavy_compute",
+  "reason": "DATPO does RL training (tree-structured policy optimization) of Qwen2.5-3B on MATH with a CUDA build.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.32093",
+  "category": "gpu_or_heavy_compute",
+  "reason": "DiscoDemo needs Isaac Sim RL demo generation and VLA policy finetuning, both on GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.33608",
+  "category": "candidate",
+  "reason": "validation/mushroom_interannotator.py runs in pure Python on the small Mu-SHROOM English test parquet (fetched by curl) and recomputes Table 1, e.g. Span Coverage F1 LOO Union 0.750, deterministically.",
+  "spec_written": true
+ },
+ {
+  "id": "2609.40222",
+  "category": "gpu_or_heavy_compute",
+  "reason": "LOCI is a video world model built on Wan2.2-TI2V-5B. The repo is inference only (no training code), and a 5B video model is infeasible on CPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.12304",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Evolving Infra is an LLM serving system evaluated with GLM-5.2 and Kimi K2.6 on up to 256 GB300 GPUs.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.36935",
+  "category": "gpu_or_heavy_compute",
+  "reason": "G-Skill is agentic RL with LLM policies on ALFWorld/WebShop, with 9 released LLM checkpoints. Training and evaluation need GPUs and large models.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.02122",
+  "category": "needs_paid_api",
+  "reason": "Argo-Bench runs LLM agents through Inspect AI against model APIs. The warehouse is released separately and the answer keys are held out (grading service), so no number can be regenerated without paid API calls.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.07398",
+  "category": "gpu_or_heavy_compute",
+  "reason": "OpenWAM is a large world-action model pretrained on 518.5M frames, evaluated on robot sim benchmarks (LIBERO, RoboDojo). assets/robodojo_verification only re-averages per-seed scores that were already computed, so the experiment itself is not reproduced.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.02244",
+  "category": "candidate",
+  "reason": "The released review results and revision labels are in the repo (~70 MB). The README says 'python code/analyze.py' computes the key analyses with no API calls, and it is deterministic numpy/sklearn on CPU. Target: Table 19 GPT-5.5 mean five-fold AUC of 0.6071.",
+  "spec_written": true
+ },
+ {
+  "id": "2609.33627",
+  "category": "needs_paid_api",
+  "reason": "StoryEngine is a story-to-video engine that needs text, image, video and judge provider APIs through a gateway key (STORY_ENGINE_GATEWAY_KEY).",
+  "spec_written": false
+ },
+ {
+  "id": "2609.33403",
+  "category": "needs_paid_api",
+  "reason": "DataMagic is a multi-agent LLM system for authoring data videos (a recipe library plus an agent skill). Its results need LLM agents or paid APIs, and there is no CPU-runnable evaluation script.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.01072",
+  "category": "incomplete_code",
+  "reason": "The repo contains only cord.py (the adapter) and a README. It has no scripts to train or obtain classifier probabilities or base calibrators, and no evaluation pipeline for the CIFAR/ImageNet tables.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.12402",
+  "category": "needs_paid_api",
+  "reason": "SpaceCast-Bench evaluation queries VLMs through OpenAI/Anthropic-compatible APIs. The open models need a separately served vLLM GPU endpoint, and no predictions are released for rescoring.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.25935",
+  "category": "gated_or_large_data",
+  "reason": "Paper results are video-level AUROC on full test sets (Celeb-DF-v2, DF26, etc.), which are gated or large, and the training set is gated on HF. The in-repo example (8 videos, 81.2%) is a README demo, not a number reported in the paper.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.26663",
+  "category": "gated_or_large_data",
+  "reason": "The RoboValue test set is private and kept by the organizers. Only the training subsets are public, so the reported Zero-/One-Shot metrics cannot be recomputed. The baselines also need large VLMs.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.31126",
+  "category": "gpu_or_heavy_compute",
+  "reason": "WeaveVLA is built on pi0.5 / StarVLA VLA models (billions of parameters) with LIBERO/CALVIN simulation rollouts, so it needs a GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.01936",
+  "category": "candidate",
+  "reason": "Headline Qwen dictionaries need a GPU. However, the paper's causal-validation appendix reports a synthetic self-test (r^2=1.000, slope 1.04), and docs/REPRODUCE.md maps that line to '--self-test' (CPU, no model, deterministic). This is a minor sanity-check number, not a headline result.",
+  "spec_written": true
+ },
+ {
+  "id": "2611.09987",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Face-recognition ViT trained on WebFace4M; evaluation on IJB-C/TinyFace/HQ benchmarks. It needs GPU training, large registration-gated datasets, and the README lists no released checkpoint for a small CPU eval.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.28845",
+  "category": "gpu_or_heavy_compute",
+  "reason": "On-policy distillation of 1.5B-8B LLMs on verl/vLLM/flash-attn with multi-GPU RL rollouts. No number can be reproduced on CPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.39663",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Sparse-attention CUDA kernels for Wan2.1 (1.3B/14B) and HunyuanVideo (13B) video diffusion. It needs Hopper GPUs.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.32444",
+  "category": "gpu_or_heavy_compute",
+  "reason": "RL training of MoE LLMs (Qwen1.5-MoE, DeepSeek-V2-Lite, Qwen3-30B-A3B) on 8xA100 with SGLang/vLLM. The repo has operator unit tests, but they produce none of the paper's numbers.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.02780",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Streaming video-LLM method on Qwen3-VL-8B and LLaVA-OneVision, run on CUDA. The only script is a smoke-inference example that reports no paper number; benchmark eval scripts are absent.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.39166",
+  "category": "gated_or_large_data",
+  "reason": "Navigation benchmark on Habitat-Sim with HSSD scenes (gated) plus generated datasets and checkpoints kept outside version control. The paper's N1-N5 results need large external assets.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.12886",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Multi-teacher on-policy distillation of Qwen3.5-9B for agentic visual reasoning. Its evals on video/image benchmarks need a GPU, and some scoring uses an LLM judge.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.17652",
+  "category": "gpu_or_heavy_compute",
+  "reason": "All experimental numbers come from A100 runs: Triton kernels, PCIe offload timing, and 17-34 GB activation captures of 7-8B models. On CPU, paper/make_tables.py only reformats the stored JSON results, which regenerates no experiment.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.28655",
+  "category": "not_ml_experiment",
+  "reason": "Empirical provenance study of the git histories of two research repositories, with a small git-audit tool. It is not an ML experiment, and the audited repositories are not identified in the README.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.06251",
+  "category": "gpu_or_heavy_compute",
+  "reason": "VLA model with a NaVILA (~8B) backbone trained with SFT and GRPO. The evals need the large model and robot/sim data, so they are not CPU-feasible.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.30637",
+  "category": "gpu_or_heavy_compute",
+  "reason": "ManiSkill3 conveyor benchmark evaluating large VLA policy servers (GR00T, Cosmos policy, FastWAM, DynamicVLA). It needs an NVIDIA GPU for simulation and policies.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.22000",
+  "category": "needs_paid_api",
+  "reason": "Computer-use agent benchmark run across five platform sandboxes (Android emulators, VMs, Aliyun resources). The model results need frontier/paid model APIs and a VLM judge, and the open models in it are large.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.00834",
+  "category": "gpu_or_heavy_compute",
+  "reason": "MAP-SQL needs vLLM with a 7B generator, a 30B Qwen3-Coder selector and an optional 32B reward model, run over BIRD-dev with 1,534 questions. Not CPU-feasible.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.34237",
+  "category": "needs_paid_api",
+  "reason": "VibeVideoAgent is an MCP toolset that a coding agent (Claude Code or Codex) drives. The paper's results come from runs of a paid LLM agent rendering videos.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.14083",
+  "category": "gpu_or_heavy_compute",
+  "reason": "zk-Sable proof generation for LLM inference. The paper's numbers come from an RTX PRO 6000 Blackwell (96 GB) GPU, with main proofs taking 99 to 713 s on that GPU, and they involve large LLMs (e.g. GLM).",
+  "spec_written": false
+ },
+ {
+  "id": "2610.19789",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Agentic RL comparing GRPO with ten self-distillation methods across three model sizes on ALFWorld and similar benchmarks. Needs multi-GPU LLM RL training.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.22275",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Multi-humanoid collaboration policies trained and evaluated in an Isaac-based GPU physics simulator (USD assets, G1 robots). Needs an NVIDIA GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.31924",
+  "category": "gated_or_large_data",
+  "reason": "Manuscript figures and fits need measured XRR data and fit files that the README says are available only from the authors on request. Only a synthetic demo with README-only numbers runs from the repo.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.28123",
+  "category": "incomplete_code",
+  "reason": "The repo holds only empty package __init__ stubs. The evaluation toolkit, scorer, training recipes and scene engine are all marked TBA or coming soon.",
+  "spec_written": false
+ },
+ {
+  "id": "2608.29387",
+  "category": "needs_paid_api",
+  "reason": "EvoGenUI-Bench scores eight LLMs, mostly commercial, generating UIs through API keys (.env.example). Generation, plus browser evaluation with LLM judging, needs paid APIs.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.37898",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Stitching uses FLUX.2-klein-9B plus DA3-Giant. The paper reports about 5 min and 40 GB of GPU memory per panorama on an A800. The repo has no metric-evaluation script.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.12324",
+  "category": "gpu_or_heavy_compute",
+  "reason": "MechEval results need test-time training (20 gradient steps per transition) of a 35M ViT across 279 recordings with 3 seeds; the README says each agent action takes minutes on CPU. The MechEval scorer is also not on the main branch, only on paper-v2.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.06652",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Video data-curation pipeline (TransNetV2, aesthetic/motion filters, vLLM VLM captioning, video-model pretraining). Results need large video corpora and GPU training.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.01016",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Gen. PPL results need sampling 1024 sequences of 1024 tokens at NFE 256-512 from ELF diffusion LMs over 3 seeds, then scoring with a GPT-2-family evaluator. GPU-scale work, far over 20 min on CPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.14320",
+  "category": "needs_paid_api",
+  "reason": "WikiTrace runs LLM agents through OpenRouter (README requires OPENROUTER_API_KEY), with Docker sandboxes and benchmark environments (ALFWorld, AppWorld, tau3 and others). The memory build and test runs cannot be done without paid API calls.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.26765",
+  "category": "gpu_or_heavy_compute",
+  "reason": "HandsOn is a dexterous-manipulation benchmark built on NVIDIA Isaac Sim 5.1, with 18k demonstrations hosted on HF. The policy results need GPU simulation and training.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.26711",
+  "category": "gpu_or_heavy_compute",
+  "reason": "PVBench scores generated videos with many large vision models (SAM3, depth, tracking, VLM judges, FineVQ and others). This needs a GPU, large downloads and the generated videos.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.40362",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Multimodal Flow trains and evaluates unified multimodal flow models (0.6B and 1.6B quickstarts, large pretraining and SFT). The headline numbers need GPU training or inference on large benchmarks.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.40339",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Wizard is a real-time video world model (DiT with distillation, LTX-2 based) trained with FSDP. Its inference and evaluation need a GPU and large weights.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.25043",
+  "category": "gpu_or_heavy_compute",
+  "reason": "VLA-Rolling sits on top of large VLA policies (pi0.5, MolmoAct2, X-VLA, SmolVLA) evaluated by LIBERO, MetaWorld and RoboTwin rollouts. This needs a GPU and simulators.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.24025",
+  "category": "candidate",
+  "reason": "All per-run records are released, and scripts/recompute_tables.py recomputes every table on CPU in seconds (only scipy is needed). I targeted Table 7: the Contract row's median seconds per run, 209.8 (clarified prompts).",
+  "spec_written": true
+ },
+ {
+  "id": "2611.35765",
+  "category": "gpu_or_heavy_compute",
+  "reason": "SRE trains and evaluates agents based on Gemma4-E4B and Qwen3.5-9B with CUDA 12.9 constraints and reward services. The headline results need multi-billion-parameter models on a GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.16439",
+  "category": "gpu_or_heavy_compute",
+  "reason": "This is an OpenPI pi0.5 Mobile ALOHA policy. The README says it is code-only, that datasets and weights must be supplied separately, and that it needs an NVIDIA GPU (22.5-70 GB for fine-tuning).",
+  "spec_written": false
+ },
+ {
+  "id": "2610.26811",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The Stateful Harness results (PairFollow and PairStrict) come from rendering with the frozen MiniMax-H3 video model plus LLM agents and judges. This needs large-model GPU or hosted inference.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.00617",
+  "category": "incomplete_code",
+  "reason": "The README says only the deterministic modeling core and a synthetic demo are released. Experiment runners, model-provider integrations and datasets are left out, and the demo 'does not rerun the paper's experiments'.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.32046",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The paper's FanOutQA and LongBench v2 results use Qwen3-8B-class models across four families on vLLM with H100/A100 GPUs. Only a toy CPU quickstart (Qwen3-0.6B) exists, and it does not reproduce any reported number.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.02824",
+  "category": "gpu_or_heavy_compute",
+  "reason": "MetaRubric: GRPO RL training of Qwen3-4B with verl plus LLM judge/reader services; needs a GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.12453",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Mental Models: coupled mental/reward model training, SFT and GRPO of language and multimodal LLM policies (CUDA env). Some steps also need OpenAI or Gemini APIs.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.12099",
+  "category": "gpu_or_heavy_compute",
+  "reason": "UNITAS: a 1.7B world action model evaluated in robot simulators (LIBERO, RoboTwin, VLABench); needs a GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.02496",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Debias-SparseGPT: SparseGPT pruning and evaluation of Llama-3.1-8B-class LLMs; needs a GPU and large model downloads.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.40295",
+  "category": "candidate",
+  "reason": "Scaling-law fitting (numpy/scipy) uses only the in-repo results/models.csv and losses.csv. 'python -m wildai.laws.run --targets c4' refits the laws and rewrites results/laws/scores.csv. Target is Table 1: our law's paired RMSE on C4 held-out sizes, 0.83e-3.",
+  "spec_written": true
+ },
+ {
+  "id": "2609.26590",
+  "category": "gpu_or_heavy_compute",
+  "reason": "GTR dense-prediction models (detection, segmentation, pose, depth) are trained and evaluated on COCO, Objects365 and similar; evaluation on the full validation sets is not feasible on CPU in 20 minutes.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.08240",
+  "category": "gpu_or_heavy_compute",
+  "reason": "FewStepRL: RL fine-tuning and evaluation of SD3.5-Medium diffusion models with reward models; needs a GPU and large checkpoints.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.22344",
+  "category": "gpu_or_heavy_compute",
+  "reason": "MLExpert: a 35B MoE agentic model evaluated on MLE-Bench Lite; needs a large GPU and long agent runs.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.12843",
+  "category": "gpu_or_heavy_compute",
+  "reason": "APEX: autoencoder and SiT diffusion training on ImageNet-512 with CUDA; the README needs CUDA PyTorch and ImageNet.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.12399",
+  "category": "gpu_or_heavy_compute",
+  "reason": "SpaceFlow: controllable 3D generation built on the TRELLIS pipeline; needs a GPU and large model weights.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.38377",
+  "category": "gpu_or_heavy_compute",
+  "reason": "PhyProbe needs the frozen PE-Core-G14-448 backbone (~9 GB download) to extract video features; benchmark evaluation over generated videos is not CPU-feasible.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.06052",
+  "category": "needs_paid_api",
+  "reason": "SkillSpec needs an OpenAI-compatible LLM endpoint for analysis and an OpenCode provider plus Docker sandbox for verification.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.19026",
+  "category": "gpu_or_heavy_compute",
+  "reason": "JSSA sparse attention is integrated into vLLM through Triton patches. The results are RULER accuracy on long-context LLMs and throughput on a B200, up to 700B-scale models.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.37496",
+  "category": "gpu_or_heavy_compute",
+  "reason": "GeoSET is a diffusion foundation model for SAR-to-EO translation with LoRA adapters. Evaluating it on remote-sensing benchmarks needs a GPU and large checkpoints.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.22352",
+  "category": "gpu_or_heavy_compute",
+  "reason": "SUPRA-Tex generates 3D textures with a large flow transformer and CUDA voxel ops. The results need a GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.20538",
+  "category": "gpu_or_heavy_compute",
+  "reason": "PrismaCoder is a set of 9B and 35B multimodal code models. The benchmark numbers need large-model GPU inference.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.15975",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The geometry probing, PPL and RULER interventions run on Qwen3-4B, Qwen2.5-7B and Qwen3-30B-A3B, plus nanoGPT pretraining. All of this needs a GPU or multi-billion-parameter models.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.06693",
+  "category": "candidate",
+  "reason": "ZEN/FOCUS themselves need a GPU and the TabPFN-3 weights, which are under an upstream license with access requirements. But run_baselines.py runs the PyOD/DTE/TCCM baselines on CPU (the TabPFN-based ones are skipped when tabpfn is not installed). On 45_wine (auto-downloaded via --smoke), aggregate.py should reproduce Table 4 contaminated-regime wine ECOD AUROC = 81.5 (released json: 81.48), deterministically and in minutes.",
+  "spec_written": true
+ },
+ {
+  "id": "2610.09055",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Humanoid PPO tracking and refinement in MjLab/Isaac Lab needs GPU simulation. paper_evidence.py only re-prints the released study tables and does not re-execute anything.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.33474",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The paper evaluates 6 streaming VLMs and 5 offline parent VLMs on 15 video and image benchmarks. This needs GPU inference and large benchmark downloads.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.20404",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The paper pretrains looped and feedback transformers (134M and larger) on Dolma3 with 8-GPU torchrun. The scaling-law numbers need heavy GPU training.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.13885",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Every experiment enumerates all 4,096 subsets with batched forward passes on 0.6B-1.7B LMs, taking 5-7 min per run on an L40S. Configs hardcode device: cuda, so CPU would need a config edit and would take well over 20 min. The paper's numbers otherwise come from saved results via stats.py, which re-runs nothing.",
+  "spec_written": false
+ },
+ {
+  "id": "2602.10657",
+  "category": "gated_or_large_data",
+  "reason": "The UCE and UCE-filter numbers are computed against full pretraining corpora (FineWeb-Edu at 339M rows, DCLM, etc.), which are multi-TB and not provided. The README says pretraining, evaluation and the baselines are not included; the tests only use toy data.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.12374",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The renderer adapts Cosmos3-Nano video diffusion, which needs a GPU for training and inference. The code worlds and the agent practice loop have not been released yet.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.06545",
+  "category": "gpu_or_heavy_compute",
+  "reason": "EVA VAE results are ImageNet/VGGSound FID/IS. Getting them needs ImageNet, KL-16 latent caching and 8-GPU torchrun generation, and the environment is CUDA-only.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.29723",
+  "category": "gated_or_large_data",
+  "reason": "The headline macro retrieval metrics are averaged over four external datasets, and one of them is private jaguar data that is not distributed. Training uses 132k images from 19 sources, some of which must be downloaded from their original authors.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.07498",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The model README says a CUDA GPU is required. It depends on pointops CUDA kernels (pointops_cuda) and needs the ModelScope dataset archives for the 186-episode test split.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.17928",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The results need a frozen Qwen3.5-9B actor service and Qwen3-VL embeddings. The prepared features and data are not released, and only a synthetic smoke test runs on CPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.27376",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Soft-prompt distillation and evaluation on 7B-35B LLMs. The README says each benchmark takes a few hours on a B200.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.11937",
+  "category": "candidate",
+  "reason": "The max-retrieval demo reads the released cold_count model on CPU (the docstring says a CPU is enough, and REPRODUCE.md says it was checked on 4 CPU cores). The paper reports at least 99.95%, with a mean of 99.97%, at 16,384 items.",
+  "spec_written": true
+ },
+ {
+  "id": "2611.24408",
+  "category": "candidate",
+  "reason": "scoring/reproduce_table2.sh rebuilds Table 2 on CPU in a few minutes from about 300 MB of public released measurements. The spec checks the HY-World 2.0 Composition score of 83.1.",
+  "spec_written": true
+ },
+ {
+  "id": "2610.20503",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Speculative decoding for Qwen3.8-27B with SGLang and Triton kernels. The results are B200 throughput and speedup measurements.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.10715",
+  "category": "gpu_or_heavy_compute",
+  "reason": "vLLM evaluation toolkit for OLMo/NCP checkpoints. Every inference plan requires 8 or more GPUs.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.21382",
+  "category": "needs_paid_api",
+  "reason": "The benchmark scores are produced by an LLM judge through an OpenAI-compatible API (JUDGE_API_KEY, gpt-6-astra), and the evaluated systems are commercial models.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.25011",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Feed-forward Gaussian splatting that needs CUDA torch and a gsplat build. Evaluation is on DL3DV/ScanNet++/MipNeRF360 scenes.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.02117",
+  "category": "gpu_or_heavy_compute",
+  "reason": "On-policy self-distillation of Qwen3.5-4B/9B MLLMs with verl. Evaluation runs 4B-9B models over multiple benchmarks.",
+  "spec_written": false
+ },
+ {
+  "id": "2605.22493",
+  "category": "no_cpu_reproducible_number",
+  "reason": "VersatIL is a general imitation-learning framework. Its only reproduction guide covers a different paper (bowel retraction, arXiv:2601.21971). This paper's synthetic-navigation, robot and simulation-benchmark results have no documented command that maps to a reported number, and they need full policy training runs.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.20800",
+  "category": "incomplete_code",
+  "reason": "The README says the repo has only the core library, task-design tools and a synthetic structural example that 'does not train a model or produce benchmark performance'. Domain datasets and trained weights are not included, so none of the paper's results can be regenerated.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.30524",
+  "category": "candidate",
+  "reason": "New experiments need a paid LLM API plus Lean and SMT solvers. The README's 'Recorded results' path (unpack_records.py, then recompute_paper_tables.py) recomputes the paper's tables on CPU from released records with no model calls. Spec targets Table 10 overall Full mean verification time, 119.31 s. This only checks bookkeeping over saved records, and the script itself asserts the rounded value.",
+  "spec_written": true
+ },
+ {
+  "id": "2609.36529",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Pretrains 400M and 1.3B models on about 100B FineWeb-Edu tokens (200 GB) with 8x H100 and sm90 CuTe kernels.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.38334",
+  "category": "incomplete_code",
+  "reason": "The README says 'Code, models, and data are coming soon'. The repo has only an ALFWorld eval harness skeleton, and the method uses Qwen 1.7B-7B agents trained with RL.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.33487",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Pretraining EEG foundation models on the large REVE dataset through SLURM/submitit, plus OpenEEGBench evaluation on a cluster. Not feasible on a 4-core CPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.35247",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Evaluates Qwen3-VL 4B/8B/30B, InternVL3.5-8B and Lingshu-7B with 2K first-token probes per sample over hundreds of RefCOCOg, TextVQA and POPE samples. The README requires a CUDA GPU (paper used an A100 80GB).",
+  "spec_written": false
+ },
+ {
+  "id": "2609.38822",
+  "category": "candidate",
+  "reason": "Agent pass rates need OpenRouter paid APIs and Docker sweeps. Table 5 retrieval recall on the 192-skill pool is CPU-computable with scripts/eval_retrieval.py against the server, per docs/reproduce.md. Spec targets BM25 R@5 = 0.546, which is deterministic and avoids the 2.3 GB reranker download.",
+  "spec_written": true
+ },
+ {
+  "id": "2609.35342",
+  "category": "candidate",
+  "reason": "Model outputs come from the paid Jev API and a CUDA Qwen3.5-4B run. The README's 'cli report' command recomputes Table 1 metrics on CPU from the stored results.jsonl in the repo. Spec targets Jev-Noul mean TV = 0.0817.",
+  "spec_written": true
+ },
+ {
+  "id": "2609.36585",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Headline results train and evaluate LoRAs on 0.6B-32B models (Qwen3-8B takes about 16 min on an A100). The CPU analysis scripts read results/ outputs that are not in the repo, and the toy looped transformer trains for 30k steps across a grid.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.04318",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Long-video evaluation of Qwen VL models on the full Video-MME benchmark (large video download) with GPU backends (requirements-gpu.txt, smoke_gpu.py).",
+  "spec_written": false
+ },
+ {
+  "id": "2610.22321",
+  "category": "candidate",
+  "reason": "The reward model (Qwen3-Omni with vLLM) and LTX-2 19B generation need a GPU, and training code is unreleased. The README's benchmark scorer recomputes Table 2 metrics on CPU from the in-repo 706-row CSV of stored predictions and human scores. Spec targets AVC-Reward Delta-Pairwise@0.2 = 0.728.",
+  "spec_written": true
+ },
+ {
+  "id": "2611.20595",
+  "category": "candidate",
+  "reason": "examples/02_benchmark_faults.py runs SilentGuard on the AgentOrchBench count tasks with no model and local Flask services. It regenerates the drop_field detection rate (83.3%, Table 30 / App. I), which is deterministic and takes about a minute on CPU.",
+  "spec_written": true
+ },
+ {
+  "id": "2610.06598",
+  "category": "gpu_or_heavy_compute",
+  "reason": "SimForcing builds on the Wan2.2-TI2V-5B video world model, which needs a CUDA GPU. Only tiny-model unit tests run on CPU, and none of them gives a paper number.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.30737",
+  "category": "gated_or_large_data",
+  "reason": "CCFinance is a 14.8M-capture news/issuer dataset. Restoring the frozen paper inputs needs authorized access to the staging dataset plus large vector/Parquet downloads.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.05739",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The HLA results come from 1.3B models trained on 100B tokens (RULER evals) and from SANA-WM video generation. Both need NVIDIA GPUs with Triton kernels, and the README requires CUDA.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.33855",
+  "category": "gpu_or_heavy_compute",
+  "reason": "VQS self-evolution training and evaluation of Qwen3-VL (2B and up) across 10 VLM benchmarks needs a GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.14162",
+  "category": "candidate",
+  "reason": "The released 25M-param Sudoku-easy checkpoint and test boards (about 160 MB) are on HF, and evaluate.py falls back to CPU. It should regenerate the Table 3 NCM Easy solved rate (99.5%) quickly.",
+  "spec_written": true
+ },
+ {
+  "id": "2608.28600",
+  "category": "incomplete_code",
+  "reason": "The README says the dataset 'will be released upon publication', so the CoT traces and labels the analysis notebooks need are missing. Labeling also needs Qwen3.5-27B via vLLM on a GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.15915",
+  "category": "needs_paid_api",
+  "reason": "ViewCraft skill evolution and evaluation need hosted vision-model executor/optimizer endpoints (OPENAI_API_KEY / GPT models). Only a --check validation runs without model calls.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.04116",
+  "category": "needs_paid_api",
+  "reason": "CUAWright browser/desktop agent results (Online-Mind2Web, Odysseys, OSWorld-V2) need OpenAI/Anthropic/OpenRouter model backends, plus live web or a VM.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.18861",
+  "category": "gpu_or_heavy_compute",
+  "reason": "HybridAgent's SFT/RL and inference on LLM backbones use CUDA torch with DeepSpeed. The reported benchmark results need large-model GPU inference.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.11558",
+  "category": "gpu_or_heavy_compute",
+  "reason": "InfraRSI's reported speedups and MFU are measured on H100/H200 Megatron workloads and use LLM agent backends (Claude/Codex/APIs). The toy CPU example has no matching paper number.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.04875",
+  "category": "gpu_or_heavy_compute",
+  "reason": "SpecFold reports decoding TPS and accuracy of 1.5B-14B diffusion LLMs on H100 with Triton kernels. These are GPU-only throughput measurements.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.05571",
+  "category": "needs_paid_api",
+  "reason": "Code2Skill pipeline (extraction, regeneration, judge) calls an OpenAI-compatible LLM endpoint; paper results use DS4-Flash/Qwen3.5/3.6/Gemini 2.5 Pro/GPT 5.2 on agentic benchmarks (SWE-bench, BigCodeBench, TerminalBench). Only an offline demo runs without a model.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.23136",
+  "category": "needs_paid_api",
+  "reason": "Interpretation experiments call hosted LLMs via OpenRouter, self-hosted interpreters ran on an H100, C2 needs an ns-3/5G-LENA build, and C3 needs a Docker srsRAN stack. Offline commands only re-analyse logged run records (a 19.8 GB HF download for C2) or rebuild figures from released results. That is re-analysis, not re-execution of the experiment.",
+  "spec_written": false
+ },
+ {
+  "id": "2608.26762",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Table 1 numbers come from a Qwen3-4B listwise reranker (plus trained LoRA variants) with ten permutations over 18 retrieval collections, QA and response-ranking sets. It needs model inference on an accelerator and datasets not in the repo; 2 of the collections are proprietary.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.10787",
+  "category": "needs_paid_api",
+  "reason": "The NavGPT-3 planner runs through Claude/Codex runtimes (opus/astra configs) on R2R/RxR VLN. The VLA baselines are 4B/8B models needing a GPU and the Matterport simulator.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.22471",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Results come from the SenseNova-RoboRSI-27B/9B model on robot simulation benchmarks (RoboDojo, LIBERO, BEHAVIOR-1K) in Docker simulators. Needs a GPU and a large model.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.04942",
+  "category": "gpu_or_heavy_compute",
+  "reason": "3D editing model with 15.7 GB and 22.6 GB checkpoints, CUDA/DeepSpeed training. The README says the auxiliary weights and full inference setup are not included.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.19559",
+  "category": "gpu_or_heavy_compute",
+  "reason": "ResWAM is a 2.3B-parameter world-action model (DINOv3 + DiT) evaluated in LIBERO-plus/RoboTwin2/RoboDojo robot simulators. GPU required.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.34491",
+  "category": "needs_paid_api",
+  "reason": "Every experiment calls paid APIs (OpenAI, Anthropic, Together; about $7,500 of inference) on AIME/GPQA/Terminal-Bench/SWE-Bench Pro. make_paper_artifacts.sh only rebuilds figures from runs on disk.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.24682",
+  "category": "gpu_or_heavy_compute",
+  "reason": "VLA policy (Qwen3.5-0.8B student with world-model teacher features) trained with DeepSpeed and evaluated by LIBERO/RoboCasa-GR1 simulator rollouts. GPU needed.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.15364",
+  "category": "needs_paid_api",
+  "reason": "A multi-agent harness driving large hosted LLMs (Kimi-K3, GLM-5.3, etc.) on OSWorld-v2 VMs and Agent's Last Exam. Needs API access and heavy VM infrastructure.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.23470",
+  "category": "needs_paid_api",
+  "reason": "All models (proposer, judge, embeddings) run through OpenRouter (OPENROUTER_API_KEY required).",
+  "spec_written": false
+ },
+ {
+  "id": "2611.13001",
+  "category": "no_cpu_reproducible_number",
+  "reason": "The paper reports aggregate cross-method/cross-dataset rankings, PCA redundancy and frontier analyses over 56 datasets, run on RTX 5090 GPUs. Its datasets, measured results and paper analyses are distributed separately. The only offline CPU example is a breast_cancer smoke dataset that is not in the paper, and no per-dataset method score is reported.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.07987",
+  "category": "gpu_or_heavy_compute",
+  "reason": "VisionWeave adds visual token compression to Qwen3.5-4B and Qwen3.8-27B multimodal LLMs. The headline benchmark numbers need multi-billion-parameter MLLM inference on eight benchmarks.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.18352",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Orchestra is a robot manipulation agent framework with a pi0.5 action policy, SAM3/Molmo grounding and a VLM planner, evaluated on RMBench simulation and real robots. There is no CPU-scale experiment.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.18703",
+  "category": "gpu_or_heavy_compute",
+  "reason": "RayOrch is a Ray pipeline system. The paper's results are throughput and latency timings for MinerU VLM OCR, vLLM/SGLang and video pipelines on multi-GPU A100 hosts. These are hardware-dependent timings, not numbers a CPU run can regenerate.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.30634",
+  "category": "gpu_or_heavy_compute",
+  "reason": "LoomFormer is a transformer architecture with results from LLM pretraining (160M to 2.8B LoomPythia) on TPU/GPU. Reproducing the reported perplexity and accuracy needs large-scale training or 2.8B-model evals.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.16057",
+  "category": "needs_paid_api",
+  "reason": "OmniHarness uses a Codex/OpenAI reasoning backend together with ComfyUI image-generation workflows. It needs paid API keys and GPU diffusion models.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.22668",
+  "category": "gated_or_large_data",
+  "reason": "The CHORD README says reproduction needs a 5.27 GB supplied resource archive from Google Drive (ERM models plus feature caches) and an NVIDIA CUDA GPU. Raw-data retraining is heavier still.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.25861",
+  "category": "gpu_or_heavy_compute",
+  "reason": "ActionRoPE fine-tunes large video diffusion world models (Wan, LTX, SkyReels, H3) with DeepSpeed ZeRO-2. Both training and sampling need GPUs and multi-GB checkpoints.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.18639",
+  "category": "needs_paid_api",
+  "reason": "SynthDCB's reported results are Pass@1 for 22 LLM agents, and its judges also need OPENAI_API_KEY (default gpt-6-luna). The only offline command replays stored reference trajectories as a simulator sanity check, which is not a reported paper number.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.35219",
+  "category": "gpu_or_heavy_compute",
+  "reason": "MACR runs relay reasoning across several VLMs (Qwen3-VL, InternVL, MiniCPM-V). The README requires Linux CUDA GPUs with about 17 GB per model plus FlashAttention-2.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.34128",
+  "category": "gpu_or_heavy_compute",
+  "reason": "FoundSurface is a feed-forward 3D surface reconstruction model. The test code needs CUDA 11.8 (spconv-cu118, pytorch3d), Google Drive checkpoints and large 3D scene datasets (ScanNet++, Replica and others).",
+  "spec_written": false
+ },
+ {
+  "id": "2609.18323",
+  "category": "needs_paid_api",
+  "reason": "This benchmark evaluates omni-modal video generation models. Scoring uses AI-judge APIs (OpenAI, DeepSeek or Kimi configs), and generating videos needs a large generative model.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.11850",
+  "category": "gpu_or_heavy_compute",
+  "reason": "VEDJE trains video-text retrieval models on a GPU over MSR-VTT, ActivityNet, DiDeMo and MSVD videos, which users must supply. The repo's only CPU path is unit tests, and no released-checkpoint CPU eval regenerates a paper number.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.04760",
+  "category": "gpu_or_heavy_compute",
+  "reason": "README says KGO requires an NVIDIA GPU and a CUDA toolkit with nvcc (it builds custom xLSTM CUDA kernels). ProbTS benchmark training runs over 17 settings.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.26851",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The manga-to-animation pipeline uses multimodal LLM creator/reviewer agents plus video-generation models. Its VBench evaluation needs GPU models and the eval data on Google Drive.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.25476",
+  "category": "candidate",
+  "reason": "README's 'uv run weightcode reproduce scan' reruns the published weight program on CPU in about 2 minutes, with no LLM and no API key, downloading about 10 MB. It should regenerate SCAN exact match 0.0% -> 99.8% (abstract, Fig. 1b, Table A.2).",
+  "spec_written": true
+ },
+ {
+  "id": "2610.12417",
+  "category": "incomplete_code",
+  "reason": "Only SFT/GRPO training code for multimodal LLMs (GPU) is released. The README says the evaluation code, validation split and test sets are coming soon.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.23863",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Robot policy built on the frozen WildDet3D/SAM 3 detector with a flow-matching transformer. LIBERO-Pro simulation evals and training need a GPU and large caches/checkpoints.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.20869",
+  "category": "incomplete_code",
+  "reason": "The repo is only a client for the proprietary remote TAPe+ML API; the model and weights are not released. It also scores the first 1,000 images, while the paper reports full COCO val2017/ImageNet numbers, so released code cannot regenerate them.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.29473",
+  "category": "not_ml_experiment",
+  "reason": "Pure mathematics note on valued and factor hyperfields. The scripts are brute-force algebraic checks, not ML experiments.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.25387",
+  "category": "gpu_or_heavy_compute",
+  "reason": "CAPTCHA benchmark for computer-use agents: it evaluates a 9B VLM (TuringSpace-9B, SFT of Qwen3.5-9B) and paid proprietary model APIs in a browser environment.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.26333",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Quantization of Qwen3.8-27B / Gemma-4-26B with vLLM evals on B200 GPUs and llama.cpp TTFT on DGX Spark.",
+  "spec_written": false
+ },
+ {
+  "id": "2608.30949",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Retrieval over a 1.01M-document multimodal corpus with multi-billion-parameter multimodal embedders (GME, MM-Embed, Qwen backbones). Encoding needs a GPU and large downloads.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.23236",
+  "category": "gpu_or_heavy_compute",
+  "reason": "GRPO training of LLMs (TRL+Unsloth) to generate obfuscated vocabularies, then LLM-based recommenders (LLaRA). Downstream results depend on GPU-trained LLM outputs.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.23034",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Post-training of a Qwen3.5-9B VLM with SFT, GSPO RL and on-policy distillation via verl/Ray on multi-GPU clusters.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.24481",
+  "category": "gpu_or_heavy_compute",
+  "reason": "DuoLM trains and evaluates a Qwen LLM ranker with CUDA/FlexAttention. Eval covers 5,000 users x 100 candidates per user. Serving numbers come from an H100. Prepared histories and teacher caches are external artifacts.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.06191",
+  "category": "candidate",
+  "reason": "experiments/reproduce_paper.py recomputes the Table 2 mean6 success rates and the Figure 3 deltas from in-repo episodes on CPU in about a minute, with no dependencies. Target: Table 2, combo, Qwen3 8B = .478.",
+  "spec_written": true
+ },
+ {
+  "id": "2610.19849",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Agentic streaming video understanding built on large video LLMs. GPU inference on video benchmarks.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.40945",
+  "category": "candidate",
+  "reason": "Training needs H100/B200 GPUs, but the README's scripts/report_cost.py (pure stdlib) rebuilds Table 7 from training logs committed to the repo. Target: DLC step time = 113.2 s. This is log re-aggregation only.",
+  "spec_written": true
+ },
+ {
+  "id": "2610.22343",
+  "category": "gpu_or_heavy_compute",
+  "reason": "GeoState 3D world model built on geometry foundation models. Trained and tested on an RTX 5090 with CUDA. Inference and eval need a GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.30986",
+  "category": "gpu_or_heavy_compute",
+  "reason": "RL fine-tuning of SD3.5-M / FLUX diffusion models, evaluated on GenEval2. Needs multiple GPUs.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.36436",
+  "category": "gpu_or_heavy_compute",
+  "reason": "RL for Qwen3-VL-8B / Gemma VLMs. Evaluation uses a Qwen3.5-27B judge with tensor parallelism 2.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.13623",
+  "category": "incomplete_code",
+  "reason": "The repo has only a README and a plotting script with hardcoded ASR values. No evaluation harness is released, and the experiments would need paid frontier-model APIs anyway.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.26603",
+  "category": "incomplete_code",
+  "reason": "The README states the repo has inference code only and no training or evaluation code, so the paper's benchmark metrics cannot be regenerated.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.06563",
+  "category": "needs_paid_api",
+  "reason": "HERA runner evaluates a model through the OpenAI Responses API (OPENAI_API_KEY). Offline 'verify' only replays reference programs, and no paper number comes from it.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.15777",
+  "category": "candidate",
+  "reason": "results/verify_paper_values.py (stdlib) recomputes Table 5 latency and the reliability values from released records (HF dataset, about 78 MB total) on CPU. Target: Table 5, Kev-27B mean latency = 90.3 ms.",
+  "spec_written": true
+ },
+ {
+  "id": "2610.00948",
+  "category": "needs_paid_api",
+  "reason": "GUI-HARVEST needs OpenAI/OpenRouter API keys for its optimizer roles, plus OSWorld VM environments and a GUI backbone model.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.30222",
+  "category": "gpu_or_heavy_compute",
+  "reason": "TrackEverything dense 3D tracking: DINOv3-based model, VGGT/MegaSaM depth estimation, large video datasets (ADT, DriveTrack, Panoptic Studio); evaluation needs GPU-scale inference.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.07342",
+  "category": "gpu_or_heavy_compute",
+  "reason": "RGPO: verl-based RL training of Qwen2.5-3B / Qwen2-VL-7B; results need multi-GPU training and LLM eval.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.18677",
+  "category": "candidate",
+  "reason": "Released JAX checkpoints on HF plus scripts/eval.py; FetchPush 1M checkpoint success rate (Table 2, GTP 100%) can be evaluated on CPU with state-based MuJoCo Fetch env in minutes.",
+  "spec_written": true
+ },
+ {
+  "id": "2610.02205",
+  "category": "gpu_or_heavy_compute",
+  "reason": "PROWBench evaluates video generation models; numbers require generating videos with large video models plus detector/VLM-based metrics; no generated videos released to score.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.25636",
+  "category": "gpu_or_heavy_compute",
+  "reason": "RoboFollow: RoboTwin/SAPIEN simulation evaluating VLA policies (pi0.5 etc.); requires GPU rendering and large policy models.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.20516",
+  "category": "gpu_or_heavy_compute",
+  "reason": "VASPO: RL self-distillation on Qwen3-4B / OLMo3-7B with verl; requires multi-GPU training; repo notes reproduction assets still need to be supplied.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.26358",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Beam technical report: 501B-parameter MoE model trained on 10.5K GPUs; cookbook recipes need the 501B teacher model or GPU fine-tuning.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.02089",
+  "category": "gpu_or_heavy_compute",
+  "reason": "HumanoidToolBench: README requires NVIDIA GPU with EGL; evaluates learned VLA policies on MuJoCo humanoid; CPU mode is only for smoke tests.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.30161",
+  "category": "needs_paid_api",
+  "reason": "TauIndianBankBench: scores require running LLM agent and LLM user simulator (MiniMax-M2.7 etc.) via OpenAI-compatible endpoints over 1000 tasks; no released trajectories to rescore.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.16794",
+  "category": "gpu_or_heavy_compute",
+  "reason": "TPPO: PPO training of Qwen3 4B/8B and Llama 3B with slime/Megatron/SGLang; requires multi-GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.16204",
+  "category": "gpu_or_heavy_compute",
+  "reason": "DDO defense against abliteration evaluated on 8B-class LLMs (Llama-3-8B-Instruct and six families) with LLM judges (LlamaGuard2, HarmBench classifier); needs GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.02160",
+  "category": "gpu_or_heavy_compute",
+  "reason": "4Director: video world model control built on Wan VACE video diffusion, MegaSaM, SAM2, Qwen3-VL; requires GPUs and large model downloads.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.30418",
+  "category": "needs_paid_api",
+  "reason": "Agent Mosaic: both collecting responses and the automated judge scoring go through OpenRouter, so a paid key is required. The README warns that collection and scoring cost money, and live agents also need ARM64 Docker.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.22714",
+  "category": "incomplete_code",
+  "reason": "The repo holds only the Triton/PyTorch FPA kernel, a bench and unit tests. There are no scripts for the one-layer probes (Table 1) or for training and evaluating the 110M LM. The LM results and cost tables also need a GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.40647",
+  "category": "gpu_or_heavy_compute",
+  "reason": "SpecSlot is a pixel-space diffusion transformer for ImageNet 256/512 and text-to-image. FID and GenEval results need multi-GPU sampling and ImageNet-scale data.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.05966",
+  "category": "gpu_or_heavy_compute",
+  "reason": "HuatuoGPT-3/OnePO does RL training of 9B and 27B LLMs and evaluates them on HealthBench with an 8B grader. This needs GPUs (vLLM/SGLang).",
+  "spec_written": false
+ },
+ {
+  "id": "2611.22563",
+  "category": "gpu_or_heavy_compute",
+  "reason": "In the CADMAGEDDON agent, a served Qwen3.8-27B VLM (FP8, about 30 GB, 48 GB GPU) makes every reconstruction decision. evaluate.py only scores reconstructions, and the repo ships none, so there is nothing to score without running the large model.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.32351",
+  "category": "gpu_or_heavy_compute",
+  "reason": "LookAnything is a VLM foundation model for gaze following. Inference needs the large VLM checkpoint, and the HoliGaze-Bench dataset is marked 'coming soon'.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.16905",
+  "category": "gpu_or_heavy_compute",
+  "reason": "FOAM optimizer results come from GPT-2 pretraining runs (124M to 1.56B) on 8xH100 nodes, plus ViT on Tiny-ImageNet. The repo is the optimizer library, and its examples are upstream Distributed Shampoo examples, not the paper's experiments.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.06577",
+  "category": "no_cpu_reproducible_number",
+  "reason": "The default branch has only the optimizers, the benchmark-construction pipeline and a single-molecule example; none of the paper's reported numbers come from it. The evaluation code and results are on the non-default xtb_ff_evaluation and dft_evaluation branches. Those runs cover hundreds of molecules with 4 optimizers, need the conda-only xtb environment, and include DFT/ORCA, so they are not feasible within 20 min on CPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.31372",
+  "category": "needs_paid_api",
+  "reason": "RIDAR's post-hoc and runtime detection run LLM agents (Claude Code, Codex, etc.) as analyzer and verifier, so a paid API or agent subscription is required to regenerate the detection results.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.22131",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Intern-Decision's reported rows were produced with the XTuner backend, which EVALUATION.md says needs a CUDA GPU. Weights are downloaded separately and verified by hash, and the seven suites total 10,751 rows. The HF backend is explicitly a different execution setting, so the published numbers cannot be reproduced on CPU. Jev baselines need a paid API.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.40191",
+  "category": "not_ml_experiment",
+  "reason": "This is a survey (Video Generation Meets Agent Harness). The repo is a bibliography/catalogue website with no experiments.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.11499",
+  "category": "needs_paid_api",
+  "reason": "Recursive Code World Models runs the solver through the Codex CLI with gpt-6-astra, which needs an OpenAI account. Every scene result depends on paid LLM calls.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.17933",
+  "category": "no_cpu_reproducible_number",
+  "reason": "OutfitterBench: headline results are LLM agents run over an OpenAI-compatible API. The only no-LLM number is the Calendar rule baseline, but the README says the paper used a different frozen weather input (Visual Crossing-derived) that is not shipped. The release substitutes public NOAA/ERA5 weather, and the README states paper results were not rerun on it, so no paper number can be regenerated.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.29362",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Every result rests on token-level SAE latents taken from LLaMA-3-8B activations on GUM, using the EleutherAI/sae-llama-3-8b-32x SAE. The repo ships no precomputed latents, so the first step means running an 8B model, which cannot be done on CPU within the budget.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.01942",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Latent-Foresight trains a latent world model (DiT plus autoencoders) on Cityscapes sequences, nuScenes, CoVLA and Kubric with CUDA PyTorch. Cityscapes also needs registration. Training and evaluation are GPU-scale.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.34327",
+  "category": "gpu_or_heavy_compute",
+  "reason": "FlyBy runs SFT and RL (verl-tool) on Qwen3-4B-class models. The README requires CUDA 12.8, flash-attn and an NVIDIA GPU, and also needs OPENROUTER_API_KEY for external model calls and evaluation.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.00581",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The repo looks usable: in-repo MuSHROOM test (154 rows), plus the `enoki evaluate span` CLI prints Span Coverage F1. But checking each fact uses tasksource/ModernBERT-large-nli against premise chunks packed up to max_length 2048 (contexts average about 12 KB). That means thousands of ~2k-token ModernBERT-large forward passes on top of ModernBERT-large extraction, which should take well over 20 minutes on 4 CPU cores. Enoki-LLM rows also need a paid or hosted 120B model.",
+  "spec_written": false
+ },
+ {
+  "id": "2608.29335",
+  "category": "gpu_or_heavy_compute",
+  "reason": "GenFirst does end-to-end VAE plus SiT-XL / MMDiT training and gFID evaluation on ImageNet-256/512 and text-to-image. This is a PyTorch/GPU implementation with ImageNet-scale data.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.03178",
+  "category": "needs_paid_api",
+  "reason": "CoworkOS is an agent harness/app (TypeScript runtime, skills, desktop app). Any evaluation needs frontier LLM services through configured model APIs, and the paper's experiments are agent runs on long-horizon tasks.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.30813",
+  "category": "gpu_or_heavy_compute",
+  "reason": "HIVE-Bench trains flow-matching DiT policies on 20 visual encoders and evaluates them in RoboTwin/RoboCasa simulators. Analysis uses large HF datasets and checkpoints. All of it needs GPU and simulators.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.38653",
+  "category": "gated_or_large_data",
+  "reason": "TERRA needs AMASS motions and the licensed SMPL-H body model, both registration-gated. PPO training and policy evaluation also need a GPU, according to the README.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.41432",
+  "category": "needs_paid_api",
+  "reason": "Hybrid Computer Use is an MCP server. All reported results (OSWorld, WAA, MacAgentBench, WeaveBench) are agent success rates driven by GPT-5.4, Claude, Gemini and Grok APIs on desktop VMs.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.03729",
+  "category": "gpu_or_heavy_compute",
+  "reason": "FactoSR does SFT plus DAPO RL on vision-language models using a verl fork with CUDA/vLLM/SGLang docker images. The results are VLM spatial-reasoning benchmark scores after GPU training.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.35439",
+  "category": "gated_or_large_data",
+  "reason": "The Omni-InteractScope hosted dataset is about 27.5 GB. 905 of the videos must be obtained separately from Douyin/Xiaohongshu/Bilibili (about 151 GB in full). Evaluation also needs 7B-30B omni models or paid APIs, plus a GPT-4o judge for content scoring.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.17227",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Training-free high-resolution attention for FLUX.1/Qwen-Image/Ideogram diffusion transformers (multi-billion-parameter models); generating high-resolution images needs a GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.31009",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Post-training quantization of LLMs (Qwen3/Llama families) with Triton kernels and vLLM reasoning evals; needs a GPU and large model downloads.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.08760",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Video-to-audio autoregressive diffusion model. The README says it requires a CUDA GPU, and it uses large DINOv3/T5Gemma encoders, some of them gated.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.29927",
+  "category": "candidate",
+  "reason": "scripts/diagnose_benchmark.py (stdlib only) computes DDM and Max Gap from the in-repo per-item IRT difficulty CSVs. Table 1 reports MATH-500 DDM = 0.164, which is a deterministic computation that runs in seconds.",
+  "spec_written": true
+ },
+ {
+  "id": "2611.26380",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Egocentric video captioner built on Qwen3.5-9B. The README requires an NVIDIA Ampere-or-newer GPU and CUDA kernels.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.04434",
+  "category": "no_cpu_reproducible_number",
+  "reason": "Headline results come from running a 0.8B VLM through thousands of steps on GPU (Modal) or WebGPU, or from paid frontier APIs. The Lean proofs are not ML numbers. Only re-scoring of cached raw outputs is possible, which does not regenerate the experiment.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.26444",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Robotic manipulation benchmark that runs on Isaac Sim 5.1 and evaluates end-to-end VLA policies; needs an NVIDIA GPU and large asset/data downloads.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.16763",
+  "category": "incomplete_code",
+  "reason": "The repo has only a training script and a single-world prediction example (examples/predict.py prints predicted edits as JSON). No evaluation code computes the Edit F1 numbers in the paper's tables.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.35505",
+  "category": "gpu_or_heavy_compute",
+  "reason": "On-policy distillation RL training (verl) with a Qwen3-4B teacher and a Qwen3-1.7B student. The reference setup is 4x RTX PRO 6000 GPUs.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.29617",
+  "category": "candidate",
+  "reason": "Bundled 0.25M-param W2A8 checkpoint plus software/evaluate.py (CPU default) on the fixed Kvasir-SEG 200-image test split. Kvasir-SEG is a public ~46 MB download. Table I reports Kvasir Dice 0.8158.",
+  "spec_written": true
+ },
+ {
+  "id": "2609.24972",
+  "category": "needs_paid_api",
+  "reason": "Recursive self-improvement of LLM agent harnesses on Terminal-Bench, Harvey LAB and EngDesign. It needs frontier LLM API calls (and Docker task environments).",
+  "spec_written": false
+ },
+ {
+  "id": "2611.26516",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Combines the LongCat-Video generator with Depth-Anything-3 giant for 4D world generation; needs large video-diffusion models and GPUs.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.30970",
+  "category": "candidate",
+  "reason": "Training and evaluation need an A100 and undistributed training data, but the repo ships per-seed eval score files, and gpu4/compare.py (numpy/scipy, CPU, seconds) recomputes the Welch contrasts. Target: P - J-comp public-suite skill +0.028 (abstract and A1 table; the script prints +0.0283). This only reproduces the analysis, not the experiment.",
+  "spec_written": true
+ },
+ {
+  "id": "2610.23279",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Xiaomi-Lens-0 is a 4B multimodal LLM (Qwen3.5-4B base). All reported grounding, segmentation and perception results need GPU inference of the 4B model on large image benchmarks.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.34981",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Simple-WAM is a video-diffusion world action model. Results come from LIBERO and RoboTwin simulation rollouts with large checkpoints, and the README requires CUDA torch (cu128).",
+  "spec_written": false
+ },
+ {
+  "id": "2609.39788",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Trains latent links between frozen 1B-8B LLMs (Llama-3.2-3B, Qwen3-8B, etc.) and evaluates on safety benchmarks, several of them gated (HarmBench, gemma). Needs GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.37533",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Main LM1B results need 4xH200 training, or sampling 2000 sequences per NFE with a 536M MoE plus MAUVE with GPT-2 Large. The 2-D toy notebook takes about 2 hours on one GPU, far beyond 20 minutes on CPU, and has no partial-run command.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.40753",
+  "category": "needs_paid_api",
+  "reason": "Caper's approver, coding agent and judge are LLMs called through OpenRouter (OPENROUTER_API_KEY). It also needs Docker sandboxes running 682 SABER tasks.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.08244",
+  "category": "gated_or_large_data",
+  "reason": "The Sensor-Language-Action model is evaluated on PhysioNet credentialed clinical datasets (MC-MED, MIMIC-III/IV, MOVER, etc.). The backbone is a Qwen3.5 LLM, and only inference code ships, with no eval scripts.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.30963",
+  "category": "gpu_or_heavy_compute",
+  "reason": "A FLUX.2-klein 4B/9B based world action model. Results come from LIBERO and RoboTwin simulation evals with large checkpoints and a VGGT teacher.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.10226",
+  "category": "needs_paid_api",
+  "reason": "A benchmark that scores frontier LLM coding agents on 85 Dockerized infrastructure tasks. Headline numbers need paid frontier-model APIs, and many tasks need GPUs.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.33645",
+  "category": "incomplete_code",
+  "reason": "The repo has only the pruned_ctc.py loss library. No scripts for the ASR training (Zipformer, Qwen3 0.6B-32B LLM-CTC) or for the H100/A100 memory and runtime benchmarks behind the paper's tables, and those experiments are GPU-scale anyway.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.18484",
+  "category": "gpu_or_heavy_compute",
+  "reason": "ReTerm-9B is a Qwen3.5-9B terminal agent trained with SFT and GRPO using Megatron. Evals (Terminal-Bench, SWE-bench) need GPU inference of the 9B model.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.05894",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Activation steering on LLaDA-8B-Instruct, Dream and LLaDA-MoE diffusion LLMs. The README says about 40 min on one GPU per target. The BBQ and SocialStigmaQA results need an 8B model.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.15425",
+  "category": "gpu_or_heavy_compute",
+  "reason": "RoboCombine evaluates VLA policies (Motus on Wan/Qwen backbones, pi0.5) in a simulated manipulation benchmark. The headline success rates need GPU inference with multi-billion-parameter policies.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.17955",
+  "category": "needs_paid_api",
+  "reason": "WebArena-Pro runs browser agents (Claude Opus, GPT-5.5, Gemini) against Docker-hosted websites, and both the agents and the evaluators need API credentials. Open-model runs need large LLMs served on GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.13814",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Realtime-Venus is a full-duplex multimodal interaction system served from large Hugging Face models through a demo/server stack. Its results need GPU model serving, and the repo is mostly a demo app.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.12870",
+  "category": "gpu_or_heavy_compute",
+  "reason": "SWAM pretrains a video-action model on about 47k hours of multisource data and evaluates it in RoboTwin. This needs multi-node GPU training or large checkpoints and simulation.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.13482",
+  "category": "gpu_or_heavy_compute",
+  "reason": "ExRL does online RL adaptation of diffusion/ACT/pi0-class chunked policies in Robomimic, Adroit and LIBERO, with datasets and base weights obtained separately. Training runs are far beyond 20 minutes on a 4-core CPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.29429",
+  "category": "gated_or_large_data",
+  "reason": "Metrics can only be recomputed offline from cached Jev answers in the gated Hugging Face dataset sumleo/RLCDAlignBench, which requires an access request and login. A full rerun needs GPU generation plus a paid Jev/judge API.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.21261",
+  "category": "no_cpu_reproducible_number",
+  "reason": "The repo releases only the SAR estimator and a GPT-2 demo with 24 prompts; the demo README says it is not the paper's evaluation. The paper's GPT-2 and Pythia numbers use a larger prompt set with no released script, and the headline results use Gemma-3 4B, Mistral-7B and Llama-3.1 8B. The synthetic Table 9 values have no generating script.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.13356",
+  "category": "gpu_or_heavy_compute",
+  "reason": "ZGCM-1 is a 7B foundation model, with pretraining and post-training pipelines and math/agentic-search benchmark evals. All reported numbers need GPU training or inference with a 7B model.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.35427",
+  "category": "gpu_or_heavy_compute",
+  "reason": "AsyncLLM is a CUDA inference engine (Mini-SGLang with FlashAttention/FlashInfer and CUDA kernels) running Qwen 3.5 models. Its benchmarks need a GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.38146",
+  "category": "gpu_or_heavy_compute",
+  "reason": "LIFT fine-tunes and runs Wan2.1 video diffusion with camera and layout conditioning. Both inference and training need a large-model GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.37375",
+  "category": "gpu_or_heavy_compute",
+  "reason": "LightDecision-1 is a 4B and 27B Qwen3.5-based multimodal decision model. The reported benchmark results need inference with models of 4B parameters or more over multimodal benchmarks.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.24681",
+  "category": "no_cpu_reproducible_number",
+  "reason": "The DrawScore metric code runs on CPU, but the repo ships no STEP files, not even the slot-comparison example, and has no evaluation scripts. The paper's experiments use CAD models generated by Qwen3.5-4B via SFT/RL on DeepCAD and Fusion360, so no reported number can be regenerated from the repo.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.15640",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Streaming-video memory benchmark; results come from video LLM evaluations (Flash-VStream-Qwen, Qwen2.5-VL) on HF videos. Needs a GPU and multi-GB models.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.17079",
+  "category": "gpu_or_heavy_compute",
+  "reason": "ViT + FLAN-T5 fine-tuning in notebooks on about 36k augmented OK-VQA samples. Too heavy for a 20-minute CPU run.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.10866",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Deletion Tuning of LLMs with SFT/GRPO/SDFT through verl. Training and evaluation need a GPU and billion-parameter models.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.11816",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Mixed-modality retrievers (Trident-Qwen3VL-2B and others) trained/evaluated with DeepSpeed multi-GPU scripts on large HF datasets.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.06728",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Streaming video RL training (verl + sglang) on Qwen-VL backbones. Needs GPUs.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.12461",
+  "category": "gpu_or_heavy_compute",
+  "reason": "3D cinemagraph generation using video diffusion and Gaussian-splatting adapters (TrajectoryCrafter, VGGT, VBench). GPU-bound.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.21383",
+  "category": "gpu_or_heavy_compute",
+  "reason": "3D Gaussian segmentation with a custom CUDA depth-aware rasterizer on LERF/ScanNet. Needs a CUDA GPU; the Removal-3D benchmark is also not released yet.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.26107",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Unified understanding/generation model with a 4B backbone, Megatron training and inference. Far beyond CPU limits.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.13425",
+  "category": "candidate",
+  "reason": "Dice results need non-redistributable echo datasets, but tools/benchmark.py builds the model on CPU without weights and prints the parameter count. The paper reports 37.47 M (Table IV), so this deterministic number is checkable.",
+  "spec_written": true
+ },
+ {
+  "id": "2610.04184",
+  "category": "needs_paid_api",
+  "reason": "Benchmarks agent researchers (Claude Code/Codex) and model panels through provider APIs. The free mock run only gives synthetic fixture scores, not paper numbers.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.39870",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Large world-action robot foundation model (LIBERO/RoboDojo evaluations, multi-million-episode pretraining). Needs a GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.14516",
+  "category": "no_cpu_reproducible_number",
+  "reason": "Library paper whose only experiments are wall-clock timing comparisons, which depend on hardware. The code reproduces no fixed reported number.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.32183",
+  "category": "gpu_or_heavy_compute",
+  "reason": "ThinkMorph-SSL is trained and evaluated from BAGEL-7B-MoT (a 7B multimodal model) with VLMEvalKit; every headline number needs GPU inference on a model of more than 7B parameters.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.40048",
+  "category": "incomplete_code",
+  "reason": "The repo is only the project page (index.html, CSS/JS, images, videos, results.json). There is no code for the policy-tool coevolution framework or its VLM agent runs.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.26722",
+  "category": "gpu_or_heavy_compute",
+  "reason": "TOUMAII-Gen generates candidates with vLLM/TRL over Toucan-1.5M, producing about 4.5M pairs, and validates the data by DPO fine-tuning a 3B model. The released unit tests do not regenerate any reported number.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.31201",
+  "category": "needs_paid_api",
+  "reason": "Embo-Harness uses frontier models such as Claude as robot policies (src/agent/claude.py) inside the RoboLab simulator, plus real-robot runs. The success rates need paid API calls and a simulator.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.16402",
+  "category": "needs_paid_api",
+  "reason": "EvoWeb results need running coding agents (Anthropic/OpenAI APIs or a 397B vLLM server) plus a Claude Sonnet 4.6 browser judge. Only re-aggregation of released judge verdicts is possible offline, which does not regenerate the experiment.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.11531",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Every result is a sweep of linear probes over all layers and modules of ViT/DINO/AIMv2 on full datasets, or LLMs on MTEB Multilingual classification. The probes use cuML (NVIDIA GPU) and some models are gated. Even a single config is far over 20 minutes on 4 CPU cores. The CPU tests use random tiny models.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.32973",
+  "category": "gated_or_large_data",
+  "reason": "The GitHub and Hugging Face dataset need access permissions (hf auth login, gated). Evaluation also needs coding agents running on 100 repo environments, so it is not CPU/offline-reproducible.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.09087",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Tables 1-2 need generation and forward passes with Gemma-4-31B, Qwen3.5-27B and Magistral-Small (steps 02/04 need a GPU per model). The intermediate outputs are not in the repo. The smoke config (Qwen3.5-4B, 10 items) does not match any paper number.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.10429",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Self Gradient Forcing Plus is autoregressive video diffusion training and inference built on large video diffusion models, with TensorRT/VAE demos. It needs a GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.06425",
+  "category": "not_ml_experiment",
+  "reason": "This is a Systematization-of-Knowledge paper: a literature survey coding 139 paper families, plus networking fixed-action tests in containerlab. It is not an ML experiment, and its analysis needs a 1.2 GB HF archive.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.26511",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Direct3D-V3 is a large voxel diffusion transformer with custom CUDA extensions (voxelization, fill_holes). Only inference code is released, the released model differs from the one in the paper, and running it needs a GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.01153",
+  "category": "gpu_or_heavy_compute",
+  "reason": "LOOM pretrains looped MoE language models from 100M to 1.7B parameters on FineWeb with flash attention, then evaluates with lm-eval. It needs multi-GPU pretraining and no small CPU-checkable number is available.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.34671",
+  "category": "gpu_or_heavy_compute",
+  "reason": "DemoFoundry: coding-agent simulation and a fine-tuned video renderer (H3 weights). The results need GPU video generation and robot simulation.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.30120",
+  "category": "candidate",
+  "reason": "Training and evaluating the policies needs a GPU and LIBERO, but the README documents a CPU-only `analyze_policies.py paper --check` that recomputes Table 2 (ALPS with its own text tower, mean 85.5) from the bundled per-rollout records. It needs only numpy.",
+  "spec_written": true
+ },
+ {
+  "id": "2610.17666",
+  "category": "gpu_or_heavy_compute",
+  "reason": "DeltaTTG: multi-turn agent RL training with vLLM, flash-attn and CUDA 12.8, plus ALFWorld, PaperSearchQA and BFCL environments. Needs a GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.20461",
+  "category": "no_cpu_reproducible_number",
+  "reason": "The semcer package runs a 0.8B model on CPU, but the repo has no scripts or data loaders for the paper's results (Spearman correlations with reader ratings in Tables 6 and 7). The Figure 1 values are only in the image.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.16117",
+  "category": "needs_paid_api",
+  "reason": "UnCoBench: generating and evaluating tasks needs closed-source LLM API keys or GPU vLLM serving of open models.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.08230",
+  "category": "gpu_or_heavy_compute",
+  "reason": "ActionSplice: correctors for large video world models (minWM Wan, HY-WorldPlay 1.5). Needs a GPU and large backbone weights.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.03254",
+  "category": "candidate",
+  "reason": "The README's 'Visualization only' path re-scores the provided cached outputs (results/paper_runs tarballs) with plot_success_grid.py, giving per-model, per-method completion rates such as gpt-5.4-mini J+H = 93.0%. Runs on CPU; the spec replaces the Docker wrapper with pip install -e .",
+  "spec_written": true
+ },
+ {
+  "id": "2610.17959",
+  "category": "gpu_or_heavy_compute",
+  "reason": "VHA: pretraining models from 0.6B to 30B on 50B+ tokens with PaddleFleet. Needs CUDA GPUs; the only example is a single-GPU GPT run.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.30989",
+  "category": "gpu_or_heavy_compute",
+  "reason": "WorldLeague: embodied benchmark in a physics simulator (Vulkan/EGL), evaluating large VLAs/WAMs and VLMs through APIs. No CPU-feasible number.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.29233",
+  "category": "candidate",
+  "reason": "The README's CPU `python run.py reproduce` recomputes the headline HumanEval+ contrast (+5.34 pp, CI [1.22, 9.60]) from the frozen EvalPlus records. Needs only numpy and scipy.",
+  "spec_written": true
+ },
+ {
+  "id": "2611.21114",
+  "category": "gpu_or_heavy_compute",
+  "reason": "VAE Rhythm: VAE round-trips on video for the phase scan, a CaDet detector on DINOv3 ViT-L, and large video datasets (DF26, AIGVDBench). Too heavy for 20 minutes on CPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.03344",
+  "category": "gpu_or_heavy_compute",
+  "reason": "FLAMIA: low-bit FlashAttention CuTe kernels that need NVIDIA Blackwell (SM100) GPUs and CUDA 13.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.25690",
+  "category": "gpu_or_heavy_compute",
+  "reason": "ScaleNav uses a 10 GB Wan-based video world model checkpoint plus Habitat-GS simulation. The README requires an NVIDIA GPU with BF16 (24 GB recommended) and 64 GB RAM for inference and evaluation.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.36159",
+  "category": "gpu_or_heavy_compute",
+  "reason": "REST trains latent handoffs between frozen 1.5B-4B LLM agents (Qwen3, Llama 3.2, Gemma 3). It needs an NVIDIA GPU with a CUDA 13 driver, and several of the models and GPQA are gated on the Hugging Face Hub.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.34811",
+  "category": "gpu_or_heavy_compute",
+  "reason": "HOG-WAM builds on a JAX FastWAM with a Wan2.2-TI2V-5B initialization and uses RoboTwin/LIBERO-Plus simulator evaluation. It needs a GPU or TPU, and the repo ships no trained checkpoints.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.34939",
+  "category": "gpu_or_heavy_compute",
+  "reason": "MEMO does 4D Gaussian reconstruction with custom CUDA extensions (nvdiffrast, gDel3D). The README requires an NVIDIA GPU with 40 GB or more and nvcc, so it cannot run on CPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.34605",
+  "category": "gpu_or_heavy_compute",
+  "reason": "PMOPD is multi-teacher on-policy distillation of Qwen2.5-7B and Llama-3.1-8B, run with 4 GPUs. The repo's data is only a synthetic schema example and the teacher checkpoints are not released.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.34356",
+  "category": "gpu_or_heavy_compute",
+  "reason": "RynnVLA-Latent uses 2B/4B VLA backbones and needs Stage-2 post-training before LIBERO, RoboTwin or VLABench closed-loop evaluation. All headline results are multi-GPU work.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.04173",
+  "category": "needs_paid_api",
+  "reason": "The model pass rates for the Last Translation Benchmark come from querying commercial MT and LLM systems through OpenRouter. The paper-statistics script (03b-bake_results_paper.py) reads data/users.json and data/submissions.json from the platform database, and these are not in the repo.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.32918",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Paper results come from GPU fine-tuning of SmolLM3-3B, Qwen3-4B and Phi-4-mini on licensed data, plus model-judge evaluation. The only CPU example aggregates synthetic scores (A=12.5 etc.), which is not a paper number.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.01532",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Mid-training distillation of OLMo-scale 1B students with teachers needs about 4 TB of Dolmino data, multi-node GPU training, and flash-attn/xformers for CUDA 12.1.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.07222",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Each AgentDojo grid cell runs LLM agents: gpt-4o-mini (paid), qwen3-coder:30b and qwen3:8b through Ollama, plus a gemma4:31b judge, over about 949 attacked pairs per backbone, which is far beyond 20 min on CPU. `make tables` and `make asr-levels` only reprint numbers already stored in JSON, so they do not regenerate any result.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.37957",
+  "category": "needs_paid_api",
+  "reason": "MultiVerse evaluates frontier tool-using agents and an LLM user simulator. Every reported score needs calls to proprietary model APIs, and the tasks are loaded from the HF dataset.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.22194",
+  "category": "gpu_or_heavy_compute",
+  "reason": "AutoSFT runs agentic SFT data research with Megatron, Transformer Engine and FlashAttention GPU training, and its agents run on Codex/LLM providers. No CPU-feasible step reproduces a reported number.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.08369",
+  "category": "needs_paid_api",
+  "reason": "NPCBench scores 30 models, mostly commercial multimodal LLMs such as Gemini, Claude and GPT. The repo only scores prediction files the user supplies, and O1 also needs an LLM judge. No model outputs are released, so getting any reported number means calling paid APIs or running large VLMs.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.30199",
+  "category": "needs_paid_api",
+  "reason": "ExplorationBench reports results for 10 frontier systems (Claude Opus 5, GPT-5.6, Gemini and others) exploring over several rounds through API adapters for OpenAI, Anthropic and Gemini. Every leaderboard number needs paid API calls.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.33304",
+  "category": "gpu_or_heavy_compute",
+  "reason": "ExpActivator runs frozen 8-9B GUI VLM backbones (Qwen3-VL-8B, MAI-UI-8B and others) through vLLM on 775 episodes and 7,915 actions, and it matches on backbone latent states. That needs a GPU and models over 1B parameters.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.34073",
+  "category": "incomplete_code",
+  "reason": "The README TODO says reproduction code for each baseline is not yet released, and the harness directories are empty .gitkeep files. The experiments also rely on LLM API calls and a judge.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.25276",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Holo4D guides a large pretrained video diffusion model with 4D reconstruction. Inference and evaluation (FVD, VBench, camera metrics) need GPUs and large checkpoints.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.29184",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The PhyCoVE results come from video editing models: open-source ones on GPU and commercial APIs such as Kling and Seedance. Scoring uses SAM2 tracking, FVD and VLM judges, and the benchmark has 643 videos at 1280x720. This is not feasible on CPU in 20 minutes.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.28490",
+  "category": "gpu_or_heavy_compute",
+  "reason": "LEGO-SCD needs a CUDA 12.8 build of custom FastGS and simple-knn kernels (3D Gaussian splatting) plus SAM2 and XFeat. It was tested on an RTX 5090 and has no CPU path.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.13766",
+  "category": "gpu_or_heavy_compute",
+  "reason": "FAME-QP is a Triton/CUDA GPU QP solver, and every reported timing and speedup was measured on an RTX 3080 GPU. Without a GPU, the only CPU-side step is re-tabulating saved result JSONs, which does not reproduce anything.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.11570",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The headline 97.9% Sudoku-Extreme result means evaluating the released 7M checkpoint on all 422,786 test puzzles. It runs 39 depth settings with up to thousands of Transformer layers per puzzle (verify.py), after a 0.8 GB data download. That would take far more than 20 minutes on 4 CPU cores. The only CPU option is a smoke test, which gives no paper number.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.20148",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The pipeline extracts activations and steers 3-9B LLMs such as Llama-3.2-3B and Gemma-2-9B, then judges outputs with HarmBench and LlamaGuard classifiers. The README states these stages need a CUDA GPU. The CPU-side analyses need the model cache, which is not in the repo; only the final results/analysis outputs are committed.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.04201",
+  "category": "incomplete_code",
+  "reason": "The README says the pretrained Scal3R weights 'will be released soon', and the Hugging Face link says 'coming soon'. Reconstruction itself also needs CUDA RoPE kernels and a GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.05954",
+  "category": "gpu_or_heavy_compute",
+  "reason": "MEND does RL post-training and evaluation of SD3.5-Medium and Z-Image-Turbo, with 3 GPUs per run and DrawBench 200x5 generation scored by six reward models. The CPU tests are unit tests and regenerate no paper number.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.00968",
+  "category": "gpu_or_heavy_compute",
+  "reason": "ReFlowSET is SAR-to-EO latent flow matching built on the FLUX.2 autoencoder, run with 50-step diffusion sampling on CUDA. Regenerating the headline image-translation metrics on CPU is not feasible.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.01281",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The headline results need frozen VLA policies (pi0.5, CLIPort, FLOWER) run in MetaWorld/CLIPort/CALVIN simulators plus V-JEPA2 ViT-L features. No feature archives are released, and the README trains with --device cuda.",
+  "spec_written": false
+ },
+ {
+  "id": "2608.31076",
+  "category": "needs_paid_api",
+  "reason": "AutoSciRub is an agent plugin for Codex, Claude Code or OpenClaw. The reported Pass@1 scores on ResearchClawBench need paid LLM agents (GPT-5.6). The offline demo yields no paper number.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.15789",
+  "category": "needs_paid_api",
+  "reason": "VibePrevisBench scores need coding agents run through paid APIs (ANTHROPIC/CODEX keys) and a VLM judge key, plus Docker/Blender sandboxes with 8 cores per agent and a 4-hour budget per task.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.27782",
+  "category": "gpu_or_heavy_compute",
+  "reason": "The headline Pearson correlations come from RoboJudge-9B, a 9B multimodal LLM, running inference on 800 videos. A GPU is needed and the download is large.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.30895",
+  "category": "candidate",
+  "reason": "The README gives stdlib-only CPU commands. repro/reproduce_tables.py recomputes Table S9 (ECT minus '+ clean' on-time gain, +14.3 pts on Ego-MC-Bench) and its bootstrap CIs from the bundled per-video counts. This is deterministic and takes seconds. Model training and eval need a GPU and gated data, so only the analyses can be reproduced.",
+  "spec_written": true
+ },
+ {
+  "id": "2610.34238",
+  "category": "needs_paid_api",
+  "reason": "Delta-tau-Bench runs need chat LLM endpoints with API keys (deepseek-v4-pro agent, deepseek-flash user simulator) plus an embedding service. The dataset is distributed separately.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.36394",
+  "category": "gpu_or_heavy_compute",
+  "reason": "ArtReveal builds on TRELLIS, and the README requires an NVIDIA GPU with at least 24 GB and CUDA 12.8. It also uses PartNet-Mobility data and large flow models.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.18773",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Jeva-4B is a 4B-parameter model, and the README requires an NVIDIA GPU with CUDA 12.8 kernels. Reported results (78.30% Typed Decisions accuracy, 2,048-candidate scaling, latency) need GPU inference.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.19800",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Multi-Branch Transformer: MoE models of 0.8B-2.1B trained with a Megatron backend and served on an H200. The repo only has CPU correctness tests, which reproduce no reported number.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.12552",
+  "category": "gated_or_large_data",
+  "reason": "RelateAnything: the headline benchmark numbers (OV-SGG axes, F1@50 on VG150/PSG/IndoorVG) need setup_data.py to download about 15 GB of evaluation packs and test images. The A5 axis also needs a 27B VLM judge on GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.03799",
+  "category": "gpu_or_heavy_compute",
+  "reason": "StepCAD: a Qwen2.5-Coder-1.5B policy with a Point-MAE encoder, plus a beam search with Bayesian optimisation over CAD kernel execution. Mesh-to-CAD inference is GPU-oriented and too heavy for a 20-minute CPU run.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.15991",
+  "category": "candidate",
+  "reason": "The tokenizer-level experiment (vocab.py --datasets Wikitext) trains two BPE tokenizers on wikitext-2 on CPU and prints the Table 2 Wikitext chars/token difference (-14.29%) deterministically. It needs a Rust toolchain, installed via rustup in setup, to build the forked tokenizers.",
+  "spec_written": true
+ },
+ {
+  "id": "2609.38466",
+  "category": "gated_or_large_data",
+  "reason": "PAMI: text-to-HOI generation on the InterAct dataset, which needs registration and data prep through the SMPL-X body models. Evaluation also needs the diffusion and refiner models, which are tested with CUDA.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.34079",
+  "category": "incomplete_code",
+  "reason": "The WorldBridge repo is only a project page (README plus media assets). It contains no code.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.04198",
+  "category": "gpu_or_heavy_compute",
+  "reason": "ALoDLM: diffusion LMs at 1.7B and 8B parameters, evaluated on eleven benchmarks. Needs GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2611.06741",
+  "category": "gpu_or_heavy_compute",
+  "reason": "TailSteer: fine-tunes and evaluates 8-9B image generation and editing models (FLUX.2 klein 9B, Qwen-Image, SenseNova). Needs GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.35611",
+  "category": "gpu_or_heavy_compute",
+  "reason": "MT-OPSD: multi-turn image editing distillation on FLUX.2 klein 9B and Qwen-Image-Edit, with VLM-judge evaluation. Needs GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2609.04242",
+  "category": "gpu_or_heavy_compute",
+  "reason": "Training-Free Omni (OmniEvalKit): evaluates frozen multi-billion-parameter VLMs (Qwen, Gemma, MiniCPM and others) plus ASR/TTS on 118 benchmarks. Needs GPU.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.14018",
+  "category": "gpu_or_heavy_compute",
+  "reason": "RoboHarness: the RoboCoder-27B agent is evaluated in the BEHAVIOR, RoboDojo and RoboCasa simulators. Needs GPU and a heavy simulation stack.",
+  "spec_written": false
+ },
+ {
+  "id": "2610.36184",
+  "category": "gated_or_large_data",
+  "reason": "Lipi-Ghor: an 885-hour Bengali speech corpus whose raw audio is not redistributed and must be scraped from YouTube. The ASR benchmarks (zero-shot and fine-tuned) also exist only as notebooks and need GPU-scale compute.",
+  "spec_written": false
+ }
+]

@@ -1,0 +1,19 @@
+{
+  "id": "2611.24025",
+  "repo": "zwang-devv/intent-contracts",
+  "commit": "fe824d11c748b38897091cf23e4beb8e4e79d2c7",
+  "python": "3.11",
+  "setup": ["pip install -r requirements.txt"],
+  "run": "python scripts/recompute_tables.py",
+  "parse": "(?m)^contract +n= *96 \\|.*median seconds ([0-9.]+)",
+  "claim": {
+    "location": "Table 7 (clarified-lane prompts), row Contract, column Median seconds/run",
+    "metric": "median wall-clock seconds per run (computed from released run records)",
+    "reported": 209.8,
+    "tol_abs": 0.05,
+    "tol_rel": 0.001,
+    "notes": "Deterministic recomputation from data/ampermbench_runs.jsonl. The script prints the original-prompt section first (contract median 178.8) and the clarified section second; the last match of the regex is the clarified Contract row (contract_strict row does not match). Same row also reports safe completion 35/96; 36% [27,47]."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Paper's LLM agent runs need hosted models, but the repo releases all per-run records and scripts/recompute_tables.py which recomputes every table (counts, intervals, McNemar tests) on CPU in seconds. README: 'pip install -r requirements.txt; python scripts/recompute_tables.py --check'. HEAD differs from v1 commit 4c6c1c2 but README states the script reproduces the first-version tables; arXiv HTML Table 7 matches scripts/expected_tables.txt."
+}

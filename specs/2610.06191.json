@@ -1,0 +1,19 @@
+{
+ "id": "2610.06191",
+ "repo": "bennidict23/judged-useless-queried-anyway",
+ "commit": "d0eb065e4f1e522fc824ec34bda3f194d48537e3",
+ "python": "3.11",
+ "setup": [],
+ "run": "python experiments/reproduce_paper.py",
+ "parse": "qwen3-8b\\s+combo\\s+[+-]\\d\\.\\d+ \\[[+-]\\d\\.\\d+, [+-]\\d\\.\\d+\\]\\s+(\\d\\.\\d+)",
+ "claim": {
+  "location": "Table 2, row 'combo', column 'Qwen3 8B' (mean6 success, test300)",
+  "metric": "mean6 success rate",
+  "reported": 0.478,
+  "tol_abs": 0.0006,
+  "tol_rel": 0.001,
+  "notes": "Deterministic recomputation from the in-repo released episodes (experiments/episodes/test300/qwen3-8b__combo.jsonl.gz). The combo condition is only in test300, so the regex's last match is the test300 row. The paper prints 3 decimals, so tol_abs covers rounding."
+ },
+ "timeout_min": 10,
+ "triage_notes": "README quick start: 'python experiments/reproduce_paper.py' recomputes every \u0394 in Figure 3 and the open models' Table 2 success rates from the released episodes, on CPU in about a minute, with no dependencies. Generating new episodes needs vLLM or the Anthropic API, but the reported numbers are recomputed from the logged episodes."
+}

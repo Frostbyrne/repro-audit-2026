@@ -1,0 +1,21 @@
+{
+  "id": "2609.35342",
+  "repo": "little-g-ai/Sys1Cal-v1",
+  "commit": "9c97b8ea27e25c162eeb5f2e6fa09ac7d5c8fb30",
+  "python": "3.12",
+  "setup": [
+    "python -m pip install -r requirements.txt"
+  ],
+  "run": "PYTHONPATH=src python -m jev_prob_bench.cli report --results results/jev_parallel_tiny_10x_parallel_002 --output results/jev_parallel_tiny_10x_parallel_002/report_audit && cat results/jev_parallel_tiny_10x_parallel_002/report_audit/benchmark_summary.csv",
+  "parse": "jev,noul_like,\\d+,[0-9.eE-]+,[0-9.eE-]+,([0-9.eE-]+)",
+  "claim": {
+    "location": "Table 1 (Mean TV and OVL by model-primitive), row 'Jev-Noul', column 'Mean TV'",
+    "metric": "Mean total-variation error of Jev Noul probabilities vs exact gold (365 items, mean over 10 repeats)",
+    "reported": 0.0817,
+    "tol_abs": 0.0005,
+    "tol_rel": 0.001,
+    "notes": "Deterministic recomputation by the repo's report command (README Quick Start 'cli report') over the stored Jev API outputs in results/jev_parallel_tiny_10x_parallel_002/results.jsonl; output written to a fresh report_audit dir so the committed report is not read. The benchmark_summary.csv columns are model,response_type,n,argmax_accuracy,pointwise_probability_fidelity,mean_tv_error,...; the regex captures mean_tv_error for jev,noul_like. dataset.path points to an absolute author path; report skips enrichment gracefully when missing. Same CSV also gives Jev-Choice 0.236 and Jev-Score 0.1139."
+  },
+  "timeout_min": 10,
+  "triage_notes": "Model outputs come from the paid Jev API (typesafe.ai) and a CUDA SemIf Qwen3.5-4B run; neither is re-run. Only metric computation over released predictions is CPU-regenerable, so this audits the evaluation code, not model behavior."
+}

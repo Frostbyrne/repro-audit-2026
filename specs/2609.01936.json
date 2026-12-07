@@ -1,0 +1,22 @@
+{
+  "id": "2609.01936",
+  "repo": "hematteo/sparse-readout-prism",
+  "commit": "68b9b22da499758959382209e68960fbe5fa9318",
+  "python": "3.11",
+  "setup": [
+    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+    "pip install -e ."
+  ],
+  "run": "python scripts/eval/run_causal_contribution_validation.py --self-test",
+  "parse": "slope=([0-9.]+)",
+  "claim": {
+    "location": "Appendix causal validation (app:causal-validation), footnote beside Table 24: 'The synthetic check gives r^2 = 1.000 and a slope of 1.04.'",
+    "metric": "slope of realized vs predicted margin change in the synthetic residual-free self-test",
+    "reported": 1.04,
+    "tol_abs": 0.005,
+    "tol_rel": 0.001,
+    "notes": "docs/REPRODUCE.md maps this paper line to '--self-test (CPU, no model/checkpoint; prints r2=1.000 slope=1.044 and three PASS lines)'. Paper reports 2 decimals, so tol_abs 0.005 covers rounding. Deterministic (torch.manual_seed(0) + numpy default_rng(0)). Secondary: r2=1.000."
+  },
+  "timeout_min": 15,
+  "triage_notes": "Headline results (Qwen3.5 0.8B-9B dictionaries, A40 GPU, ~12 GPU-h training per model) are not CPU-feasible; the only paper-reported number regenerable on CPU is the synthetic harness self-test, which is a minor sanity-check number rather than a headline result. Setup installs the full package (transformers, datasets) though the self-test needs only torch/numpy."
+}

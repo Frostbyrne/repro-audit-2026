@@ -1,0 +1,23 @@
+{
+  "id": "2611.24408",
+  "repo": "chuangwang123/strideworld",
+  "commit": "e7c175ee377894d83b584b70971b957510d61e38",
+  "python": "3.11",
+  "setup": [
+    "pip install -r requirements.txt",
+    "pip install 'huggingface_hub>=0.34'",
+    "hf download strideworld-release/strideworld --repo-type dataset --include 'measurements/*' 'results/*' 'seeds/*' 'perturbations/*' --local-dir sw_data"
+  ],
+  "run": "bash scoring/reproduce_table2.sh sw_data ./work; python3 -c \"import pandas as pd; r=pd.read_csv('scoring/tables/table2.csv').set_index('model'); print('HYWORLD2_COMPOSITION', r.loc['hy-world-2','comp'])\"",
+  "parse": "HYWORLD2_COMPOSITION\\s+([-+0-9.eE]+)",
+  "claim": {
+    "location": "Table 2, row HY-World 2.0 (Camera path), column Composition Score",
+    "metric": "Composition score",
+    "reported": 83.1,
+    "tol_abs": 0.05,
+    "tol_rel": 0.001,
+    "notes": "Deterministic scoring from released per-video measurements (~300 MB HF dataset, public, not gated). Paper prints one decimal, so tol_abs 0.05 covers rounding. reproduce_table2.sh also prints 'REPRODUCED'/'DIFFERENT' vs results/table2.csv; ';' is used so the value is printed even if that check exits non-zero. The final python one-liner only reads the CSV the script writes (scoring/tables/table2.csv, column 'comp')."
+  },
+  "timeout_min": 20,
+  "triage_notes": "README: 'Reproduce the tables (CPU, a few minutes)'. Only measurements/results/seeds/perturbations needed (start_views 6.6 GB not needed). Requires numpy/pandas/scipy/matplotlib only."
+}

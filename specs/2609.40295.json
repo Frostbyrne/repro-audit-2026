@@ -1,0 +1,21 @@
+{
+  "id": "2609.40295",
+  "repo": "pangramlabs/WildAI",
+  "commit": "795a71852d569173fcdaca1db2a466109cd80814",
+  "python": "3.12",
+  "setup": [
+    "pip install -e ."
+  ],
+  "run": "python -m wildai.laws.run --targets c4 --workers 4 && grep '^ours_logshare_11,c4,all,,,' results/laws/scores.csv",
+  "parse": "ours_logshare_11,c4,all,,,\\d+,\\d+,\\d+,([0-9.eE+-]+)",
+  "claim": {
+    "location": "Table 1, row 'Ours' (ours_logshare_11), column C4 (paired RMSE x10^3 on held-out 477M/973M sizes)",
+    "metric": "paired RMSE on held-out sizes (raw, not x10^3)",
+    "reported": 0.00083,
+    "tol_abs": 0.00001,
+    "tol_rel": 0.02,
+    "notes": "Paper reports 0.83 x 10^-3; parsed value is raw RMSE from refitted results/laws/scores.csv (paired_rmse column, all held-out depths, no ratio cutoff). Refit uses the in-repo results/models.csv and results/losses.csv (no downloads). Restricted to --targets c4 (supported CLI flag) to fit the time budget; README says full refit on all 7 targets is ~40 CPU-minutes. Multistart fitting with fixed seed; small numeric differences possible."
+  },
+  "timeout_min": 25,
+  "triage_notes": "Scaling-law fitting over in-repo loss tables; pure numpy/scipy CPU. Training/eval of the 800 models needs GPU, but the law-fit numbers (Table 1) regenerate from results/. The run overwrites results/laws/*.csv so the grep reads the freshly computed value. Committed value is 0.0008294850692260867."
+}
