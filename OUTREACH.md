@@ -15,3 +15,4 @@ Not filed:
 
 Each issue was adversarially verified before filing (results/defect_verification.json): no duplicate found, no AI-content policy found, AI authorship disclosed in the issue.
 Not filed: 2609.20758 (the skeptic rejected it; the R renv restore failure is not clearly the repo's fault), 2609.23087 (Monte Carlo-level numeric difference, not a fixable defect).
+| 2026-12-07 | LithiumDA/ReproRepo (closest prior work, EMNLP 2026) | shared execution-verified blocker dataset as a complement to their static benchmark | https://github.com/LithiumDA/ReproRepo/issues/1 | open |
