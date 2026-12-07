@@ -59,8 +59,12 @@ Takeaways:
 
 - The population is papers *featured on Hugging Face Daily Papers*. That skews toward large-model work, so the
   GPU share is higher than for ML papers as a whole.
-- Triage used LLM agents, so individual classifications can be wrong. A human spot-check is pending, and
-  corrections are welcome as issues.
+- Triage used LLM agents, so individual classifications can be wrong. In a **blind independent re-triage** of
+  50 random non-candidate papers (`results/blind_retriage50.json`), the second pass agreed on the exact
+  category for 41 of 50 (82%) and on candidate versus not for 47 of 50 (94%). All 3 disagreements found an
+  *additional* CPU-checkable number, mostly of the T3 (recompute-from-records) kind. So the 7.8% candidate
+  share is a **lower bound**, plausibly about 13% with about 20 more T3-type candidates. The ~3% T1 share is
+  much less affected. Corrections are welcome as issues.
 - A successful T1 check reproduces **one** CPU-feasible number. It does not certify the paper's headline
   (usually GPU-based) results.
 - Specs adapt GPU instructions to CPU where needed (for example, CPU torch wheels). Such adaptations are noted
