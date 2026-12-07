@@ -1,0 +1,13 @@
+{
+ "id": "2611.09709",
+ "repo": "Approximate-Science/ridgefill-data",
+ "commit": "38f01e93b651b17917bbd32fe699410c2306970f",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 5.5,
+ "observed": -3.13,
+ "reported": -3.13,
+ "tolerance": 0.05,
+ "abs_diff": 0.0,
+ "total_seconds": 17.0
+}

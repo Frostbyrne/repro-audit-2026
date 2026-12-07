@@ -1,0 +1,52 @@
+
+$ bend2 run dnabert2.py --tasks atlas_profile --output results/dnabert2 && bend2 show results/dnabert2
+Output: /home/runner/work/repro-audit-2026/repro-audit-2026/target/results/dnabert2
+Resume: bend2 run dnabert2.py --tasks atlas_profile --output results/dnabert2 --batch-size 32
+atlas_profile: 7,657 × 145 bp; included
+atlas_profile: preparing and verifying the frozen dataset
+/home/runner/.cache/huggingface/hub/models--zhihan1996--DNABERT-2-117M/snapshots/b5d88cda421f106afef78cd286200a5b5b8f6fea/bert_layers.py:123: UserWarning: Unable to import Triton; defaulting MosaicBERT attention implementation to pytorch (this will reduce throughput when using this model).
+  
+Embedded 32 new sequences (32 cached)
+Embedded 256 new sequences (256 cached)
+Embedded 480 new sequences (480 cached)
+Embedded 736 new sequences (736 cached)
+Embedded 960 new sequences (960 cached)
+Embedded 1,216 new sequences (1,216 cached)
+Embedded 1,472 new sequences (1,472 cached)
+Embedded 1,728 new sequences (1,728 cached)
+Embedded 1,984 new sequences (1,984 cached)
+Embedded 2,240 new sequences (2,240 cached)
+Embedded 2,496 new sequences (2,496 cached)
+Embedded 2,752 new sequences (2,752 cached)
+Embedded 2,976 new sequences (2,976 cached)
+Embedded 3,232 new sequences (3,232 cached)
+Embedded 3,456 new sequences (3,456 cached)
+Embedded 3,680 new sequences (3,680 cached)
+Embedded 3,904 new sequences (3,904 cached)
+Embedded 4,128 new sequences (4,128 cached)
+Embedded 4,352 new sequences (4,352 cached)
+Embedded 4,576 new sequences (4,576 cached)
+Embedded 4,800 new sequences (4,800 cached)
+Embedded 5,024 new sequences (5,024 cached)
+Embedded 5,248 new sequences (5,248 cached)
+Embedded 5,472 new sequences (5,472 cached)
+Embedded 5,728 new sequences (5,728 cached)
+Embedded 5,984 new sequences (5,984 cached)
+Embedded 6,240 new sequences (6,240 cached)
+Embedded 6,496 new sequences (6,496 cached)
+Embedded 6,752 new sequences (6,752 cached)
+Embedded 6,976 new sequences (6,976 cached)
+Embedded 7,232 new sequences (7,232 cached)
+Embedded 7,488 new sequences (7,488 cached)
+atlas_profile: fitting and scoring the fixed protocol
+atlas_profile: 0.1547839640326384 log₂ activity
+
+DNABERT-2 117M — complete
+Task           Score     Unit           Better  95% CI
+atlas_profile  0.154784  log₂ activity  higher  —
+Results: /home/runner/work/repro-audit-2026/repro-audit-2026/target/results/dnabert2/result.json
+View later: bend2 show /home/runner/work/repro-audit-2026/repro-audit-2026/target/results/dnabert2
+DNABERT-2 117M — complete
+Task           Score     Unit           Better  95% CI
+atlas_profile  0.154784  log₂ activity  higher  —
+Results: /home/runner/work/repro-audit-2026/repro-audit-2026/target/results/dnabert2/result.json

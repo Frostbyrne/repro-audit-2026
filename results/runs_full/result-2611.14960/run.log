@@ -1,0 +1,9 @@
+
+$ python scripts/reproduce_table.py
+model                                benchmark                       tasks solved%  TTFCP     S    TL  NTL%
+Qwen3-Coder-30B-A3B                  SWE-bench Verified                500    43.8     30    48    16    35
+Qwen3-Coder-30B-A3B                  SWE-bench Multilingual            300    22.3     34    54    18    37
+Laguna-XS.2                          SWE-bench Verified                500    56.0     38    95    57    60
+Laguna-XS.2                          SWE-bench Multilingual            300    48.0     50   108  55.5    54
+Seed-OSS-36B                         SWE-bench Pro (300 tasks)         300     7.7     26    45    14    35
+Qwen3-Coder-30B-A3B, mini-SWE-agent  SWE-bench Verified                500    32.4     22    37    12    37

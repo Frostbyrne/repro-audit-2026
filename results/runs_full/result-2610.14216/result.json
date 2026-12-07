@@ -1,0 +1,13 @@
+{
+ "id": "2610.14216",
+ "repo": "samugit83/cortex",
+ "commit": "2af9eb7607eabbedb47daa6aef4a1cce6ef18aab",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 145.5,
+ "observed": 55.0,
+ "reported": 55.0,
+ "tolerance": 0.055,
+ "abs_diff": 0.0,
+ "total_seconds": 146.3
+}

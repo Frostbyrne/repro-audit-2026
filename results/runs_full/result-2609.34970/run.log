@@ -1,0 +1,9 @@
+
+$ python scripts/analyze_causal_effects.py --config configs/qwen7b_financial.json --answer-scores data/qwen7b_financial/ablation_answer_scores.jsonl --overwrite && python -c "import json,math; d=json.load(open('outputs/qwen7b_financial/ablation/statistical_results.json')); t=d['full_response']['combined']['tau_EM']['observed_mean']; print('TAU_EM=%.6f' % t); print('REL_CHANGE_PCT=%.4f' % (100*(math.exp(t)-1)))"
+[CHECK] mode=main: 2016 answer rows, 252 pairs, 15 questions (8 free-form + 7 template)
+[WRITE] outputs/qwen7b_financial/ablation/question_scores.csv (120 rows)
+[WRITE] outputs/qwen7b_financial/ablation/statistical_results.json
+[WRITE] outputs/qwen7b_financial/ablation/report.md
+Done
+TAU_EM=-0.454605
+REL_CHANGE_PCT=-36.5302

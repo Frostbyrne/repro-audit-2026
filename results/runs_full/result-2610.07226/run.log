@@ -1,0 +1,22 @@
+
+$ python -m mwrl_maxsat.vi
+[verify] Bellman == brute force on n=8: 0.490000 == 0.490000
+[inst 0] L=19  scalarVI(lam=0.1): compl=0.053 minimal=True  scalarVI(0): |S|=5 minimal=False  budgeted MW-VI: recall=1.00 cov=0.816/0.816 all-minimal=True  budget-check=7.9e-15
+[inst 1] L=19  scalarVI(lam=0.1): compl=0.053 minimal=True  scalarVI(0): |S|=11 minimal=False  budgeted MW-VI: recall=1.00 cov=0.820/0.820 all-minimal=True  budget-check=6.9e-15
+[inst 2] L=19  scalarVI(lam=0.1): compl=0.053 minimal=True  scalarVI(0): |S|=6 minimal=False  budgeted MW-VI: recall=1.00 cov=0.816/0.816 all-minimal=True  budget-check=6.3e-15
+[inst 3] L=17  scalarVI(lam=0.1): compl=0.059 minimal=True  scalarVI(0): |S|=8 minimal=False  budgeted MW-VI: recall=1.00 cov=0.825/0.825 all-minimal=True  budget-check=7.4e-15
+[inst 4] L=18  scalarVI(lam=0.1): compl=0.056 minimal=True  scalarVI(0): |S|=9 minimal=False  budgeted MW-VI: recall=1.00 cov=0.818/0.818 all-minimal=True  budget-check=9.0e-15
+[inst 5] L=18  scalarVI(lam=0.1): compl=0.056 minimal=True  scalarVI(0): |S|=6 minimal=False  budgeted MW-VI: recall=1.00 cov=0.819/0.819 all-minimal=True  budget-check=8.0e-15
+[inst 6] L=16  scalarVI(lam=0.1): compl=0.062 minimal=True  scalarVI(0): |S|=9 minimal=False  budgeted MW-VI: recall=1.00 cov=0.829/0.829 all-minimal=True  budget-check=5.4e-15
+[inst 7] L=19  scalarVI(lam=0.1): compl=0.053 minimal=True  scalarVI(0): |S|=10 minimal=False  budgeted MW-VI: recall=1.00 cov=0.820/0.820 all-minimal=True  budget-check=7.4e-15
+
+[aggregate] {
+  "scalar_completeness": 0.05537011953904369,
+  "scalar_pure_size": 8.0,
+  "scalar_pure_minimal_rate": 0.0,
+  "mw_final_recall": 1.0,
+  "mw_coverage_ratio": 1.0,
+  "max_budget_check": 9.048317650695026e-15,
+  "all_terminals_minimal": true
+}
+[saved] runs/maxsat_vi/executed_vi.json

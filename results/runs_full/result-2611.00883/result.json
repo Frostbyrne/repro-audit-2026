@@ -1,0 +1,13 @@
+{
+ "id": "2611.00883",
+ "repo": "George-Ling3/BestRand",
+ "commit": "bed4eaad90ab561e65d999b51cb94f7fcac0a60d",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 300.0,
+ "observed": 6.246,
+ "reported": 6.25,
+ "tolerance": 0.00625,
+ "abs_diff": 0.0039999999999995595,
+ "total_seconds": 307.7
+}

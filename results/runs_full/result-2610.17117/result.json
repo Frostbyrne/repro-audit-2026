@@ -1,0 +1,13 @@
+{
+ "id": "2610.17117",
+ "repo": "CWRU-AISM/gluing-lc",
+ "commit": "3b5f5b613c469ca54efb5a871ae8f3bf03a162d8",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 280.7,
+ "observed": 0.105441,
+ "reported": 0.107,
+ "tolerance": 0.0032099999999999997,
+ "abs_diff": 0.0015590000000000048,
+ "total_seconds": 334.4
+}

@@ -1,0 +1,26 @@
+
+$ python rescore_offline.py
+grader wm-grader-1.5+cbe48ebd9eb8
+model                       pass  total  task success  mismatches
+GPT-6 Astra                  809   1632        49.57%           0
+Grok 4.6                     459   1632        28.13%           0
+Claude Opus 5.5              430   1632        26.35%           0
+Qwen 3.8 Max                 413   1632        25.31%           0
+GPT-5.5                      411   1632        25.18%           0
+GPT-6 Sol                    408   1632        25.00%           0
+GPT-5.6 Sol                  386   1632        23.65%           0
+Qwen 3.8 Flash Next          379   1632        23.22%           0
+Gemini 3.7 Flash             355   1632        21.75%           0
+Claude Fable 5.1             353   1632        21.63%           0
+Claude Opus 4.8              327   1632        20.04%           0
+GPT-6 Luna                   290   1632        17.77%           0
+Claude Opus 5                260   1632        15.93%           0
+GLM 5.3                      241   1632        14.77%           0
+Qwen-AgentWorld-35B-A3B      236   1632        14.46%           0
+Kimi K3                      228   1632        13.97%           0
+Inkling                      194   1632        11.89%           0
+Claude Fable 5               119   1632         7.29%           0
+DWM                           85   1632         5.21%           0
+Laguna S2.1                   40   1632         2.45%           0
+All 20 (pooled)             6423  32640        19.68%
+judge verdicts bound to the released item and prediction by prompt_sha256: 4371 / 4371

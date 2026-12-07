@@ -1,0 +1,122 @@
+
+$ python3 -I -B recompute/e3_ruler.py
+LB3.n_items	520
+LB3.max_tokens_official	yes
+LB3.prompts_identical	yes
+16384 cwe              stock  64.000 e3  54.000 delta -10.00 [-32.00, +12.00] length stops 8/12
+LB3.16384.cwe.stock	64.00
+LB3.16384.cwe.e3	54.00
+LB3.16384.cwe.delta	-10.0
+LB3.16384.cwe.ci_lo	-32.0
+LB3.16384.cwe.ci_hi	+12.0
+LB3.16384.cwe.length_stops.stock	8
+LB3.16384.cwe.length_stops.e3	12
+16384 fwe              stock 100.000 e3  98.333 delta -1.67 [-5.00, +0.00] length stops 0/0
+LB3.16384.fwe.stock	100.00
+LB3.16384.fwe.e3	98.33
+16384 niah_multikey_1  stock 100.000 e3 100.000 delta +0.00 [+0.00, +0.00] length stops 0/0
+LB3.16384.niah_multikey_1.stock	100.00
+LB3.16384.niah_multikey_1.e3	100.00
+16384 niah_multikey_2  stock 100.000 e3 100.000 delta +0.00 [+0.00, +0.00] length stops 0/0
+LB3.16384.niah_multikey_2.stock	100.00
+LB3.16384.niah_multikey_2.e3	100.00
+16384 niah_multikey_3  stock 100.000 e3 100.000 delta +0.00 [+0.00, +0.00] length stops 0/0
+LB3.16384.niah_multikey_3.stock	100.00
+LB3.16384.niah_multikey_3.e3	100.00
+16384 niah_multiquery  stock 100.000 e3  98.750 delta -1.25 [-3.75, +0.00] length stops 0/0
+LB3.16384.niah_multiquery.stock	100.00
+LB3.16384.niah_multiquery.e3	98.75
+16384 niah_multivalue  stock 100.000 e3  97.500 delta -2.50 [-6.25, +0.00] length stops 0/0
+LB3.16384.niah_multivalue.stock	100.00
+LB3.16384.niah_multivalue.e3	97.50
+16384 niah_single_1    stock 100.000 e3 100.000 delta +0.00 [+0.00, +0.00] length stops 0/0
+LB3.16384.niah_single_1.stock	100.00
+LB3.16384.niah_single_1.e3	100.00
+16384 niah_single_2    stock 100.000 e3 100.000 delta +0.00 [+0.00, +0.00] length stops 0/0
+LB3.16384.niah_single_2.stock	100.00
+LB3.16384.niah_single_2.e3	100.00
+16384 niah_single_3    stock 100.000 e3 100.000 delta +0.00 [+0.00, +0.00] length stops 0/0
+LB3.16384.niah_single_3.stock	100.00
+LB3.16384.niah_single_3.e3	100.00
+16384 qa_1             stock  90.000 e3  85.000 delta -5.00 [-15.00, +0.00] length stops 0/0
+LB3.16384.qa_1.stock	90.00
+LB3.16384.qa_1.e3	85.00
+16384 qa_2             stock  60.000 e3  65.000 delta +5.00 [+0.00, +15.00] length stops 0/0
+LB3.16384.qa_2.stock	60.00
+LB3.16384.qa_2.e3	65.00
+16384 vt               stock   0.000 e3   0.000 delta +0.00 [+0.00, +0.00] length stops 20/20
+LB3.16384.vt.stock	0.00
+LB3.16384.vt.e3	0.00
+LB3.16384.vt.length_stops.stock	20
+LB3.16384.vt.length_stops.e3	20
+16384 overall: delta -1.1859 [-3.1282, +0.7949]
+LB3.16384.delta	-1.19
+LB3.16384.ci_lo	-3.13
+LB3.16384.ci_hi	+0.79
+16384 stock: 85.6923 [83.1538, 88.0385]
+LB3.16384.stock	85.69
+LB3.16384.stock.ci_lo	83.15
+LB3.16384.stock.ci_hi	88.04
+16384 e3: 84.5064 [81.8718, 87.0000]
+LB3.16384.e3	84.51
+LB3.16384.e3.ci_lo	81.87
+LB3.16384.e3.ci_hi	87.00
+32768 cwe              stock  82.000 e3  68.500 delta -13.50 [-36.00, +9.00] length stops 4/7
+LB3.32768.cwe.stock	82.00
+LB3.32768.cwe.e3	68.50
+LB3.32768.cwe.delta	-13.5
+LB3.32768.cwe.ci_lo	-36.0
+LB3.32768.cwe.ci_hi	+9.0
+LB3.32768.cwe.length_stops.stock	4
+LB3.32768.cwe.length_stops.e3	7
+32768 fwe              stock 100.000 e3 100.000 delta +0.00 [+0.00, +0.00] length stops 0/0
+LB3.32768.fwe.stock	100.00
+LB3.32768.fwe.e3	100.00
+32768 niah_multikey_1  stock 100.000 e3 100.000 delta +0.00 [+0.00, +0.00] length stops 0/0
+LB3.32768.niah_multikey_1.stock	100.00
+LB3.32768.niah_multikey_1.e3	100.00
+32768 niah_multikey_2  stock 100.000 e3 100.000 delta +0.00 [+0.00, +0.00] length stops 0/0
+LB3.32768.niah_multikey_2.stock	100.00
+LB3.32768.niah_multikey_2.e3	100.00
+32768 niah_multikey_3  stock 100.000 e3 100.000 delta +0.00 [+0.00, +0.00] length stops 0/0
+LB3.32768.niah_multikey_3.stock	100.00
+LB3.32768.niah_multikey_3.e3	100.00
+32768 niah_multiquery  stock 100.000 e3  98.750 delta -1.25 [-3.75, +0.00] length stops 0/0
+LB3.32768.niah_multiquery.stock	100.00
+LB3.32768.niah_multiquery.e3	98.75
+32768 niah_multivalue  stock 100.000 e3  96.250 delta -3.75 [-10.00, +0.00] length stops 0/0
+LB3.32768.niah_multivalue.stock	100.00
+LB3.32768.niah_multivalue.e3	96.25
+32768 niah_single_1    stock 100.000 e3 100.000 delta +0.00 [+0.00, +0.00] length stops 0/0
+LB3.32768.niah_single_1.stock	100.00
+LB3.32768.niah_single_1.e3	100.00
+32768 niah_single_2    stock 100.000 e3 100.000 delta +0.00 [+0.00, +0.00] length stops 0/0
+LB3.32768.niah_single_2.stock	100.00
+LB3.32768.niah_single_2.e3	100.00
+32768 niah_single_3    stock 100.000 e3 100.000 delta +0.00 [+0.00, +0.00] length stops 0/0
+LB3.32768.niah_single_3.stock	100.00
+LB3.32768.niah_single_3.e3	100.00
+32768 qa_1             stock  85.000 e3  85.000 delta +0.00 [+0.00, +0.00] length stops 0/0
+LB3.32768.qa_1.stock	85.00
+LB3.32768.qa_1.e3	85.00
+32768 qa_2             stock  75.000 e3  75.000 delta +0.00 [+0.00, +0.00] length stops 0/0
+LB3.32768.qa_2.stock	75.00
+LB3.32768.qa_2.e3	75.00
+32768 vt               stock   0.000 e3   0.000 delta +0.00 [+0.00, +0.00] length stops 20/20
+LB3.32768.vt.stock	0.00
+LB3.32768.vt.e3	0.00
+LB3.32768.vt.length_stops.stock	20
+LB3.32768.vt.length_stops.e3	20
+32768 overall: delta -1.4231 [-3.2115, +0.3462]
+LB3.32768.delta	-1.42
+LB3.32768.ci_lo	-3.21
+LB3.32768.ci_hi	+0.35
+32768 stock: 87.8462 [85.4615, 90.0385]
+LB3.32768.stock	87.85
+LB3.32768.stock.ci_lo	85.46
+LB3.32768.stock.ci_hi	90.04
+32768 e3: 86.4231 [83.8846, 88.8077]
+LB3.32768.e3	86.42
+LB3.32768.e3.ci_lo	83.88
+LB3.32768.e3.ci_hi	88.81
+LB3.niah_min	96.25

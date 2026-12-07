@@ -1,0 +1,13 @@
+{
+ "id": "2611.30844",
+ "repo": "OneBoxCream/DyLoMo-DiT",
+ "commit": "4cecebb9e147a08139247a359461988c448e63ee",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 7.9,
+ "observed": 117.775,
+ "reported": 117.8,
+ "tolerance": 0.1178,
+ "abs_diff": 0.024999999999991473,
+ "total_seconds": 45.1
+}

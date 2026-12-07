@@ -1,0 +1,234 @@
+
+$ pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+Looking in indexes: https://download.pytorch.org/whl/cpu
+Collecting torch==2.7.1
+  Downloading torch-2.7.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (27 kB)
+Collecting filelock (from torch==2.7.1)
+  Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+Collecting typing-extensions>=4.10.0 (from torch==2.7.1)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting setuptools (from torch==2.7.1)
+  Downloading setuptools-78.1.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting sympy>=1.13.3 (from torch==2.7.1)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx (from torch==2.7.1)
+  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting jinja2 (from torch==2.7.1)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec (from torch==2.7.1)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.7.1)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.7.1)
+  Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading torch-2.7.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl (175.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 175.8/175.8 MB 237.4 MB/s  0:00:00
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 347.7 MB/s  0:00:00
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 100.2 MB/s  0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 313.1 MB/s  0:00:00
+Downloading setuptools-78.1.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 216.1 MB/s  0:00:00
+Installing collected packages: mpmath, typing-extensions, sympy, setuptools, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+
+Successfully installed MarkupSafe-3.0.3 filelock-4.2.4 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 setuptools-78.1.0 sympy-1.14.0 torch-2.7.1+cpu typing-extensions-4.16.0
+
+$ pip install -r requirements.txt
+Collecting absl-py==2.3.0 (from -r requirements.txt (line 1))
+  Downloading absl_py-2.3.0-py3-none-any.whl.metadata (2.4 kB)
+Collecting alembic==1.16.2 (from -r requirements.txt (line 2))
+  Downloading alembic-1.16.2-py3-none-any.whl.metadata (7.3 kB)
+Collecting cloudpickle==3.1.1 (from -r requirements.txt (line 3))
+  Downloading cloudpickle-3.1.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting colorlog==6.9.0 (from -r requirements.txt (line 4))
+  Downloading colorlog-6.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting contourpy==1.3.2 (from -r requirements.txt (line 5))
+  Downloading contourpy-1.3.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.5 kB)
+Collecting cycler==0.12.1 (from -r requirements.txt (line 6))
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting Farama-Notifications==0.0.4 (from -r requirements.txt (line 7))
+  Downloading Farama_Notifications-0.0.4-py3-none-any.whl.metadata (558 bytes)
+Collecting filelock==3.18.0 (from -r requirements.txt (line 8))
+  Downloading filelock-3.18.0-py3-none-any.whl.metadata (2.9 kB)
+Collecting fonttools==4.58.4 (from -r requirements.txt (line 9))
+  Downloading fonttools-4.58.4-cp312-cp312-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl.metadata (106 kB)
+Collecting fsspec==2025.5.1 (from -r requirements.txt (line 10))
+  Downloading fsspec-2025.5.1-py3-none-any.whl.metadata (11 kB)
+Collecting grpcio==1.73.1 (from -r requirements.txt (line 11))
+  Downloading grpcio-1.73.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.8 kB)
+Collecting gmsh==4.15.2 (from -r requirements.txt (line 12))
+  Downloading gmsh-4.15.2-py2.py3-none-manylinux_2_24_x86_64.whl.metadata (1.7 kB)
+Collecting gymnasium==1.1.1 (from -r requirements.txt (line 13))
+  Downloading gymnasium-1.1.1-py3-none-any.whl.metadata (9.4 kB)
+Collecting iniconfig==2.1.0 (from -r requirements.txt (line 14))
+  Downloading iniconfig-2.1.0-py3-none-any.whl.metadata (2.7 kB)
+Requirement already satisfied: Jinja2==3.1.6 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r requirements.txt (line 15)) (3.1.6)
+Collecting kiwisolver==1.4.8 (from -r requirements.txt (line 16))
+  Downloading kiwisolver-1.4.8-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.2 kB)
+Collecting Mako==1.3.10 (from -r requirements.txt (line 17))
+  Downloading mako-1.3.10-py3-none-any.whl.metadata (2.9 kB)
+Collecting Markdown==3.8.2 (from -r requirements.txt (line 18))
+  Downloading markdown-3.8.2-py3-none-any.whl.metadata (5.1 kB)
+Collecting MarkupSafe==3.0.2 (from -r requirements.txt (line 19))
+  Downloading MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.0 kB)
+Collecting matplotlib==3.10.3 (from -r requirements.txt (line 20))
+  Downloading matplotlib-3.10.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+Requirement already satisfied: mpmath==1.3.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r requirements.txt (line 21)) (1.3.0)
+Collecting networkx==3.5 (from -r requirements.txt (line 22))
+  Downloading networkx-3.5-py3-none-any.whl.metadata (6.3 kB)
+Collecting numpy==2.3.1 (from -r requirements.txt (line 23))
+  Downloading numpy-2.3.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting optuna==4.4.0 (from -r requirements.txt (line 24))
+  Downloading optuna-4.4.0-py3-none-any.whl.metadata (17 kB)
+Collecting packaging==25.0 (from -r requirements.txt (line 25))
+  Downloading packaging-25.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting pandas==2.3.0 (from -r requirements.txt (line 26))
+  Downloading pandas-2.3.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (91 kB)
+Collecting pillow==11.2.1 (from -r requirements.txt (line 27))
+  Downloading pillow-11.2.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (8.9 kB)
+Collecting pluggy==1.6.0 (from -r requirements.txt (line 28))
+  Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting protobuf==6.31.1 (from -r requirements.txt (line 29))
+  Downloading protobuf-6.31.1-cp39-abi3-manylinux2014_x86_64.whl.metadata (593 bytes)
+Collecting Pygments==2.19.2 (from -r requirements.txt (line 30))
+  Downloading pygments-2.19.2-py3-none-any.whl.metadata (2.5 kB)
+Collecting pyparsing==3.2.3 (from -r requirements.txt (line 31))
+  Downloading pyparsing-3.2.3-py3-none-any.whl.metadata (5.0 kB)
+Collecting pytest==8.4.1 (from -r requirements.txt (line 32))
+  Downloading pytest-8.4.1-py3-none-any.whl.metadata (7.7 kB)
+Collecting python-dateutil==2.9.0.post0 (from -r requirements.txt (line 33))
+  Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting pytz==2025.2 (from -r requirements.txt (line 34))
+  Downloading pytz-2025.2-py2.py3-none-any.whl.metadata (22 kB)
+Collecting PyYAML==6.0.2 (from -r requirements.txt (line 35))
+  Downloading PyYAML-6.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+Collecting scipy==1.16.0 (from -r requirements.txt (line 36))
+  Downloading scipy-1.16.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (61 kB)
+Collecting shapely==2.1.2 (from -r requirements.txt (line 37))
+  Downloading shapely-2.1.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.8 kB)
+Collecting setuptools==80.9.0 (from -r requirements.txt (line 38))
+  Downloading setuptools-80.9.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting six==1.17.0 (from -r requirements.txt (line 39))
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting SQLAlchemy==2.0.41 (from -r requirements.txt (line 40))
+  Downloading sqlalchemy-2.0.41-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.6 kB)
+Collecting stable_baselines3==2.6.0 (from -r requirements.txt (line 41))
+  Downloading stable_baselines3-2.6.0-py3-none-any.whl.metadata (4.8 kB)
+Requirement already satisfied: sympy==1.14.0 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r requirements.txt (line 42)) (1.14.0)
+Collecting tensorboard==2.19.0 (from -r requirements.txt (line 43))
+  Downloading tensorboard-2.19.0-py3-none-any.whl.metadata (1.8 kB)
+Collecting tensorboard-data-server==0.7.2 (from -r requirements.txt (line 44))
+  Downloading tensorboard_data_server-0.7.2-py3-none-manylinux_2_31_x86_64.whl.metadata (1.1 kB)
+Requirement already satisfied: torch==2.7.1 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from -r requirements.txt (line 45)) (2.7.1+cpu)
+Collecting tqdm==4.67.1 (from -r requirements.txt (line 46))
+  Downloading tqdm-4.67.1-py3-none-any.whl.metadata (57 kB)
+Collecting typing_extensions==4.14.0 (from -r requirements.txt (line 47))
+  Downloading typing_extensions-4.14.0-py3-none-any.whl.metadata (3.0 kB)
+Collecting tzdata==2025.2 (from -r requirements.txt (line 48))
+  Downloading tzdata-2025.2-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting Werkzeug==3.1.3 (from -r requirements.txt (line 49))
+  Downloading werkzeug-3.1.3-py3-none-any.whl.metadata (3.7 kB)
+Collecting wheel==0.45.1 (from -r requirements.txt (line 50))
+  Downloading wheel-0.45.1-py3-none-any.whl.metadata (2.3 kB)
+Collecting greenlet>=1 (from SQLAlchemy==2.0.41->-r requirements.txt (line 40))
+  Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Downloading absl_py-2.3.0-py3-none-any.whl (135 kB)
+Downloading alembic-1.16.2-py3-none-any.whl (242 kB)
+Downloading cloudpickle-3.1.1-py3-none-any.whl (20 kB)
+Downloading colorlog-6.9.0-py3-none-any.whl (11 kB)
+Downloading contourpy-1.3.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (323 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading Farama_Notifications-0.0.4-py3-none-any.whl (2.5 kB)
+Downloading filelock-3.18.0-py3-none-any.whl (16 kB)
+Downloading fonttools-4.58.4-cp312-cp312-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 215.9 MB/s  0:00:00
+Downloading fsspec-2025.5.1-py3-none-any.whl (199 kB)
+Downloading grpcio-1.73.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (6.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.0/6.0 MB 262.2 MB/s  0:00:00
+Downloading gmsh-4.15.2-py2.py3-none-manylinux_2_24_x86_64.whl (40.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.0/40.0 MB 234.0 MB/s  0:00:00
+Downloading gymnasium-1.1.1-py3-none-any.whl (965 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 965.4/965.4 kB 186.3 MB/s  0:00:00
+Downloading iniconfig-2.1.0-py3-none-any.whl (6.0 kB)
+Downloading kiwisolver-1.4.8-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 239.8 MB/s  0:00:00
+Downloading mako-1.3.10-py3-none-any.whl (78 kB)
+Downloading markdown-3.8.2-py3-none-any.whl (106 kB)
+Downloading MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (23 kB)
+Downloading matplotlib-3.10.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (8.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.6/8.6 MB 246.5 MB/s  0:00:00
+Downloading networkx-3.5-py3-none-any.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 292.6 MB/s  0:00:00
+Downloading numpy-2.3.1-cp312-cp312-manylinux_2_28_x86_64.whl (16.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 243.8 MB/s  0:00:00
+Downloading optuna-4.4.0-py3-none-any.whl (395 kB)
+Downloading packaging-25.0-py3-none-any.whl (66 kB)
+Downloading pandas-2.3.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 235.4 MB/s  0:00:00
+Downloading pillow-11.2.1-cp312-cp312-manylinux_2_28_x86_64.whl (4.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.6/4.6 MB 306.5 MB/s  0:00:00
+Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Downloading protobuf-6.31.1-cp39-abi3-manylinux2014_x86_64.whl (321 kB)
+Downloading pygments-2.19.2-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 236.6 MB/s  0:00:00
+Downloading pyparsing-3.2.3-py3-none-any.whl (111 kB)
+Downloading pytest-8.4.1-py3-none-any.whl (365 kB)
+Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+Downloading pytz-2025.2-py2.py3-none-any.whl (509 kB)
+Downloading PyYAML-6.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (767 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 767.5/767.5 kB 152.1 MB/s  0:00:00
+Downloading scipy-1.16.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (35.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.1/35.1 MB 265.9 MB/s  0:00:00
+Downloading shapely-2.1.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 293.8 MB/s  0:00:00
+Downloading setuptools-80.9.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 245.2 MB/s  0:00:00
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading sqlalchemy-2.0.41-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 227.1 MB/s  0:00:00
+Downloading stable_baselines3-2.6.0-py3-none-any.whl (184 kB)
+Downloading tensorboard-2.19.0-py3-none-any.whl (5.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 284.5 MB/s  0:00:00
+Downloading tensorboard_data_server-0.7.2-py3-none-manylinux_2_31_x86_64.whl (6.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 322.2 MB/s  0:00:00
+Downloading tqdm-4.67.1-py3-none-any.whl (78 kB)
+Downloading typing_extensions-4.14.0-py3-none-any.whl (43 kB)
+Downloading tzdata-2025.2-py2.py3-none-any.whl (347 kB)
+Downloading werkzeug-3.1.3-py3-none-any.whl (224 kB)
+Downloading wheel-0.45.1-py3-none-any.whl (72 kB)
+Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 621.4/621.4 kB 137.6 MB/s  0:00:00
+Installing collected packages: pytz, gmsh, Farama-Notifications, wheel, tzdata, typing_extensions, tqdm, tensorboard-data-server, six, setuptools, PyYAML, pyparsing, Pygments, protobuf, pluggy, pillow, packaging, numpy, networkx, MarkupSafe, Markdown, kiwisolver, iniconfig, grpcio, greenlet, fsspec, fonttools, filelock, cycler, colorlog, cloudpickle, absl-py, Werkzeug, SQLAlchemy, shapely, scipy, python-dateutil, pytest, Mako, gymnasium, contourpy, tensorboard, pandas, matplotlib, alembic, stable_baselines3, optuna
+  Attempting uninstall: typing_extensions
+    Found existing installation: typing_extensions 4.16.0
+    Uninstalling typing_extensions-4.16.0:
+      Successfully uninstalled typing_extensions-4.16.0
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 78.1.0
+    Uninstalling setuptools-78.1.0:
+      Successfully uninstalled setuptools-78.1.0
+  Attempting uninstall: networkx
+    Found existing installation: networkx 3.7
+    Uninstalling networkx-3.7:
+      Successfully uninstalled networkx-3.7
+  Attempting uninstall: MarkupSafe
+    Found existing installation: MarkupSafe 3.0.3
+    Uninstalling MarkupSafe-3.0.3:
+      Successfully uninstalled MarkupSafe-3.0.3
+  Attempting uninstall: fsspec
+    Found existing installation: fsspec 2026.9.0
+    Uninstalling fsspec-2026.9.0:
+      Successfully uninstalled fsspec-2026.9.0
+  Attempting uninstall: filelock
+    Found existing installation: filelock 4.2.4
+    Uninstalling filelock-4.2.4:
+      Successfully uninstalled filelock-4.2.4
+
+Successfully installed Farama-Notifications-0.0.4 Mako-1.3.10 Markdown-3.8.2 MarkupSafe-3.0.2 PyYAML-6.0.2 Pygments-2.19.2 SQLAlchemy-2.0.41 Werkzeug-3.1.3 absl-py-2.3.0 alembic-1.16.2 cloudpickle-3.1.1 colorlog-6.9.0 contourpy-1.3.2 cycler-0.12.1 filelock-3.18.0 fonttools-4.58.4 fsspec-2025.5.1 gmsh-4.15.2 greenlet-3.5.6 grpcio-1.73.1 gymnasium-1.1.1 iniconfig-2.1.0 kiwisolver-1.4.8 matplotlib-3.10.3 networkx-3.5 numpy-2.3.1 optuna-4.4.0 packaging-25.0 pandas-2.3.0 pillow-11.2.1 pluggy-1.6.0 protobuf-6.31.1 pyparsing-3.2.3 pytest-8.4.1 python-dateutil-2.9.0.post0 pytz-2025.2 scipy-1.16.0 setuptools-80.9.0 shapely-2.1.2 six-1.17.0 stable_baselines3-2.6.0 tensorboard-2.19.0 tensorboard-data-server-0.7.2 tqdm-4.67.1 typing_extensions-4.14.0 tzdata-2025.2 wheel-0.45.1

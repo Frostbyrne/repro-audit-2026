@@ -1,0 +1,13 @@
+{
+ "id": "2611.17440",
+ "repo": "SWE-rebench/trajectory-analyzer",
+ "commit": "ee056f18d778ab3f0c664a65db64b292fe7edf5d",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 387.1,
+ "observed": 0.903125,
+ "reported": 0.903,
+ "tolerance": 0.000903,
+ "abs_diff": 0.00012499999999993072,
+ "total_seconds": 387.7
+}

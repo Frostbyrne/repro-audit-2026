@@ -1,0 +1,51 @@
+
+$ python scripts/reproduce_results.py
+{
+  "related_source_programs": {
+    "flash": {
+      "programs": 96,
+      "panel_correct": 83,
+      "joint_correct": 82
+    },
+    "pro": {
+      "programs": 96,
+      "panel_correct": 81,
+      "joint_correct": 79
+    }
+  },
+  "paired_execution": {
+    "panel_error_free": {
+      "assignments": 33,
+      "both_correct": 32,
+      "openings": 66,
+      "I": 2,
+      "C": 64
+    },
+    "panel_has_errors": {
+      "assignments": 11,
+      "both_correct": 1,
+      "openings": 22,
+      "W": 17,
+      "I": 3,
+      "C": 2
+    }
+  },
+  "collection_task_mean_percent": {
+    "false_acceptance": {
+      "program": 3.4722,
+      "online": 31.713
+    },
+    "valid_acceptance": {
+      "program": 77.7778,
+      "online": 98.6111
+    }
+  },
+  "semantic_audit": {
+    "reviewed": 195,
+    "resolved": 192,
+    "agreed": 191,
+    "resolved_disagreements": 1,
+    "indeterminate": 3,
+    "resolved_agreement_percent": 99.4792
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "id": "2611.03806",
+ "repo": "MachineLearningLifeScience/BEND2",
+ "commit": "3ab8ae98109a1f37e1ea5091cff1006eead7ebbf",
+ "stage": "number_mismatch",
+ "run_rc": 0,
+ "run_seconds": 183.1,
+ "observed": 0.154784,
+ "reported": 0.233,
+ "tolerance": 0.009,
+ "abs_diff": 0.07821600000000001,
+ "total_seconds": 222.1
+}

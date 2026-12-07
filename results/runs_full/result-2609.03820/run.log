@@ -1,0 +1,10 @@
+
+$ python scripts/pooled_mcnemar.py --label omp --pair 600:data/predictions/20260716_134540_samples_longvideobench_val_picks_omp_lc_600s_k8.jsonl:data/predictions/20260716_134540_samples_longvideobench_val_i_600s_k8.jsonl
+
+=== pooled McNemar: omp vs baseline ===
+  bin   600: n= 412  base 0.5534  omp 0.6311  delta +0.0777  disc 36/68  p=0.0022   (test file n=412, base n=412)
+
+  POOLED n=412  base 0.5534  omp 0.6311  delta +0.0777
+  pooled discordant base+/test+ = 36/68   exact two-sided p = 0.0022
+  SIGNIFICANT (p<0.05)
+

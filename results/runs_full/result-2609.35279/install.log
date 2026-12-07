@@ -1,0 +1,352 @@
+
+$ pip install -r requirements-artifact.txt
+Collecting numpy (from -r requirements-artifact.txt (line 1))
+  Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting scipy (from -r requirements-artifact.txt (line 2))
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting pandas (from -r requirements-artifact.txt (line 3))
+  Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting matplotlib (from -r requirements-artifact.txt (line 4))
+  Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+Collecting datasets (from -r requirements-artifact.txt (line 5))
+  Downloading datasets-5.2.0-py3-none-any.whl.metadata (24 kB)
+Collecting httpx (from -r requirements-artifact.txt (line 6))
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting google-genai (from -r requirements-artifact.txt (line 7))
+  Downloading google_genai-3.7.0-py3-none-any.whl.metadata (70 kB)
+Collecting mlcroissant (from -r requirements-artifact.txt (line 8))
+  Downloading mlcroissant-1.1.1-py2.py3-none-any.whl.metadata (11 kB)
+Collecting pymc (from -r requirements-artifact.txt (line 9))
+  Downloading pymc-5.28.5-py3-none-any.whl.metadata (17 kB)
+Collecting arviz (from -r requirements-artifact.txt (line 10))
+  Downloading arviz-0.23.4-py3-none-any.whl.metadata (9.1 kB)
+Collecting pyyaml (from -r requirements-artifact.txt (line 11))
+  Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting statsmodels (from -r requirements-artifact.txt (line 12))
+  Downloading statsmodels-0.15.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.6 kB)
+Collecting python-dateutil>=2.9.0 (from pandas->-r requirements-artifact.txt (line 3))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting contourpy>=1.0.1 (from matplotlib->-r requirements-artifact.txt (line 4))
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib->-r requirements-artifact.txt (line 4))
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib->-r requirements-artifact.txt (line 4))
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib->-r requirements-artifact.txt (line 4))
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting packaging>=20.0 (from matplotlib->-r requirements-artifact.txt (line 4))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pillow>=9 (from matplotlib->-r requirements-artifact.txt (line 4))
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pyparsing>=3 (from matplotlib->-r requirements-artifact.txt (line 4))
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting filelock (from datasets->-r requirements-artifact.txt (line 5))
+  Downloading filelock-4.3.3-py3-none-any.whl.metadata (2.3 kB)
+Collecting pyarrow>=24.0.0 (from datasets->-r requirements-artifact.txt (line 5))
+  Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting dill<0.4.2,>=0.3.0 (from datasets->-r requirements-artifact.txt (line 5))
+  Downloading dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+Collecting tqdm>=4.66.3 (from datasets->-r requirements-artifact.txt (line 5))
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting xxhash (from datasets->-r requirements-artifact.txt (line 5))
+  Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+Collecting multiprocess<0.70.20 (from datasets->-r requirements-artifact.txt (line 5))
+  Downloading multiprocess-0.70.19-py311-none-any.whl.metadata (7.5 kB)
+Collecting fsspec<=2026.9.0,>=2023.1.0 (from datasets->-r requirements-artifact.txt (line 5))
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting huggingface-hub<3.0,>=1.31.0 (from datasets->-r requirements-artifact.txt (line 5))
+  Downloading huggingface_hub-2.6.0-py3-none-any.whl.metadata (16 kB)
+Collecting click<9.0.0,>=8.4.2 (from huggingface-hub<3.0,>=1.31.0->datasets->-r requirements-artifact.txt (line 5))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting hf-xet<2.0.0,>=1.8.0 (from huggingface-hub<3.0,>=1.31.0->datasets->-r requirements-artifact.txt (line 5))
+  Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Collecting httpx2<3,>=2.0.0 (from huggingface-hub<3.0,>=1.31.0->datasets->-r requirements-artifact.txt (line 5))
+  Downloading httpx2-2.18.1-py3-none-any.whl.metadata (9.7 kB)
+Collecting typing-extensions>=4.1.0 (from huggingface-hub<3.0,>=1.31.0->datasets->-r requirements-artifact.txt (line 5))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface-hub<3.0,>=1.31.0->datasets->-r requirements-artifact.txt (line 5))
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting httpcore2==2.18.1 (from httpx2<3,>=2.0.0->huggingface-hub<3.0,>=1.31.0->datasets->-r requirements-artifact.txt (line 5))
+  Downloading httpcore2-2.18.1-py3-none-any.whl.metadata (31 kB)
+Collecting idna>=3.18 (from httpx2<3,>=2.0.0->huggingface-hub<3.0,>=1.31.0->datasets->-r requirements-artifact.txt (line 5))
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface-hub<3.0,>=1.31.0->datasets->-r requirements-artifact.txt (line 5))
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.18.1->httpx2<3,>=2.0.0->huggingface-hub<3.0,>=1.31.0->datasets->-r requirements-artifact.txt (line 5))
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting certifi (from httpx->-r requirements-artifact.txt (line 6))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting httpcore==1.* (from httpx->-r requirements-artifact.txt (line 6))
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting google-auth<3.0.0,>=2.56.0 (from google-auth[requests]<3.0.0,>=2.56.0->google-genai->-r requirements-artifact.txt (line 7))
+  Downloading google_auth-2.63.3-py3-none-any.whl.metadata (6.0 kB)
+Collecting pydantic<3.0.0,>=2.12.5 (from google-genai->-r requirements-artifact.txt (line 7))
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting requests<3.0.0,>=2.28.1 (from google-genai->-r requirements-artifact.txt (line 7))
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting tenacity<9.2.0,>=8.2.3 (from google-genai->-r requirements-artifact.txt (line 7))
+  Downloading tenacity-9.1.4-py3-none-any.whl.metadata (1.2 kB)
+Collecting websockets<18.0,>=13.0.0 (from google-genai->-r requirements-artifact.txt (line 7))
+  Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+Collecting distro<2,>=1.7.0 (from google-genai->-r requirements-artifact.txt (line 7))
+  Downloading distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting sniffio (from google-genai->-r requirements-artifact.txt (line 7))
+  Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting pyasn1-modules>=0.2.1 (from google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai->-r requirements-artifact.txt (line 7))
+  Downloading pyasn1_modules-0.4.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting cryptography>=38.0.3 (from google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai->-r requirements-artifact.txt (line 7))
+  Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+Collecting annotated-types>=0.6.0 (from pydantic<3.0.0,>=2.12.5->google-genai->-r requirements-artifact.txt (line 7))
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic<3.0.0,>=2.12.5->google-genai->-r requirements-artifact.txt (line 7))
+  Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic<3.0.0,>=2.12.5->google-genai->-r requirements-artifact.txt (line 7))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting charset_normalizer<4,>=2 (from requests<3.0.0,>=2.28.1->google-genai->-r requirements-artifact.txt (line 7))
+  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting urllib3<3,>=1.26 (from requests<3.0.0,>=2.28.1->google-genai->-r requirements-artifact.txt (line 7))
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting absl-py (from mlcroissant->-r requirements-artifact.txt (line 8))
+  Downloading absl_py-2.5.1-py3-none-any.whl.metadata (3.3 kB)
+Collecting etils>=1.7.0 (from etils[epath]>=1.7.0->mlcroissant->-r requirements-artifact.txt (line 8))
+  Downloading etils-1.15.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting jinja2 (from mlcroissant->-r requirements-artifact.txt (line 8))
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting jsonpath-rw (from mlcroissant->-r requirements-artifact.txt (line 8))
+  Downloading jsonpath-rw-1.4.0.tar.gz (13 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting networkx (from mlcroissant->-r requirements-artifact.txt (line 8))
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting pandas-stubs (from mlcroissant->-r requirements-artifact.txt (line 8))
+  Downloading pandas_stubs-3.1.2.261202-py3-none-any.whl.metadata (10 kB)
+Collecting rdflib (from mlcroissant->-r requirements-artifact.txt (line 8))
+  Downloading rdflib-7.6.0-py3-none-any.whl.metadata (12 kB)
+Collecting cachetools<7,>=4.2.1 (from pymc->-r requirements-artifact.txt (line 9))
+  Downloading cachetools-6.2.6-py3-none-any.whl.metadata (5.6 kB)
+Collecting cloudpickle (from pymc->-r requirements-artifact.txt (line 9))
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting pytensor<2.39,>=2.38.2 (from pymc->-r requirements-artifact.txt (line 9))
+  Downloading pytensor-2.38.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.9 kB)
+Collecting rich>=13.7.1 (from pymc->-r requirements-artifact.txt (line 9))
+  Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Collecting threadpoolctl<4.0.0,>=3.1.0 (from pymc->-r requirements-artifact.txt (line 9))
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Requirement already satisfied: setuptools>=60.0.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from arviz->-r requirements-artifact.txt (line 10)) (79.0.1)
+Collecting xarray>=2023.7.0 (from arviz->-r requirements-artifact.txt (line 10))
+  Downloading xarray-2026.9.0-py3-none-any.whl.metadata (12 kB)
+Collecting h5netcdf>=1.0.2 (from arviz->-r requirements-artifact.txt (line 10))
+  Downloading h5netcdf-1.8.3-py3-none-any.whl.metadata (16 kB)
+Collecting h5py (from arviz->-r requirements-artifact.txt (line 10))
+  Downloading h5py-3.16.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting xarray-einstats>=0.3 (from arviz->-r requirements-artifact.txt (line 10))
+  Downloading xarray_einstats-0.9.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting platformdirs (from arviz->-r requirements-artifact.txt (line 10))
+  Downloading platformdirs-4.14.9-py3-none-any.whl.metadata (5.7 kB)
+Collecting numba<=0.65.1,>=0.58 (from pytensor<2.39,>=2.38.2->pymc->-r requirements-artifact.txt (line 9))
+  Downloading numba-0.65.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.9 kB)
+Collecting etuples (from pytensor<2.39,>=2.38.2->pymc->-r requirements-artifact.txt (line 9))
+  Downloading etuples-0.3.10-py3-none-any.whl.metadata (4.8 kB)
+Collecting logical-unification (from pytensor<2.39,>=2.38.2->pymc->-r requirements-artifact.txt (line 9))
+  Downloading logical_unification-0.4.7-py3-none-any.whl.metadata (15 kB)
+Collecting miniKanren (from pytensor<2.39,>=2.38.2->pymc->-r requirements-artifact.txt (line 9))
+  Downloading minikanren-1.0.5-py3-none-any.whl.metadata (7.6 kB)
+Collecting cons (from pytensor<2.39,>=2.38.2->pymc->-r requirements-artifact.txt (line 9))
+  Downloading cons-0.4.7-py3-none-any.whl.metadata (3.8 kB)
+Collecting llvmlite<0.48,>=0.47.0dev0 (from numba<=0.65.1,>=0.58->pytensor<2.39,>=2.38.2->pymc->-r requirements-artifact.txt (line 9))
+  Downloading llvmlite-0.47.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.0 kB)
+Collecting patsy>=0.5.6 (from statsmodels->-r requirements-artifact.txt (line 12))
+  Downloading patsy-1.0.3-py2.py3-none-any.whl.metadata (3.7 kB)
+Collecting formulaic>=1.1.0 (from statsmodels->-r requirements-artifact.txt (line 12))
+  Downloading formulaic-1.2.2-py3-none-any.whl.metadata (7.0 kB)
+Collecting cffi>=2.0.0 (from cryptography>=38.0.3->google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai->-r requirements-artifact.txt (line 7))
+  Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography>=38.0.3->google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai->-r requirements-artifact.txt (line 7))
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Collecting zipp (from etils[epath]>=1.7.0->mlcroissant->-r requirements-artifact.txt (line 8))
+  Downloading zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+Collecting interface-meta>=1.2.0 (from formulaic>=1.1.0->statsmodels->-r requirements-artifact.txt (line 12))
+  Downloading interface_meta-2.0.1-py3-none-any.whl.metadata (6.4 kB)
+Collecting narwhals>=1.17 (from formulaic>=1.1.0->statsmodels->-r requirements-artifact.txt (line 12))
+  Downloading narwhals-2.30.0-py3-none-any.whl.metadata (15 kB)
+Collecting wrapt>=1.0 (from formulaic>=1.1.0->statsmodels->-r requirements-artifact.txt (line 12))
+  Downloading wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+Collecting pyasn1<0.7.0,>=0.6.1 (from pyasn1-modules>=0.2.1->google-auth<3.0.0,>=2.56.0->google-auth[requests]<3.0.0,>=2.56.0->google-genai->-r requirements-artifact.txt (line 7))
+  Downloading pyasn1-0.6.5-py3-none-any.whl.metadata (8.4 kB)
+Collecting tzdata (from python-dateutil>=2.9.0->pandas->-r requirements-artifact.txt (line 3))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting markdown-it-py>=2.2.0 (from rich>=13.7.1->pymc->-r requirements-artifact.txt (line 9))
+  Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting pygments<3.0.0,>=2.13.0 (from rich>=13.7.1->pymc->-r requirements-artifact.txt (line 9))
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=13.7.1->pymc->-r requirements-artifact.txt (line 9))
+  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Collecting toolz (from logical-unification->pytensor<2.39,>=2.38.2->pymc->-r requirements-artifact.txt (line 9))
+  Downloading toolz-1.2.0-py3-none-any.whl.metadata (5.2 kB)
+Collecting multipledispatch (from logical-unification->pytensor<2.39,>=2.38.2->pymc->-r requirements-artifact.txt (line 9))
+  Downloading multipledispatch-1.0.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->mlcroissant->-r requirements-artifact.txt (line 8))
+  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting ply (from jsonpath-rw->mlcroissant->-r requirements-artifact.txt (line 8))
+  Downloading ply-3.11-py2.py3-none-any.whl.metadata (844 bytes)
+Collecting decorator (from jsonpath-rw->mlcroissant->-r requirements-artifact.txt (line 8))
+  Downloading decorator-5.3.2-py3-none-any.whl.metadata (4.1 kB)
+Collecting six (from jsonpath-rw->mlcroissant->-r requirements-artifact.txt (line 8))
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 97.8 MB/s  0:00:00
+Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 150.9 MB/s  0:00:00
+Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 142.5 MB/s  0:00:00
+Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 139.6 MB/s  0:00:00
+Downloading datasets-5.2.0-py3-none-any.whl (608 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 608.3/608.3 kB 84.4 MB/s  0:00:00
+Downloading dill-0.4.1-py3-none-any.whl (120 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading huggingface_hub-2.6.0-py3-none-any.whl (867 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 867.1/867.1 kB 97.1 MB/s  0:00:00
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 155.6 MB/s  0:00:00
+Downloading httpx2-2.18.1-py3-none-any.whl (99 kB)
+Downloading httpcore2-2.18.1-py3-none-any.whl (87 kB)
+Downloading multiprocess-0.70.19-py311-none-any.whl (144 kB)
+Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+Downloading google_genai-3.7.0-py3-none-any.whl (1.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 124.1 MB/s  0:00:00
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+Downloading google_auth-2.63.3-py3-none-any.whl (275 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 136.7 MB/s  0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Downloading tenacity-9.1.4-py3-none-any.whl (28 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+Downloading mlcroissant-1.1.1-py2.py3-none-any.whl (166 kB)
+Downloading pymc-5.28.5-py3-none-any.whl (562 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 562.9/562.9 kB 58.9 MB/s  0:00:00
+Downloading arviz-0.23.4-py3-none-any.whl (1.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 119.6 MB/s  0:00:00
+Downloading cachetools-6.2.6-py3-none-any.whl (11 kB)
+Downloading pytensor-2.38.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 133.9 MB/s  0:00:00
+Downloading numba-0.65.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.7/3.7 MB 77.2 MB/s  0:00:00
+Downloading llvmlite-0.47.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (56.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 MB 139.5 MB/s  0:00:00
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 96.1 MB/s  0:00:00
+Downloading statsmodels-0.15.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (12.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 140.3 MB/s  0:00:00
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 151.4 MB/s  0:00:00
+Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading etils-1.15.0-py3-none-any.whl (177 kB)
+Downloading filelock-4.3.3-py3-none-any.whl (245 kB)
+Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 109.9 MB/s  0:00:00
+Downloading formulaic-1.2.2-py3-none-any.whl (118 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading h5netcdf-1.8.3-py3-none-any.whl (65 kB)
+Downloading interface_meta-2.0.1-py3-none-any.whl (15 kB)
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 118.2 MB/s  0:00:00
+Downloading narwhals-2.30.0-py3-none-any.whl (510 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading patsy-1.0.3-py2.py3-none-any.whl (233 kB)
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 143.9 MB/s  0:00:00
+Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl (55.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 143.7 MB/s  0:00:00
+Downloading pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+Downloading pyasn1-0.6.5-py3-none-any.whl (84 kB)
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 113.2 MB/s  0:00:00
+Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (240 kB)
+Downloading xarray-2026.9.0-py3-none-any.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 118.3 MB/s  0:00:00
+Downloading xarray_einstats-0.9.1-py3-none-any.whl (39 kB)
+Downloading absl_py-2.5.1-py3-none-any.whl (137 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading cons-0.4.7-py3-none-any.whl (8.6 kB)
+Downloading logical_unification-0.4.7-py3-none-any.whl (13 kB)
+Downloading etuples-0.3.10-py3-none-any.whl (12 kB)
+Downloading h5py-3.16.0-cp311-cp311-manylinux_2_28_x86_64.whl (5.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.0/5.0 MB 147.3 MB/s  0:00:00
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading decorator-5.3.2-py3-none-any.whl (11 kB)
+Downloading minikanren-1.0.5-py3-none-any.whl (24 kB)
+Downloading multipledispatch-1.0.0-py3-none-any.whl (12 kB)
+Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 153.8 MB/s  0:00:00
+Downloading pandas_stubs-3.1.2.261202-py3-none-any.whl (182 kB)
+Downloading platformdirs-4.14.9-py3-none-any.whl (94 kB)
+Downloading ply-3.11-py2.py3-none-any.whl (49 kB)
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+Downloading rdflib-7.6.0-py3-none-any.whl (615 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 615.4/615.4 kB 66.3 MB/s  0:00:00
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+Downloading toolz-1.2.0-py3-none-any.whl (60 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (471 kB)
+Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+Building wheels for collected packages: jsonpath-rw
+  Building wheel for jsonpath-rw (pyproject.toml): started
+  Building wheel for jsonpath-rw (pyproject.toml): finished with status 'done'
+  Created wheel for jsonpath-rw: filename=jsonpath_rw-1.4.0-py3-none-any.whl size=15176 sha256=e84c1a750577311be49018d3b35c6fee404141ac3d4031648390f27bd7996989
+  Stored in directory: /home/runner/.cache/pip/wheels/53/cf/51/a4ea10224b7fdb523e18e2033cadf2a8657517d1f95f3f5413
+Successfully built jsonpath-rw
+Installing collected packages: ply, multipledispatch, zipp, xxhash, wrapt, websockets, urllib3, tzdata, typing-extensions, truststore, tqdm, toolz, threadpoolctl, tenacity, sniffio, six, pyyaml, pyparsing, pygments, pycparser, pyasn1, pyarrow, platformdirs, pillow, packaging, numpy, networkx, narwhals, mdurl, MarkupSafe, llvmlite, kiwisolver, interface-meta, idna, hf-xet, h11, fsspec, fonttools, filelock, etils, distro, dill, decorator, cycler, cloudpickle, click, charset_normalizer, certifi, cachetools, annotated-types, absl-py, typing-inspection, scipy, requests, rdflib, python-dateutil, pydantic-core, pyasn1-modules, patsy, pandas-stubs, numba, multiprocess, markdown-it-py, logical-unification, jsonpath-rw, jinja2, httpcore2, httpcore, h5py, h5netcdf, contourpy, cffi, anyio, rich, pydantic, pandas, matplotlib, httpx2, httpx, cryptography, cons, xarray, mlcroissant, huggingface-hub, google-auth, formulaic, etuples, xarray-einstats, statsmodels, miniKanren, datasets, pytensor, google-genai, arviz, pymc
+
+Successfully installed MarkupSafe-3.0.4 absl-py-2.5.1 annotated-types-0.8.0 anyio-4.16.0 arviz-0.23.4 cachetools-6.2.6 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 cons-0.4.7 contourpy-1.3.3 cryptography-51.0.1 cycler-0.12.1 datasets-5.2.0 decorator-5.3.2 dill-0.4.1 distro-1.9.0 etils-1.15.0 etuples-0.3.10 filelock-4.3.3 fonttools-4.69.1 formulaic-1.2.2 fsspec-2026.9.0 google-auth-2.63.3 google-genai-3.7.0 h11-0.16.0 h5netcdf-1.8.3 h5py-3.16.0 hf-xet-1.8.0 httpcore-1.0.9 httpcore2-2.18.1 httpx-0.29.0 httpx2-2.18.1 huggingface-hub-2.6.0 idna-3.21 interface-meta-2.0.1 jinja2-3.1.6 jsonpath-rw-1.4.0 kiwisolver-1.5.1 llvmlite-0.47.0 logical-unification-0.4.7 markdown-it-py-4.3.0 matplotlib-3.11.2 mdurl-0.1.2 miniKanren-1.0.5 mlcroissant-1.1.1 multipledispatch-1.0.0 multiprocess-0.70.19 narwhals-2.30.0 networkx-3.6.1 numba-0.65.1 numpy-2.4.6 packaging-26.4 pandas-3.1.2 pandas-stubs-3.1.2.261202 patsy-1.0.3 pillow-13.0.0 platformdirs-4.14.9 ply-3.11 pyarrow-26.0.1 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pymc-5.28.5 pyparsing-3.3.3 pytensor-2.38.3 python-dateutil-4.0.0 pyyaml-6.0.4 rdflib-7.6.0 requests-2.34.2 rich-15.0.0 scipy-1.17.1 six-1.17.0 sniffio-1.3.1 statsmodels-0.15.0 tenacity-9.1.4 threadpoolctl-3.8.0 toolz-1.2.0 tqdm-4.70.1 truststore-0.10.5 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0 websockets-17.4 wrapt-2.5.2 xarray-2026.9.0 xarray-einstats-0.9.1 xxhash-4.1.0 zipp-4.1.2
+
+$ pip install -U huggingface_hub
+Requirement already satisfied: huggingface_hub in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (2.6.0)
+Requirement already satisfied: click<9.0.0,>=8.4.2 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from huggingface_hub) (8.5.1)
+Requirement already satisfied: filelock>=3.10.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from huggingface_hub) (4.3.3)
+Requirement already satisfied: fsspec>=2023.5.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from huggingface_hub) (2026.9.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.8.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from huggingface_hub) (1.8.0)
+Requirement already satisfied: httpx2<3,>=2.0.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from huggingface_hub) (2.18.1)
+Requirement already satisfied: packaging>=20.9 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from huggingface_hub) (26.4)
+Requirement already satisfied: pyyaml>=5.1 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from huggingface_hub) (6.0.4)
+Requirement already satisfied: tqdm>=4.42.1 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from huggingface_hub) (4.70.1)
+Requirement already satisfied: typing-extensions>=4.1.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from huggingface_hub) (4.16.0)
+Requirement already satisfied: anyio>=4.10 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from httpx2<3,>=2.0.0->huggingface_hub) (4.16.0)
+Requirement already satisfied: httpcore2==2.18.1 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from httpx2<3,>=2.0.0->huggingface_hub) (2.18.1)
+Requirement already satisfied: idna>=3.18 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from httpx2<3,>=2.0.0->huggingface_hub) (3.21)
+Requirement already satisfied: truststore>=0.10 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from httpx2<3,>=2.0.0->huggingface_hub) (0.10.5)
+Requirement already satisfied: h11>=0.16 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from httpcore2==2.18.1->httpx2<3,>=2.0.0->huggingface_hub) (0.16.0)
+
+$ hf download XINLI1997/DebateLedger --repo-type dataset --local-dir .
+[90mHint: The `hf-cli` skill is not installed. Run `hf skills add -g` to teach your AI agents how to use the `hf` CLI.[0m
+Fetching 300 files:   0%|          | 0/300 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 300 files:   0%|          | 1/300 [00:00<00:44,  6.78it/s]Fetching 300 files:   3%|▎         | 9/300 [00:00<00:08, 34.20it/s]Fetching 300 files:   6%|▌         | 17/300 [00:00<00:06, 45.05it/s]Fetching 300 files:   8%|▊         | 25/300 [00:00<00:05, 50.30it/s]Fetching 300 files:  11%|█         | 33/300 [00:00<00:04, 53.43it/s]Fetching 300 files:  14%|█▎        | 41/300 [00:00<00:04, 56.02it/s]Fetching 300 files:  16%|█▋        | 49/300 [00:00<00:04, 57.73it/s]Fetching 300 files:  19%|█▉        | 57/300 [00:01<00:04, 58.50it/s]Fetching 300 files:  22%|██▏       | 65/300 [00:01<00:03, 58.79it/s]Fetching 300 files:  24%|██▍       | 73/300 [00:01<00:03, 58.70it/s]Fetching 300 files:  27%|██▋       | 81/300 [00:01<00:03, 59.07it/s]Fetching 300 files:  29%|██▉       | 87/300 [00:01<00:03, 58.95it/s]Fetching 300 files:  31%|███▏      | 94/300 [00:01<00:03, 56.64it/s]Fetching 300 files:  33%|███▎      | 100/300 [00:01<00:03, 54.94it/s]Fetching 300 files:  35%|███▌      | 106/300 [00:02<00:03, 49.64it/s]Fetching 300 files:  37%|███▋      | 112/300 [00:02<00:04, 46.05it/s]Fetching 300 files:  40%|███▉      | 119/300 [00:02<00:03, 47.74it/s]Fetching 300 files:  41%|████▏     | 124/300 [00:02<00:03, 45.79it/s]Fetching 300 files:  43%|████▎     | 129/300 [00:02<00:03, 45.94it/s]Fetching 300 files:  45%|████▌     | 135/300 [00:02<00:03, 47.43it/s]Fetching 300 files:  47%|████▋     | 142/300 [00:02<00:03, 51.57it/s]Fetching 300 files:  50%|█████     | 150/300 [00:02<00:02, 57.28it/s]Fetching 300 files:  54%|█████▍    | 163/300 [00:02<00:01, 74.48it/s]Fetching 300 files:  57%|█████▋    | 171/300 [00:03<00:02, 56.21it/s]Fetching 300 files:  59%|█████▉    | 178/300 [00:03<00:02, 40.93it/s]Fetching 300 files:  61%|██████▏   | 184/300 [00:03<00:03, 32.85it/s]Fetching 300 files:  63%|██████▎   | 190/300 [00:03<00:03, 35.31it/s]Fetching 300 files:  65%|██████▌   | 195/300 [00:04<00:02, 37.08it/s]Fetching 300 files:  67%|██████▋   | 201/300 [00:04<00:02, 40.64it/s]Fetching 300 files:  69%|██████▉   | 207/300 [00:04<00:02, 44.13it/s]Fetching 300 files:  71%|███████▏  | 214/300 [00:04<00:01, 47.58it/s]Fetching 300 files:  74%|███████▍  | 222/300 [00:04<00:01, 51.29it/s]Fetching 300 files:  77%|███████▋  | 230/300 [00:04<00:01, 53.67it/s]Fetching 300 files:  79%|███████▉  | 237/300 [00:04<00:01, 53.34it/s]Fetching 300 files:  81%|████████  | 243/300 [00:05<00:01, 38.72it/s]Fetching 300 files:  83%|████████▎ | 248/300 [00:05<00:01, 38.45it/s]Fetching 300 files:  84%|████████▍ | 253/300 [00:05<00:01, 26.23it/s]Fetching 300 files:  86%|████████▌ | 257/300 [00:05<00:01, 27.65it/s]Fetching 300 files:  87%|████████▋ | 261/300 [00:05<00:01, 28.57it/s]Fetching 300 files:  89%|████████▉ | 267/300 [00:05<00:01, 30.27it/s]Fetching 300 files:  91%|█████████ | 272/300 [00:06<00:00, 33.40it/s]Fetching 300 files:  92%|█████████▏| 276/300 [00:06<00:00, 32.06it/s]Fetching 300 files:  93%|█████████▎| 280/300 [00:06<00:00, 32.67it/s]Fetching 300 files:  95%|█████████▌| 286/300 [00:06<00:00, 37.51it/s]Fetching 300 files:  97%|█████████▋| 291/300 [00:06<00:00, 34.93it/s]Fetching 300 files:  98%|█████████▊| 295/300 [00:06<00:00, 32.69it/s]Fetching 300 files: 100%|██████████| 300/300 [00:06<00:00, 35.10it/s]Fetching 300 files: 100%|██████████| 300/300 [00:06<00:00, 43.41it/s]
+[32m✓ Downloaded[0m
+  path: /home/runner/work/repro-audit-2026/repro-audit-2026/target

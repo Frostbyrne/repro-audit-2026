@@ -1,0 +1,143 @@
+
+$ python -m pip install --upgrade pip
+Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (26.3)
+
+$ pip install -r requirements.txt
+Collecting sympy==1.14.0 (from -r requirements.txt (line 3))
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting latex2sympy2==1.9.1 (from -r requirements.txt (line 4))
+  Downloading latex2sympy2-1.9.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting antlr4-python3-runtime==4.7.2 (from -r requirements.txt (line 5))
+  Downloading antlr4-python3-runtime-4.7.2.tar.gz (112 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting regex==2025.9.18 (from -r requirements.txt (line 6))
+  Downloading regex-2025.9.18-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+Collecting word2number==1.1 (from -r requirements.txt (line 7))
+  Downloading word2number-1.1.zip (9.7 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting numpy==2.1.0 (from -r requirements.txt (line 8))
+  Downloading numpy-2.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+Collecting claude-agent-sdk==0.1.58 (from -r requirements.txt (line 12))
+  Downloading claude_agent_sdk-0.1.58-py3-none-manylinux_2_17_x86_64.whl.metadata (13 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy==1.14.0->-r requirements.txt (line 3))
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting anyio>=4.0.0 (from claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting mcp>=0.1.0 (from claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading mcp-2.3.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting idna>=2.8 (from anyio>=4.0.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting typing_extensions>=4.16.0 (from anyio>=4.0.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting httpx2>=2.10.0 (from mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading httpx2-2.18.1-py3-none-any.whl.metadata (9.7 kB)
+Collecting jsonschema>=4.20.0 (from mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting mcp-types==2.3.0 (from mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading mcp_types-2.3.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting opentelemetry-api>=1.28.0 (from mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+Collecting pydantic>=2.12.0 (from mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting pyjwt>=2.10.1 (from pyjwt[crypto]>=2.10.1->mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting python-multipart>=0.0.9 (from mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+Collecting sse-starlette>=3.0.0 (from mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading sse_starlette-3.7.1-py3-none-any.whl.metadata (15 kB)
+Collecting starlette>=0.27 (from mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting typing-inspection>=0.4.1 (from mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting uvicorn>=0.31.1 (from mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting httpcore2==2.18.1 (from httpx2>=2.10.0->mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading httpcore2-2.18.1-py3-none-any.whl.metadata (31 kB)
+Collecting truststore>=0.10 (from httpx2>=2.10.0->mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.18.1->httpx2>=2.10.0->mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting attrs>=22.2.0 (from jsonschema>=4.20.0->mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=4.20.0->mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting referencing>=0.28.4 (from jsonschema>=4.20.0->mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting rpds-py>=0.25.0 (from jsonschema>=4.20.0->mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.12.0->mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic>=2.12.0->mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting cryptography>=3.4.0 (from pyjwt[crypto]>=2.10.1->mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+Collecting cffi>=2.0.0 (from cryptography>=3.4.0->pyjwt[crypto]>=2.10.1->mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography>=3.4.0->pyjwt[crypto]>=2.10.1->mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Collecting click>=7.0 (from uvicorn>=0.31.1->mcp>=0.1.0->claude-agent-sdk==0.1.58->-r requirements.txt (line 12))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 47.3 MB/s  0:00:00
+Downloading latex2sympy2-1.9.1-py3-none-any.whl (89 kB)
+Downloading regex-2025.9.18-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (798 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 799.0/799.0 kB 36.4 MB/s  0:00:00
+Downloading numpy-2.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.3/16.3 MB 98.0 MB/s  0:00:00
+Downloading claude_agent_sdk-0.1.58-py3-none-manylinux_2_17_x86_64.whl (72.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.3/72.3 MB 41.5 MB/s  0:00:01
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 946.6 kB/s  0:00:00
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Downloading mcp-2.3.0-py3-none-any.whl (368 kB)
+Downloading mcp_types-2.3.0-py3-none-any.whl (69 kB)
+Downloading httpx2-2.18.1-py3-none-any.whl (99 kB)
+Downloading httpcore2-2.18.1-py3-none-any.whl (87 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 140.1 MB/s  0:00:00
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 131.7 MB/s  0:00:00
+Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
+Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Downloading rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (375 kB)
+Downloading sse_starlette-3.7.1-py3-none-any.whl (18 kB)
+Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading uvicorn-0.56.0-py3-none-any.whl (88 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+Building wheels for collected packages: antlr4-python3-runtime, word2number
+  Building wheel for antlr4-python3-runtime (pyproject.toml): started
+  Building wheel for antlr4-python3-runtime (pyproject.toml): finished with status 'done'
+  Created wheel for antlr4-python3-runtime: filename=antlr4_python3_runtime-4.7.2-py3-none-any.whl size=140967 sha256=f640ee9c83dd8f62fd583dff0d893ffb72f60689142f4ef89d04c85784e3f261
+  Stored in directory: /home/runner/.cache/pip/wheels/c4/f4/c7/71f768e561b9cc8bce3160d1229728d0d77fd5fd6d4f5d960b
+  Building wheel for word2number (pyproject.toml): started
+  Building wheel for word2number (pyproject.toml): finished with status 'done'
+  Created wheel for word2number: filename=word2number-1.1-py3-none-any.whl size=5659 sha256=afb09e4c11d2e2ab6c0ae4173c1d906dbd7f127c2402889d06dc4c8bf142072c
+  Stored in directory: /home/runner/.cache/pip/wheels/cd/ef/ae/073b491b14d25e2efafcffca9e16b2ee6d114ec5c643ba4f06
+Successfully built antlr4-python3-runtime word2number
+Installing collected packages: word2number, mpmath, antlr4-python3-runtime, typing_extensions, truststore, sympy, rpds-py, regex, python-multipart, pyjwt, pycparser, numpy, idna, h11, click, attrs, annotated-types, uvicorn, typing-inspection, referencing, pydantic-core, opentelemetry-api, latex2sympy2, httpcore2, cffi, anyio, starlette, pydantic, jsonschema-specifications, httpx2, cryptography, sse-starlette, mcp-types, jsonschema, mcp, claude-agent-sdk
+
+Successfully installed annotated-types-0.8.0 antlr4-python3-runtime-4.7.2 anyio-4.16.0 attrs-26.1.0 cffi-2.1.1 claude-agent-sdk-0.1.58 click-8.5.1 cryptography-51.0.1 h11-0.16.0 httpcore2-2.18.1 httpx2-2.18.1 idna-3.21 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 latex2sympy2-1.9.1 mcp-2.3.0 mcp-types-2.3.0 mpmath-1.3.0 numpy-2.1.0 opentelemetry-api-1.46.1 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pyjwt-2.15.1 python-multipart-0.0.34 referencing-0.37.0 regex-2025.9.18 rpds-py-2026.9.1 sse-starlette-3.7.1 starlette-1.10.0 sympy-1.14.0 truststore-0.10.5 typing-inspection-0.4.5 typing_extensions-4.16.0 uvicorn-0.56.0 word2number-1.1

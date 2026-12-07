@@ -1,0 +1,13 @@
+{
+ "id": "2610.13627",
+ "repo": "nat-nischw/AMLworld-Compact",
+ "commit": "e5a9eb528b13761a6a2aa1a8c77975b3ba82d3a1",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 2.0,
+ "observed": 68.0708,
+ "reported": 68.1,
+ "tolerance": 0.0681,
+ "abs_diff": 0.02919999999998879,
+ "total_seconds": 25.7
+}

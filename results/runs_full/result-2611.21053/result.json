@@ -1,0 +1,9 @@
+{
+ "id": "2611.21053",
+ "repo": "eltzanis/SystemOneAgents",
+ "commit": "a4fcca8a26d26972e811caf5e8b659d66443369b",
+ "stage": "install_failed",
+ "install_error_cmd": "apt-get update && apt-get install -y nodejs",
+ "install_rc": 100,
+ "total_seconds": 5.2
+}

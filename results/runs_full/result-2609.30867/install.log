@@ -1,0 +1,24 @@
+
+$ pip install -e .
+Obtaining file:///home/runner/work/repro-audit-2026/repro-audit-2026/target
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Collecting pyyaml>=6 (from argus==0.1.0)
+  Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 110.5 MB/s  0:00:00
+Building wheels for collected packages: argus
+  Building editable for argus (pyproject.toml): started
+  Building editable for argus (pyproject.toml): finished with status 'done'
+  Created wheel for argus: filename=argus-0.1.0-0.editable-py3-none-any.whl size=3495 sha256=11eb9ff217316ca3270089c8c7b04894131b7e0c9841a165962109b7ea889a0f
+  Stored in directory: /tmp/pip-ephem-wheel-cache-w1v2xms3/wheels/da/cf/45/d36e98e7a2768e157c72e97bb9422c1e13c57dc54f6e55bf42
+Successfully built argus
+Installing collected packages: pyyaml, argus
+
+Successfully installed argus-0.1.0 pyyaml-6.0.4

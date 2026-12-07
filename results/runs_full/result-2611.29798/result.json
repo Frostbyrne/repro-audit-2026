@@ -1,0 +1,13 @@
+{
+ "id": "2611.29798",
+ "repo": "ArgoHA/radiogalaxynet-dfine-vs-galdino",
+ "commit": "84e8135b52ec446c123acf7944306fea83fa20aa",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 6.4,
+ "observed": 67.2,
+ "reported": 67.2,
+ "tolerance": 0.06720000000000001,
+ "abs_diff": 0.0,
+ "total_seconds": 397.6
+}

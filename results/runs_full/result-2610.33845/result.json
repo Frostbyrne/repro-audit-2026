@@ -1,0 +1,13 @@
+{
+ "id": "2610.33845",
+ "repo": "MCG-NJU/AutoTavern",
+ "commit": "1c2086a997afde46d68c6c5992cab194ddcfce88",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.1,
+ "observed": 0.91,
+ "reported": 0.91,
+ "tolerance": 0.006,
+ "abs_diff": 0.0,
+ "total_seconds": 1.0
+}

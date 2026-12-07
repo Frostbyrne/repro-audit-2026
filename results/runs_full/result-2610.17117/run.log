@@ -1,0 +1,13 @@
+
+$ python experiments/topology.py grid --model gpt2 && python -c "import json,glob; f=sorted(glob.glob('outputs/multilayer_hodge/gpt2_k8_*.json'))[-1]; [print('L=%d harmonic_fraction_total %.6f' % (x['n_layers'], x['block']['harmonic_fraction_total'])) for x in json.load(open(f))['results']]"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split:   0%|          | 0/3668 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 3668/3668 [00:00<00:00, 597394.75 examples/s]
+Generating validation split:   0%|          | 0/408 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 408/408 [00:00<00:00, 213535.82 examples/s]
+Generating test split:   0%|          | 0/1725 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1725/1725 [00:00<00:00, 509339.98 examples/s]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2259.43it/s]
+wrote outputs/multilayer_hodge/gpt2_k8_20261207_153520.json
+L=1 harmonic_fraction_total 0.000000
+L=2 harmonic_fraction_total 0.036393
+L=4 harmonic_fraction_total 0.105441
+L=8 harmonic_fraction_total 0.078776

@@ -1,0 +1,22 @@
+
+$ cd ma_dynamics && python ablate_sink.py
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 25505.78it/s]
+baseline sink-attn @step16k: 0.3956
+
+          ablate  sink-attn     drop
+    survivor 357     0.3801  +0.0155
+    survivor 130     0.3915  +0.0042
+    survivor 966     0.3909  +0.0047
+   collapser 752     0.3887  +0.0070
+   collapser 550     0.3862  +0.0094
+   collapser 509     0.3913  +0.0044
+   collapser 421     0.3872  +0.0084
+      random 652     0.3950  +0.0006
+      random 523     0.3958  -0.0002
+      random 869     0.3952  +0.0005
+ ALL 3 survivors     0.3162  +0.0795
+   survivors+752     0.2704  +0.1253
+
+read: survivors drop sink-attn, 752 (large but redundant) does not => redundancy (not magnitude) predicts collapse.

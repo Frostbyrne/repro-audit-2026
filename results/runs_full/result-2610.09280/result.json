@@ -1,0 +1,13 @@
+{
+ "id": "2610.09280",
+ "repo": "ferdiex/essim2d3d",
+ "commit": "1521a6a2f4a1b0a1ef29cd5363176b8a79678d96",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 83.7,
+ "observed": 15.0,
+ "reported": 15.7,
+ "tolerance": 4.2,
+ "abs_diff": 0.6999999999999993,
+ "total_seconds": 96.1
+}

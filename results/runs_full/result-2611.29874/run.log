@@ -1,0 +1,5 @@
+
+$ python -m bench.evaluate lightonocr3-1b-ft-r2
+| run | pages | CER dipl | WER dipl | CER dipl s/ caixa | WER dipl s/ caixa | CER texto | WER texto | erros preservados | corrigidos | lidos errado | omitidos | riscado P/R | riscado-xxx P/R | inserção P/R | ilegível P/R | s/página (mediana) | s/página (p90) | tokens in/out | US$/1000 pág. | pág/s em lote (GPU) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| lightonocr3-1b-ft-r2 | 199/199 | 2.13 | 6.24 | 2.06 | 5.88 | 1.70 | 5.62 | 23.6% (n=496) | 59.9% | 15.1% | 1.4% | 41/38 | 68/77 | 69/67 | 41/12 | 2.3 | 2.9 | 1796/745 | — | 1.59 NVIDIA A100-SXM4-40GB |

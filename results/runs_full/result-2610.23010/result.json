@@ -1,0 +1,13 @@
+{
+ "id": "2610.23010",
+ "repo": "PyyWill/good-symbols",
+ "commit": "982f6752f0ef6449d3101875fc7a4e2222c5664e",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 11.9,
+ "observed": 16.0,
+ "reported": 16.0,
+ "tolerance": 1.0,
+ "abs_diff": 0.0,
+ "total_seconds": 19.3
+}

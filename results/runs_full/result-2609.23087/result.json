@@ -1,0 +1,13 @@
+{
+ "id": "2609.23087",
+ "repo": "Optima-CityU/neural-spectral-capacity",
+ "commit": "7f003cbfc650a69b4456d85602357f4d115c3d69",
+ "stage": "number_mismatch",
+ "run_rc": 0,
+ "run_seconds": 522.8,
+ "observed": 0.001175333,
+ "reported": 0.0013,
+ "tolerance": 5.2e-05,
+ "abs_diff": 0.00012466699999999996,
+ "total_seconds": 561.3
+}

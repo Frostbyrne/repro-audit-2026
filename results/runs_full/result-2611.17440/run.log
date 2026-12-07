@@ -1,0 +1,235 @@
+
+$ python3 multilingual_pipeline.py all --output outputs/multilingual --cache .cache/multilingual
+processed shard 1/80: trajectories=111, events=5794
+processed shard 2/80: trajectories=222, events=11736
+processed shard 3/80: trajectories=333, events=18160
+processed shard 4/80: trajectories=444, events=24710
+processed shard 5/80: trajectories=555, events=31200
+processed shard 6/80: trajectories=666, events=33409
+processed shard 7/80: trajectories=777, events=35597
+processed shard 8/80: trajectories=888, events=37884
+processed shard 9/80: trajectories=999, events=40208
+processed shard 10/80: trajectories=1110, events=42462
+processed shard 11/80: trajectories=1221, events=49350
+processed shard 12/80: trajectories=1332, events=56499
+processed shard 13/80: trajectories=1443, events=63843
+processed shard 14/80: trajectories=1554, events=71250
+processed shard 15/80: trajectories=1665, events=78898
+processed shard 16/80: trajectories=1776, events=86884
+processed shard 17/80: trajectories=1887, events=94659
+processed shard 18/80: trajectories=1998, events=102879
+processed shard 19/80: trajectories=2109, events=110647
+processed shard 20/80: trajectories=2220, events=118875
+processed shard 21/80: trajectories=2331, events=124555
+processed shard 22/80: trajectories=2442, events=130570
+processed shard 23/80: trajectories=2553, events=136295
+processed shard 24/80: trajectories=2664, events=141755
+processed shard 25/80: trajectories=2775, events=147503
+processed shard 26/80: trajectories=2886, events=158020
+processed shard 27/80: trajectories=2997, events=168650
+processed shard 28/80: trajectories=3108, events=179123
+processed shard 29/80: trajectories=3219, events=189713
+processed shard 30/80: trajectories=3330, events=200366
+processed shard 31/80: trajectories=3441, events=202237
+processed shard 32/80: trajectories=3552, events=204069
+processed shard 33/80: trajectories=3663, events=205887
+processed shard 34/80: trajectories=3774, events=207766
+processed shard 35/80: trajectories=3885, events=209645
+processed shard 36/80: trajectories=3996, events=211628
+processed shard 37/80: trajectories=4107, events=213664
+processed shard 38/80: trajectories=4218, events=215743
+processed shard 39/80: trajectories=4329, events=217770
+processed shard 40/80: trajectories=4440, events=219859
+processed shard 41/80: trajectories=4551, events=225306
+processed shard 42/80: trajectories=4662, events=230497
+processed shard 43/80: trajectories=4773, events=235671
+processed shard 44/80: trajectories=4884, events=241052
+processed shard 45/80: trajectories=4995, events=246152
+processed shard 46/80: trajectories=5106, events=255296
+processed shard 47/80: trajectories=5217, events=263788
+processed shard 48/80: trajectories=5328, events=272533
+processed shard 49/80: trajectories=5439, events=281417
+processed shard 50/80: trajectories=5550, events=290388
+processed shard 51/80: trajectories=5661, events=310113
+processed shard 52/80: trajectories=5772, events=330390
+processed shard 53/80: trajectories=5883, events=350470
+processed shard 54/80: trajectories=5994, events=370058
+processed shard 55/80: trajectories=6105, events=390623
+processed shard 56/80: trajectories=6216, events=397834
+processed shard 57/80: trajectories=6327, events=404972
+processed shard 58/80: trajectories=6438, events=412324
+processed shard 59/80: trajectories=6549, events=419302
+processed shard 60/80: trajectories=6660, events=426542
+processed shard 61/80: trajectories=6771, events=436037
+processed shard 62/80: trajectories=6882, events=445745
+processed shard 63/80: trajectories=6993, events=455765
+processed shard 64/80: trajectories=7104, events=466196
+processed shard 65/80: trajectories=7215, events=475733
+processed shard 66/80: trajectories=7326, events=483781
+processed shard 67/80: trajectories=7437, events=492116
+processed shard 68/80: trajectories=7548, events=500410
+processed shard 69/80: trajectories=7659, events=508576
+processed shard 70/80: trajectories=7770, events=516788
+processed shard 71/80: trajectories=7881, events=524576
+processed shard 72/80: trajectories=7992, events=532529
+processed shard 73/80: trajectories=8103, events=540795
+processed shard 74/80: trajectories=8214, events=549058
+processed shard 75/80: trajectories=8325, events=557220
+processed shard 76/80: trajectories=8436, events=565616
+processed shard 77/80: trajectories=8547, events=573705
+processed shard 78/80: trajectories=8658, events=581729
+processed shard 79/80: trajectories=8769, events=589753
+processed shard 80/80: trajectories=8880, events=598148
+{
+  "checks": {
+    "classified_events": true,
+    "five_repetitions": true,
+    "languages": true,
+    "no_failures": true,
+    "participants": true,
+    "selected_shards": true,
+    "tasks": true,
+    "trajectories": true
+  },
+  "classified_events": 598148,
+  "dataset": "https://huggingface.co/datasets/ibragim-bad/swe_rebench_07_2026_trajectories",
+  "downloaded_compressed_bytes": 477240743,
+  "languages": {
+    "go": 1680,
+    "java": 1680,
+    "python": 1600,
+    "rust": 2000,
+    "typescript": 1920
+  },
+  "outcomes_accessed": false,
+  "outputs": {
+    "annotated_events.jsonl.gz": {
+      "bytes": 61567046,
+      "sha256": "5a81e3ce1d53f0bb53287318045d45e545a734af6675f847ae62ba1a30a90027"
+    },
+    "rollout_metrics.jsonl.gz": {
+      "bytes": 1294085,
+      "sha256": "06f60e6569f3ce39598aca1f6c2e05529cf983747ecd1e45fc004ddbc94b251b"
+    },
+    "rollout_profiles.csv.gz": {
+      "bytes": 942036,
+      "sha256": "79dac6cbe79243099ebf3d2f1216d3be25aa554623b13b9e00b2049af1366a62"
+    }
+  },
+  "participants": 16,
+  "raw_commands_saved": false,
+  "raw_observations_saved": false,
+  "source_events": 1639761,
+  "tasks": 111,
+  "trajectories": 8880
+}
+{
+  "features": [
+    "normalized_general_action_entropy",
+    "general_action_switch_rate",
+    "action_share__EXPLORE_REPOSITORY",
+    "action_share__SEARCH_CODE",
+    "action_share__READ_FILE",
+    "action_share__CREATE_SOURCE",
+    "action_share__EDIT_SOURCE",
+    "action_share__DELETE_SOURCE",
+    "action_share__INSPECT_DIFF",
+    "action_share__RUN_OTHER_SHELL",
+    "action_share__PACKAGE_OR_BUILD",
+    "action_share__OTHER_TOOL"
+  ],
+  "languages": [
+    "go",
+    "java",
+    "python",
+    "rust",
+    "typescript"
+  ],
+  "leave_one_out": {
+    "maximum_top1": 1.0,
+    "mean_top1": 0.875,
+    "minimum_top1": 0.75,
+    "weakest_language": "python"
+  },
+  "length_or_specific_tool_identity_used": false,
+  "ordered_pairs": {
+    "maximum_top1": 0.9375,
+    "mean_top1": 0.74375,
+    "minimum_top1": 0.4375
+  },
+  "outcomes_accessed": false,
+  "participants": 16,
+  "primary": {
+    "bootstrap_ci95_top1": [
+      0.809375,
+      0.9
+    ],
+    "bootstrap_draws": 2000,
+    "chance_top1": 0.0625,
+    "correct_top1": 289,
+    "correct_top3": 316,
+    "mean_best_nonself_similarity": 0.6343638018052424,
+    "mean_margin": 0.23626598971559498,
+    "mean_rank": 1.15,
+    "mean_self_similarity": 0.8706297915208374,
+    "partition_direction_top1_max": 1.0,
+    "partition_direction_top1_min": 0.5625,
+    "permutation_pvalue_top1": 9.999000099990002e-05,
+    "queries": 320,
+    "top1": 0.903125,
+    "top3": 0.9875
+  },
+  "scenarios": [
+    {
+      "chance_top1": 0.0625,
+      "features": 10,
+      "mean_best_nonself_similarity": 0.6288590186874708,
+      "mean_margin": 0.23413325264532717,
+      "mean_rank": 1.190625,
+      "mean_self_similarity": 0.862992271332798,
+      "participants": 16,
+      "queries": 320,
+      "scenario": "composition10",
+      "top1": 0.875,
+      "top3": 0.984375
+    },
+    {
+      "chance_top1": 0.0625,
+      "features": 2,
+      "mean_best_nonself_similarity": 0.9609643174344379,
+      "mean_margin": -0.10171203499828729,
+      "mean_rank": 2.825,
+      "mean_self_similarity": 0.8592522824361495,
+      "participants": 16,
+      "queries": 320,
+      "scenario": "process2",
+      "top1": 0.3625,
+      "top3": 0.71875
+    },
+    {
+      "chance_top1": 0.07692307692307693,
+      "features": 12,
+      "mean_best_nonself_similarity": 0.6441501435531405,
+      "mean_margin": 0.21566639636031842,
+      "mean_rank": 1.176923076923077,
+      "mean_self_similarity": 0.8598165399134589,
+      "participants": 13,
+      "queries": 260,
+      "scenario": "common_scaffold_full12",
+      "top1": 0.8846153846153846,
+      "top3": 0.9846153846153847
+    }
+  ],
+  "support": {
+    "language_participant_profiles": 960,
+    "rollout_feature_rows": 106560,
+    "task_participant_feature_cells": 21312
+  },
+  "tasks_per_language": {
+    "go": 21,
+    "java": 21,
+    "python": 20,
+    "rust": 25,
+    "typescript": 24
+  }
+}

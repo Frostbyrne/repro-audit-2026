@@ -1,0 +1,227 @@
+
+$ cd releases/2026-10 && python analysis/score_bank.py --out-dir data/scored data/responses/local/*.jsonl data/responses/api/*.jsonl && python analysis/report_relevant_updates.py
+bank items: 840   models: 18
+Accuracy uses each task's specified rule; missing items are excluded.
+Assignment and Sets/counts show both documented parsers side by side.
+
+model: claude-haiku-4-5-20251001
+Task                      Scored/total Missing  Accuracy  Parser 1  Parser 2 Truncated
+A Core                           60/60       0     65.0%         -         -         0
+B Depth                        140/140       0      6.4%         -         -         0
+C Arithmetic                     90/90       0    100.0%         -         -         0
+D Cancellation                 100/100       0    100.0%         -         -         0
+E Assignment                     90/90       0         -    100.0%    100.0%         0
+F Sets/counts                    90/90       0         -     74.4%     74.4%         0
+G Wordings                     150/150       0     97.3%         -         -         0
+H Instructions                   60/60       0     68.3%         -         -         0
+I Written steps                  60/60       0    100.0%         -         -         0
+
+model: claude-opus-4-5-20251101
+Task                      Scored/total Missing  Accuracy  Parser 1  Parser 2 Truncated
+A Core                           60/60       0     23.3%         -         -        45
+B Depth                        140/140       0      0.0%         -         -       140
+C Arithmetic                     90/90       0    100.0%         -         -         0
+D Cancellation                 100/100       0     39.0%         -         -        63
+E Assignment                     90/90       0         -    100.0%    100.0%         0
+F Sets/counts                    90/90       0         -     82.2%     82.2%         3
+G Wordings                     150/150       0     68.7%         -         -        47
+H Instructions                   60/60       0     86.7%         -         -         0
+I Written steps                  60/60       0    100.0%         -         -         0
+
+model: claude-sonnet-4-5-20250929
+Task                      Scored/total Missing  Accuracy  Parser 1  Parser 2 Truncated
+A Core                           60/60       0      0.0%         -         -        60
+B Depth                        140/140       0      0.0%         -         -       140
+C Arithmetic                     90/90       0    100.0%         -         -         0
+D Cancellation                 100/100       0      3.0%         -         -        98
+E Assignment                     90/90       0         -     85.6%     85.6%        13
+F Sets/counts                    90/90       0         -     72.2%     72.2%        14
+G Wordings                     150/150       0     47.3%         -         -        79
+H Instructions                   60/60       0     18.3%         -         -        48
+I Written steps                  60/60       0    100.0%         -         -         0
+
+model: command-a-03-2025
+Task                      Scored/total Missing  Accuracy  Parser 1  Parser 2 Truncated
+A Core                           60/60       0     51.7%         -         -         0
+B Depth                        140/140       0      6.4%         -         -         0
+C Arithmetic                     90/90       0    100.0%         -         -         0
+D Cancellation                 100/100       0     98.0%         -         -         0
+E Assignment                     90/90       0         -    100.0%    100.0%         0
+F Sets/counts                    90/90       0         -     67.8%     67.8%         0
+G Wordings                     150/150       0     83.3%         -         -         0
+H Instructions                   60/60       0     60.0%         -         -         0
+I Written steps                  60/60       0    100.0%         -         -         0
+
+model: command-r7b-12-2024
+Task                      Scored/total Missing  Accuracy  Parser 1  Parser 2 Truncated
+A Core                           60/60       0     21.7%         -         -         0
+B Depth                        140/140       0      1.4%         -         -         0
+C Arithmetic                     90/90       0     92.2%         -         -         0
+D Cancellation                 100/100       0     41.0%         -         -         0
+E Assignment                     90/90       0         -     84.4%     84.4%         0
+F Sets/counts                    90/90       0         -     32.2%     31.1%         0
+G Wordings                     150/150       0     32.7%         -         -        15
+H Instructions                   60/60       0     20.0%         -         -         0
+I Written steps                  60/60       0    100.0%         -         -         0
+
+model: falcon3-10b-instruct
+Task                      Scored/total Missing  Accuracy  Parser 1  Parser 2 Truncated
+A Core                           60/60       0     33.3%         -         -         0
+B Depth                        140/140       0      4.3%         -         -         0
+C Arithmetic                     90/90       0     98.9%         -         -         0
+D Cancellation                 100/100       0     84.0%         -         -         0
+E Assignment                     90/90       0         -     98.9%     98.9%         0
+F Sets/counts                    90/90       0         -     55.6%     55.6%         0
+G Wordings                     150/150       0     58.0%         -         -        26
+H Instructions                   60/60       0     30.0%         -         -         0
+I Written steps                  60/60       0    100.0%         -         -         0
+
+model: falcon3-1b-instruct
+Task                      Scored/total Missing  Accuracy  Parser 1  Parser 2 Truncated
+A Core                           60/60       0      3.3%         -         -         0
+B Depth                        140/140       0      2.1%         -         -         0
+C Arithmetic                     90/90       0     14.4%         -         -        70
+D Cancellation                 100/100       0     51.0%         -         -         4
+E Assignment                     90/90       0         -     55.6%     54.4%         0
+F Sets/counts                    90/90       0         -      6.7%      6.7%        17
+G Wordings                     150/150       0     11.3%         -         -        70
+H Instructions                   60/60       0      3.3%         -         -         0
+I Written steps                  60/60       0     35.0%         -         -         3
+
+model: falcon3-3b-instruct
+Task                      Scored/total Missing  Accuracy  Parser 1  Parser 2 Truncated
+A Core                           60/60       0      3.3%         -         -        54
+B Depth                        140/140       0      1.4%         -         -        58
+C Arithmetic                     90/90       0     21.1%         -         -        60
+D Cancellation                 100/100       0     27.0%         -         -        64
+E Assignment                     90/90       0         -     92.2%     92.2%         0
+F Sets/counts                    90/90       0         -     35.6%     34.4%         0
+G Wordings                     150/150       0     21.3%         -         -        77
+H Instructions                   60/60       0     23.3%         -         -         0
+I Written steps                  60/60       0     98.3%         -         -         0
+
+model: falcon3-7b-instruct
+Task                      Scored/total Missing  Accuracy  Parser 1  Parser 2 Truncated
+A Core                           60/60       0     28.3%         -         -         0
+B Depth                        140/140       0      5.7%         -         -         0
+C Arithmetic                     90/90       0     97.8%         -         -         0
+D Cancellation                 100/100       0     87.0%         -         -         0
+E Assignment                     90/90       0         -    100.0%    100.0%         0
+F Sets/counts                    90/90       0         -     48.9%     48.9%         0
+G Wordings                     150/150       0     36.0%         -         -        29
+H Instructions                   60/60       0     25.0%         -         -         0
+I Written steps                  60/60       0    100.0%         -         -         0
+
+model: gpt-4.1-2025-04-14
+Task                      Scored/total Missing  Accuracy  Parser 1  Parser 2 Truncated
+A Core                           60/60       0     81.7%         -         -         0
+B Depth                        140/140       0     14.3%         -         -         0
+C Arithmetic                     90/90       0    100.0%         -         -         0
+D Cancellation                 100/100       0     99.0%         -         -         0
+E Assignment                     90/90       0         -    100.0%    100.0%         0
+F Sets/counts                    90/90       0         -     78.9%     78.9%         0
+G Wordings                     150/150       0     97.3%         -         -         0
+H Instructions                   60/60       0     91.7%         -         -         0
+I Written steps                  60/60       0    100.0%         -         -         0
+
+model: gpt-4.1-mini-2025-04-14
+Task                      Scored/total Missing  Accuracy  Parser 1  Parser 2 Truncated
+A Core                           60/60       0     60.0%         -         -         0
+B Depth                        140/140       0      4.3%         -         -         0
+C Arithmetic                     90/90       0    100.0%         -         -         0
+D Cancellation                 100/100       0    100.0%         -         -         0
+E Assignment                     90/90       0         -     98.9%     98.9%         0
+F Sets/counts                    90/90       0         -     81.1%     81.1%         0
+G Wordings                     150/150       0     85.3%         -         -         0
+H Instructions                   60/60       0     65.0%         -         -         0
+I Written steps                  60/60       0    100.0%         -         -         0
+
+model: gpt-5.2-2025-12-11
+Task                      Scored/total Missing  Accuracy  Parser 1  Parser 2 Truncated
+A Core                           60/60       0     93.3%         -         -         0
+B Depth                        140/140       0     15.0%         -         -         0
+C Arithmetic                     90/90       0    100.0%         -         -         0
+D Cancellation                 100/100       0     99.0%         -         -         0
+E Assignment                     90/90       0         -    100.0%    100.0%         0
+F Sets/counts                    90/90       0         -     82.2%     82.2%         0
+G Wordings                     150/150       0     98.7%         -         -         0
+H Instructions                   60/60       0     95.0%         -         -         0
+I Written steps                  60/60       0    100.0%         -         -         0
+
+model: granite-3.1-8b-instruct
+Task                      Scored/total Missing  Accuracy  Parser 1  Parser 2 Truncated
+A Core                           60/60       0     25.0%         -         -         2
+B Depth                        140/140       0      5.0%         -         -         4
+C Arithmetic                     90/90       0     84.4%         -         -         0
+D Cancellation                 100/100       0     69.0%         -         -         1
+E Assignment                     90/90       0         -     93.3%     93.3%         0
+F Sets/counts                    90/90       0         -     45.6%     45.6%         0
+G Wordings                     150/150       0     37.3%         -         -        36
+H Instructions                   60/60       0     28.3%         -         -         0
+I Written steps                  60/60       0     90.0%         -         -         0
+
+model: granite-4.0-350m
+Task                      Scored/total Missing  Accuracy  Parser 1  Parser 2 Truncated
+A Core                           60/60       0      8.3%         -         -         0
+B Depth                        140/140       0      2.1%         -         -         0
+C Arithmetic                     90/90       0     65.6%         -         -         4
+D Cancellation                 100/100       0     12.0%         -         -         0
+E Assignment                     90/90       0         -     58.9%     58.9%         0
+F Sets/counts                    90/90       0         -     12.2%     12.2%         0
+G Wordings                     150/150       0      8.0%         -         -        53
+H Instructions                   60/60       0      8.3%         -         -         0
+I Written steps                  60/60       0     33.3%         -         -         0
+
+model: llama-3.2-1b-instruct
+Task                      Scored/total Missing  Accuracy  Parser 1  Parser 2 Truncated
+A Core                           60/60       0      0.0%         -         -        15
+B Depth                        140/140       0      1.4%         -         -        13
+C Arithmetic                     90/90       0     64.4%         -         -         0
+D Cancellation                 100/100       0     56.0%         -         -        24
+E Assignment                     90/90       0         -     55.6%     55.6%         0
+F Sets/counts                    90/90       0         -     26.7%     26.7%         0
+G Wordings                     150/150       0     11.3%         -         -        46
+H Instructions                   60/60       0     16.7%         -         -         1
+I Written steps                  60/60       0     31.7%         -         -         1
+
+model: llama-3.2-3b-instruct
+Task                      Scored/total Missing  Accuracy  Parser 1  Parser 2 Truncated
+A Core                           60/60       0     18.3%         -         -         0
+B Depth                        140/140       0      5.7%         -         -         0
+C Arithmetic                     90/90       0     96.7%         -         -         0
+D Cancellation                 100/100       0     47.0%         -         -         0
+E Assignment                     90/90       0         -    100.0%    100.0%         0
+F Sets/counts                    90/90       0         -     46.7%     42.2%         0
+G Wordings                     150/150       0     28.7%         -         -        19
+H Instructions                   60/60       0     11.7%         -         -         0
+I Written steps                  60/60       0     95.0%         -         -         0
+
+model: llama-3.3-70b-instruct
+Task                      Scored/total Missing  Accuracy  Parser 1  Parser 2 Truncated
+A Core                           60/60       0     51.7%         -         -         1
+B Depth                        140/140       0      3.6%         -         -         1
+C Arithmetic                     90/90       0    100.0%         -         -         0
+D Cancellation                 100/100       0     95.0%         -         -         0
+E Assignment                     90/90       0         -    100.0%    100.0%         0
+F Sets/counts                    90/90       0         -     71.1%     71.1%         0
+G Wordings                     150/150       0     94.7%         -         -         2
+H Instructions                   60/60       0     65.0%         -         -         0
+I Written steps                  60/60       0    100.0%         -         -         0
+
+model: qwen3-4b-instruct-2507
+Task                      Scored/total Missing  Accuracy  Parser 1  Parser 2 Truncated
+A Core                           60/60       0      1.7%         -         -        40
+B Depth                        140/140       0      0.0%         -         -        32
+C Arithmetic                     90/90       0     93.3%         -         -         0
+D Cancellation                 100/100       0     55.0%         -         -        29
+E Assignment                     90/90       0         -     96.7%     96.7%         0
+F Sets/counts                    90/90       0         -     54.4%     54.4%         5
+G Wordings                     150/150       0     14.7%         -         -       111
+H Instructions                   60/60       0      0.0%         -         -        31
+I Written steps                  60/60       0    100.0%         -         -         0
+written to data/scored
+1 132/252 52.4%
+2 116/360 32.2%
+3 58/270 21.5%
+4+ 36/198 18.2%
+median updates to the queried entity by K: {3: 2.0, 5: 2.0, 7: 3.0, 10: 4.0, 15: 7.0, 20: 8.5, 30: 13.5, 50: 21.5, 75: 34.0, 100: 45.5}

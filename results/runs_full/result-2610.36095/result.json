@@ -1,0 +1,13 @@
+{
+ "id": "2610.36095",
+ "repo": "kutomanovhennadii/instruction-capacity",
+ "commit": "c5f56e862c127d3f7b47c65014c0e446a91336ee",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 30.9,
+ "observed": 36.57523530343688,
+ "reported": 36.58,
+ "tolerance": 0.03658,
+ "abs_diff": 0.004764696563121618,
+ "total_seconds": 75.9
+}

@@ -1,0 +1,19 @@
+
+$ . "$HOME/.cargo/env" && cargo run --release -p kt-convert --example verify_lm_e2e -- qwen 512
+    Finished `release` profile [optimized] target(s) in 0.06s
+     Running `target/release/examples/verify_lm_e2e qwen 512`
+building exact-integer decoder from qwen …
+integer forward (seq=512) — single-threaded …
+integer forward (seq=512) — multithread (auto) …
+float reference …
+tritify — LM end-to-end check
+  model       : qwen
+  seq / vocab : 512 / 151936
+  cores       : 4
+  build       : 4867 ms
+  forward_int : single-thread 81329.3 ms   multithread 41119.8 ms   → 1.98x
+  bit-identical (serial == multithread): true
+  argmax      : 509/512 == float  (0.9941)
+  max_abs_err : 2.080e-1
+  repro hash  : 6c139feb57ed595215cf1b1ef72f760d89789a5041efd946de0f550d6f891d4b
+  → threads change speed, never a single output bit. Re-run anywhere: same hash.

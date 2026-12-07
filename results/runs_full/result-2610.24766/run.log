@@ -1,0 +1,36 @@
+
+$ cd benchmark_table && python3 score.py
+benchmark     configuration  recomputed   paper   items  sub-tasks
+GSM8K         echo_mtp1           61.49   61.49    1319          1
+GSM8K         ds_mtp1             61.64   61.64    1319          1
+GSM8K         echo_mtp1.5         63.31   63.31    1319          1
+BBH           echo_mtp1           46.44   46.44    6511         27
+BBH           ds_mtp1             46.91   46.91    6511         27
+BBH           echo_mtp1.5         48.55   48.55    6511         27
+MMLU          echo_mtp1           55.93   55.93   14042         57
+MMLU          ds_mtp1             56.39   56.39   14042         57
+MMLU          echo_mtp1.5         56.93   56.93   14042         57
+MMLU-Pro      echo_mtp1           26.02   26.02   12032         14
+MMLU-Pro      ds_mtp1             26.60   26.60   12032         14
+MMLU-Pro      echo_mtp1.5         27.58   27.58   12032         14
+PIQA          echo_mtp1           77.57   77.57    1725          1
+PIQA          ds_mtp1             77.68   77.68    1725          1
+PIQA          echo_mtp1.5         78.38   78.38    1725          1
+WinoGrande    echo_mtp1           63.85   63.85    1267          1
+WinoGrande    ds_mtp1             62.27   62.27    1267          1
+WinoGrande    echo_mtp1.5         64.40   64.40    1267          1
+
+18 of 18 rule-graded cells match the paper
+
+Scored by execution, not recomputed here:
+  HumanEval+    echo_mtp1     paper  26.22   164 generations in the file
+  HumanEval+    ds_mtp1       paper  23.17   164 generations in the file
+  HumanEval+    echo_mtp1.5   paper  29.27   164 generations in the file
+  LiveCodeBench echo_mtp1     paper   7.00   400 generations in the file
+  LiveCodeBench ds_mtp1       paper   6.00   400 generations in the file
+  LiveCodeBench echo_mtp1.5   paper   7.00   400 generations in the file
+
+  The generated program of every item is in the `output` field. To reproduce
+  these two, run `scoring/code_score.py` (HumanEval+, against the EvalPlus
+  tests) and `scoring/lcb_score.py` (LiveCodeBench) over those outputs; both
+  execute the programs, which is why the numbers are not derived here.

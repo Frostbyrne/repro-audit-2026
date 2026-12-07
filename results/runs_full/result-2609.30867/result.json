@@ -1,0 +1,13 @@
+{
+ "id": "2609.30867",
+ "repo": "yonghongzhang-io/ARGUS",
+ "commit": "419733d25e55cb586fe7c8d57ac151a96715787b",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.8,
+ "observed": 0.182,
+ "reported": 0.182,
+ "tolerance": 0.001,
+ "abs_diff": 0.0,
+ "total_seconds": 8.2
+}

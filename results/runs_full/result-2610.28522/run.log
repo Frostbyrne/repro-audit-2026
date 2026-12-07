@@ -1,0 +1,8 @@
+
+$ python3 generators/regenerate.py triage_order && python3 audits/audit_v3.py triage_order
+family                  seed seconds  items  release 1.1 hash
+triage_order       published    13.3    600  identical       
+ALL CHECKS PASSED
+L  task                rows  grps opt chance  major    pos | bowopt bowqop peropt posdev    len  lines    vocab  dup |  bowst  dom  skel | result
+D  triage_order         600   201   5  0.200  0.003  0.200 |  0.213  0.213  0.188  0.000                           0 |  0.193    6   716 | PASS
+      levels {'1': 200, '2': 200, '3': 200}  state characters min/median/max [907, 2256, 3378]  distinct instructions 1

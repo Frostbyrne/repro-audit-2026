@@ -1,0 +1,12 @@
+
+$ python scripts/evaluate.py --data-root data --datasets csiq --metrics jld --device cpu --workers 4
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+downloading csiq (csiq.tgz) from chaofengc/IQA-PyTorch-Datasets
+csiq           jld        866 pairs in 605 s
+csiq           jld        SRCC 0.971  PLCC 0.974  KRCC 0.849  n 866
+
+SRCC
+dataset      csiq
+metric           
+jld         0.971
+jld (paper) 0.971

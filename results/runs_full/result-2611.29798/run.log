@@ -1,0 +1,6 @@
+
+$ python score.py data/RadioGalaxyNET/annotations/test.json predictions/dfine_s_torch_640_test.json.gz --quiet
+
+            AP    AP50  AP75  APS   APM   APL
+bbox        67.2  73.5  69.0  58.8  69.1  43.9
+keypoints   70.4  72.5  71.3  36.4  96.7  98.5

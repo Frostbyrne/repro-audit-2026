@@ -1,0 +1,91 @@
+
+$ python3 rerun-2026-10/miss_audit/bounds.py
+{
+ "frame": {
+  "official": 305,
+  "frame_233": 233,
+  "frame_223": 223,
+  "frame_194": 194
+ },
+ "seeded_draws_reproduced": {
+  "fn_sample_30": true,
+  "fn_sample_b": true
+ },
+ "outcomes": {
+  "audit_min_of_49": 8,
+  "audit_max_of_49": 41,
+  "audit_at_or_below_2": 0,
+  "closure_full164_on_census_digest": {
+   "granite-code:3b-instruct-q3_K_M": [
+    65,
+    164,
+    true
+   ],
+   "mistral:7b-instruct-q3_K_S": [
+    44,
+    164,
+    true
+   ]
+  },
+  "first_version_without_file_record": [
+   "gemma2:2b-instruct-q3_K_L",
+   "granite-code:3b-instruct-128k-q6_K",
+   "granite3.1-dense:2b-instruct-q4_K_S",
+   "phi3.5:3.8b-mini-instruct-q5_K_S",
+   "llama3.2:3b-instruct-q4_K_S",
+   "llama3.2:3b-instruct-q3_K_L",
+   "deepseek-coder:6.7b-instruct-q4_K_S",
+   "yi-coder:1.5b-chat-q4_K_S"
+  ],
+  "october_digest_differs_from_census": [
+   "gemma3:4b-it-q8_0"
+  ],
+  "gemma_digests": {
+   "census": "b3ec67796e032db2b124e3b57ac83dadeed7cd55d62a673f6cecd9f4e1a611be",
+   "october": "b46dd6d60d63905f8736cfc41f4c1e4acac3268f0b9ec56a13d6193eb05099cb",
+   "october_49": 34,
+   "census_screen_15_original_scorer": 14,
+   "census_screen_15_serial": 15
+  }
+ },
+ "v1_randomization_diagnostic": {
+  "v1_max_file_gb": 3.9,
+  "frame_tags_at_or_below": 123,
+  "p_all_10_at_or_below_given_within_stratum_srs_with_v1_allocation": 0.0028262553177945877,
+  "p_all_10_at_or_below_given_srs_10_of_233": 0.0014040681435345374,
+  "v1_allocation": {
+   "codellama": 0,
+   "deepseek-coder and deepseek-coder-v2": 1,
+   "gemma2 and gemma3": 1,
+   "granite-code and granite3.1-dense": 3,
+   "llama3.2 and llama3.1": 2,
+   "mistral and codestral": 1,
+   "phi3.5 and phi4": 1,
+   "qwen2.5-coder": 0,
+   "starcoder2": 0,
+   "yi-coder and codegemma": 1
+  },
+  "caveat": "size cut-off read off the sample (post hoc); a diagnostic, not a pre-planned test"
+ },
+ "supplementary": {
+  "wilson_upper_0_of_66_pct": 5.5,
+  "wilson_upper_0_of_56_pct": 6.42,
+  "srs_hypergeometric_0_of_66_in_233": 8
+ }
+}
+codellama                                {'N_233': 18, 'n_66': 6, 'n_v1': 0, 'N_223': 18, 'n_56': 6}
+deepseek-coder and deepseek-coder-v2     {'N_233': 12, 'n_66': 7, 'n_v1': 1, 'N_223': 11, 'n_56': 6}
+gemma2 and gemma3                        {'N_233': 22, 'n_66': 7, 'n_v1': 1, 'N_223': 21, 'n_56': 6}
+granite-code and granite3.1-dense        {'N_233': 57, 'n_66': 9, 'n_v1': 3, 'N_223': 54, 'n_56': 6}
+llama3.2 and llama3.1                    {'N_233': 25, 'n_66': 8, 'n_v1': 2, 'N_223': 23, 'n_56': 6}
+mistral and codestral                    {'N_233': 22, 'n_66': 7, 'n_v1': 1, 'N_223': 21, 'n_56': 6}
+phi3.5 and phi4                          {'N_233': 10, 'n_66': 7, 'n_v1': 1, 'N_223': 9, 'n_56': 6}
+qwen2.5-coder                            {'N_233': 24, 'n_66': 6, 'n_v1': 0, 'N_223': 24, 'n_56': 6}
+starcoder2                               {'N_233': 2, 'n_66': 2, 'n_v1': 0, 'N_223': 2, 'n_56': 2}
+yi-coder and codegemma                   {'N_233': 41, 'n_66': 7, 'n_v1': 1, 'N_223': 40, 'n_56': 6}
+1 15/233 (6.4%) {"granite-code and granite3.1-dense": 10, "yi-coder and codegemma": 5} 0.05624 0.045471 15/233 True
+2 17/233 (7.3%) {"gemma2 and gemma3": 3, "granite-code and granite3.1-dense": 10, "yi-coder and codegemma": 4} 0.053598 0.043458 17/233 True
+3 20/223 (9.0%) {"granite-code and granite3.1-dense": 17, "yi-coder and codegemma": 3} 0.054518 0.045677 20/223 True
+4 22/223 (9.9%) {"gemma2 and gemma3": 3, "granite-code and granite3.1-dense": 16, "yi-coder and codegemma": 3} 0.052814 0.044475 22/223 True
+5 30/233 (12.9%) {"gemma2 and gemma3": 3, "granite-code and granite3.1-dense": 16, "yi-coder and codegemma": 3} 0.052814 0.044475 30/233 True
+4b 22/233 (9.4%) {"gemma2 and gemma3": 3, "granite-code and granite3.1-dense": 16, "yi-coder and codegemma": 3} 0.052814 0.044475 None None

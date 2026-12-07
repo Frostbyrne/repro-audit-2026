@@ -1,0 +1,13 @@
+{
+ "id": "2609.24749",
+ "repo": "NEBULIS-Lab/D-JEPA",
+ "commit": "9b59aaa6d908271ca9b66dd3d98ae558404e7f9f",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 1.9,
+ "observed": 0.87109375,
+ "reported": 0.8711,
+ "tolerance": 0.0001,
+ "abs_diff": 6.249999999985434e-06,
+ "total_seconds": 41.5
+}

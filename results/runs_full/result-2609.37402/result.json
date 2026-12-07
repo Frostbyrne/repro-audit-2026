@@ -1,0 +1,13 @@
+{
+ "id": "2609.37402",
+ "repo": "LAMDA-Model-Reuse/SaveRouter",
+ "commit": "250b7ef35a741c598aaf1bb264930d1e0bfd1a61",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 1045.1,
+ "observed": 0.8084081411361694,
+ "reported": 0.8084,
+ "tolerance": 0.001,
+ "abs_diff": 8.141136169426133e-06,
+ "total_seconds": 1100.4
+}

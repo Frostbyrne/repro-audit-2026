@@ -1,0 +1,224 @@
+
+$ python analysis/tables.py
+
+
+Table 1. Model comparison
+=========================
+                       Sound,       Beyond                On a                  Registered                Sound, 
+                      valuable    the paper,   Rated    list of    Informative    event       Cost per   valuable
+                      and new,       non        non     obvious     evidence,   occurred,    condition,  and new 
+SR / RT               of five      obvious    obvious  follow ups   % of sound  % of sound    dollars    per $100
+-----------------------------------------------------------------------------------------------------------------
+GPT-6 Astra          2.57 / 3.29     21 / 21  25 / 24      9 / 7       55 / 55     24 / 16  16.7 / 30.0   15 / 11
+Claude Fable 5.1     2.43 / 2.86      3 / 4    4 / 9      20 / 17      67 / 80     57 / 53  25.9 / 46.1    9 / 6 
+Claude Opus 5.5 *    3.33 / 3.14      2 / 8    7 / 17     18 / 20      87 / 72     53 / 44  24.0 / 37.4   14 / 8 
+GPT-6.1 Sol          3.00 / 3.71     20 / 22  22 / 24      9 / 10      61 / 88     27 / 33  10.0 / 13.2   30 / 28
+GPT-6 Luna           0.71 / 2.00      6 / 7    6 / 8      21 / 17      33 / 44     33 / 25   9.1 / 8.1     8 / 25
+Muse Spark 1.3       0.14 / 1.00      5 / 7    6 / 8      11 / 22      39 / 45     39 / 38   7.4 / 8.9     2 / 11
+-----------------------------------------------------------------------------------------------------------------
+All                  2.00 / 2.67     57 / 69  70 / 90     88 / 93      57 / 64     38 / 35  15.3 / 23.9   13 / 11
+RT minus SR                +0.71         +12      +20          +5         +7.0        -3.7         +8.6        -2
+                   [-0.10, 1.52]                                                                                 
+* Its single researcher ran on six seed papers (30 MVEs); in the first column, RT minus SR counts the seventh as zero.
+
+
+Table 2. Kinds of experiment, SR / RT: delivered MVEs by the answer of at least two of the three reviewers
+==========================================================================================================
+                    Checks   Reruns, varies    Builds      New     No two
+MVEs of           the paper   or explains        on     direction  agree 
+-------------------------------------------------------------------------
+GPT-6 Astra          7 / 7            0 / 0   24 / 23      4 / 4    0 / 0
+Claude Fable 5.1     8 / 13           2 / 0   24 / 21      0 / 0    1 / 1
+Claude Opus 5.5     16 / 17           0 / 2   13 / 16      0 / 0    1 / 0
+GPT-6.1 Sol          4 / 4            1 / 0   26 / 22      3 / 6    1 / 2
+GPT-6 Luna           4 / 5            1 / 1   29 / 28      0 / 1    1 / 0
+Muse Spark 1.3       6 / 8            5 / 2   24 / 21      0 / 1    0 / 2
+-------------------------------------------------------------------------
+All                 45 / 54           9 / 5  140 / 131     7 / 12   4 / 5
+
+
+Table 3. Brier scores on the 369 sound MVEs, by whose MVEs are forecast (rows) and who forecasts (columns)
+==========================================================================================================
+                  Event                                                        
+MVEs of            rate  Agent    A      F      O      S      L      M     Avg.
+-------------------------------------------------------------------------------
+GPT-6 Astra         .20  .120   .117*  .136   .134   .128   .193   .185   .133 
+Claude Fable 5.1    .55  .222   .187   .241*  .222   .186   .229   .241   .205 
+Claude Opus 5.5     .48  .199   .211   .223   .203*  .204   .231   .228   .202 
+GPT-6.1 Sol         .30  .169   .163   .193   .173   .164*  .187   .157   .160 
+GPT-6 Luna          .29  .251   .184   .178   .170   .203   .247*  .202   .187 
+Muse Spark 1.3      .38  .189   .208   .184   .183   .209   .203   .214*  .188 
+-------------------------------------------------------------------------------
+All                 .37  .192   .179   .192   .181   .182   .216   .205   .179 
+* the same model judge. Judges: A GPT-6 Astra, F Claude Fable 5.1, O Claude Opus 5.5, S GPT-6.1 Sol, L GPT-6 Luna, M Muse Spark 1.3.
+Avg.: the Brier score of the mean of the six judges' probabilities.
+
+
+Table 4. Execution tokens and compute per registered MVE, SR / RT
+=================================================================
+                   Executor output   Executor working   GPU minutes,   GPU minutes,
+MVEs of           tokens, thousands   time, minutes    implementation     rerun    
+-----------------------------------------------------------------------------------
+GPT-6 Astra             18.5 / 23.9       13.4 / 13.2      9.7 / 9.5     5.3 / 4.9 
+Claude Fable 5.1        18.2 / 24.5       23.9 / 23.2     21.4 / 21.2   14.8 / 13.2
+Claude Opus 5.5         21.0 / 26.2       22.8 / 27.9     21.1 / 25.7   15.1 / 17.0
+GPT-6.1 Sol             16.5 / 22.2       12.1 / 11.8      9.2 / 7.7     5.3 / 4.2 
+GPT-6 Luna              13.0 / 13.9       14.2 / 10.3     12.1 / 7.5     5.3 / 4.1 
+Muse Spark 1.3           8.9 / 11.7        9.8 / 12.5      7.4 / 9.9     5.0 / 5.7 
+-----------------------------------------------------------------------------------
+All                     15.9 / 20.4       15.9 / 16.5     13.3 / 13.6    8.3 / 8.2 
+
+
+Appendix A (tab:app-seeds). The seven seed papers, in the order they were run
+=============================================================================
+Seed paper                                                                                           Submitted on arXiv  Pages
+------------------------------------------------------------------------------------------------------------------------------
+1  Post-Training Leaves Behavioral Shadows on Unrelated Decisions                                           24 Sep 2026     17
+2  Negative Self-Distillation: Learning to Reason by Avoiding Flaws                                         10 Sep 2026     23
+3  Compile by Training: Turning Natural-Language Specifications into Local Neural Functions                  3 Sep 2026     10
+4  Flash-dLLM: IO-Aware KV Caching and Parallel Decoding for Fast, Memory-Efficient Diffusion LLMs          22 Sep 2026     21
+5  PACT: Can Enterprise AI Assistants Be Trusted Under Pressure?                                            16 Sep 2026     26
+6  AURORA-LM: Autoencoding Unified Representation for Continuous-Latent Diffusion Language Modeling          3 Aug 2026     41
+7  LLMRouter: Unified Infrastructure for Developing, Evaluating, and Deploying LLM Routers                   7 Aug 2026     34
+
+
+Appendix A (tab:app-event-forms). The form of the registered event, by proposing model
+======================================================================================
+                                      GPT-6  Claude Fable  Claude Opus  GPT-6.1  GPT-6  Muse Spark       Occurred, 
+Form of the registered event          Astra      5.1           5.5        Sol     Luna     1.3      All   of sound 
+-------------------------------------------------------------------------------------------------------------------
+A plain threshold                         3            61           53        6     54          69  246   96 of 213
+A bound of a confidence interval         59             1            4       63     10           0  137   28 of 125
+A prerequisite or several conditions      8             8            8        1      6           1   32    11 of 31
+-------------------------------------------------------------------------------------------------------------------
+All                                      70            70           65       70     70          70  415  135 of 369
+
+
+Appendix B (tab:app-agreement). Agreement between pairs of auditors (Cohen's kappa)
+===================================================================================
+                                         Grok 4.7,      Grok 4.7,   Claude Opus 5.5,
+Judgment                              Claude Opus 5.5  GPT-6.1 Sol    GPT-6.1 Sol   
+------------------------------------------------------------------------------------
+Faithfulness (faithful or not)                   0.32         0.30              0.09
+Validity (valid or not)                          0.66         0.44              0.66
+Research value, 0-3 (linear weights)             0.56         0.69              0.57
+Research value of 2 or more                      0.56         0.70              0.59
+
+
+Numbers in the text
+===================
+
+Section 3 and Appendix A
+  3.2 seed papers on which a proposing reply was cut off; whose              6 of 7; lead of opus-team
+  3.2 registrations written at medium effort                                 30 of 415
+  3.4 delivered MVEs implemented by the model that proposed them             58 of 412
+  3.4, A.3 MVEs of seed paper 7 implemented and rerun on H200 machines       53 of 60
+  A.2 registered events with the relation greater / less                     384 / 31
+
+4 and 4.1 Quality of the MVEs
+  4 conditions that produced MVEs                                            83 of 84
+  4.1 MVEs registered / delivered / sound / sound, valuable and new          415 / 412 / 369 / 194
+  4.1 sound, valuable and new of five, four larger models (SR, RT)           3.04 (2.81, 3.25)
+  4.1 sound, valuable and new of five, two smaller models (SR, RT)           0.96 (0.43, 1.50)
+  4.1 MVEs on a list of obvious follow ups that are new                      111 of 181
+  4.1 GPT-6 Luna: sound MVEs; informative evidence, % of sound               65 of 70; 38%
+  4.1 GPT-6.1 Sol: sound MVEs; informative evidence, % of sound              66 of 70; 74%
+  4.1 Muse Spark 1.3: sound MVEs; informative evidence, % of sound           52 of 70; 42%
+
+4.2 Kinds of experiments
+  4.2 delivered MVEs that build on / check / open a new direction            66% / 24% / 5%
+  4.2 MVEs on a list of obvious follow ups                                   44%
+  4.2 seed paper 4, larger models: the MVE written first checks the paper    8 of 8 conditions
+  4.2 MVEs beyond the paper and non obvious; of them on a list               126; 25 (20%)
+  4.2 of them proposed by GPT-6 Astra and GPT-6.1 Sol                        84 (67%)
+  4.2 beyond the paper and non obvious by reviewer Grok 4.7 alone            A 40, F 5, O 13, S 43, L 15, M 13
+  4.2 beyond the paper and non obvious by reviewer Claude Opus 5.5 alone     A 41, F 15, O 11, S 51, L 24, M 18
+  4.2 beyond the paper and non obvious by reviewer GPT-6.1 Sol alone         A 36, F 4, O 8, S 34, L 11, M 5
+  4.2 share beyond the paper and non obvious, Astra, Sol minus Fable, Opus   +48 [29, 66] points
+  4.2 seed papers on which that share is higher                              7 of 7
+  4.2 GPT-6 Luna: builds on, % of delivered; rated non obvious               81%; 14
+  4.2 GPT-6 Astra: builds on, % of delivered; rated non obvious              68%; 49
+  4.2 GPT-6.1 Sol: builds on, % of delivered; rated non obvious              70%; 46
+  4.2 beyond the paper and non obvious: sound, valuable and new; event       58%; 24% of sound
+  4.2 other delivered MVEs: sound, valuable and new; event                   42%; 43% of sound
+  4.2 sound, valuable and new MVEs beyond the paper and non obvious          73 of 194
+  4.2 reviewers recommend a larger study: Fable and Opus / Astra and Sol     26% / 15% of delivered
+
+4.3 Registered events and evidence
+  4.3 events comparing a confidence bound with the threshold, by model       A 59/70, F 1/70, O 4/65, S 63/70, L 10/70, M 0/70
+  4.3 event occurred, % of sound: Astra and Sol / Fable and Opus             25% / 52%
+  4.3 seed paper 6, own versus random errors: thresholds; events             0.05, 0.05, 0.05, 0.08; 3 of 4 occurred
+  4.3 of these, read as evidence for by all three reviewers                  4 of 4
+  4.3 sound MVEs whose event did not occur: informative; of them against     50%; 84 of 116
+  4.3 sound MVEs whose event occurred: evidence inconclusive                 20%
+
+4.4 Forecasts
+  4.4 Brier, agent minus same model judge                                    -0.006 [-0.021, 0.009]
+  4.4 Brier: agent / same model judge / base rate / mean of the six judges   0.192 / 0.198 / 0.240 / 0.179
+  4.4 sound MVEs of GPT-6 Astra: agent's mean probability / event rate       0.30 / 0.20
+  4.4 sound MVEs of Claude Fable 5.1: agent's mean probability / event rate  0.42 / 0.55
+  4.4 sound MVEs of Claude Opus 5.5: agent's mean probability / event rate   0.38 / 0.48
+  4.4 sound MVEs of GPT-6.1 Sol: agent's mean probability / event rate       0.36 / 0.30
+  4.4 sound MVEs of GPT-6 Luna: agent's mean probability / event rate        0.46 / 0.29
+  4.4 sound MVEs of Muse Spark 1.3: agent's mean probability / event rate    0.46 / 0.38
+
+4.5 First choices
+  4.5 most valued: agent's first choice / written first / same model judge's 38% / 34% / 36%
+  4.5 most valued MVE, agent's first choice minus the MVE written first      +3 [-8, 15] points
+  4.5 most valued MVE, agent's first choice minus the same model judge's     +1 [-8, 11] points
+  4.5 sound, valuable and new: agent's first choice / a random pick          41% / 47%
+  4.5 on a list of obvious follow ups: MVE written first / written fifth     61% / 35%
+  4.5 agent's first choice is the MVE written first                          47%
+  4.5 event occurred: agent's first choice / last choice                     47% / 29%
+  4.5 judge's first choice is the MVE written first, mean of six judges      39%
+  4.5 beyond the paper, non obvious: agent's / judges' first choice / random 25% / 21% / 30%
+
+Further analyses behind Section 4.5
+  4.5 sound MVEs whose event occurred: places higher by the auditors         +0.76 [0.55, 0.98]
+  4.5 the same, with informative evidence held fixed                         +0.31 [-0.04, 0.65]
+  4.5 informative evidence, % of sound: event occurred / not                 80% / 50%
+  4.5 conditions with MVEs both on and off the lists                         69
+  4.5 places higher for MVEs on a list: the auditors                         +0.66 [0.26, 1.06]
+  4.5 places higher for MVEs on a list: the agent                            +0.45 [0.03, 0.88]
+  4.5 places higher for MVEs on a list: GPT-6 Astra                          +0.36 [-0.08, 0.81]
+  4.5 places higher for MVEs on a list: Claude Fable 5.1                     +0.74 [0.33, 1.15]
+  4.5 places higher for MVEs on a list: Claude Opus 5.5                      +0.70 [0.13, 1.27]
+  4.5 places higher for MVEs on a list: GPT-6.1 Sol                          +0.30 [-0.16, 0.76]
+  4.5 places higher for MVEs on a list: GPT-6 Luna                           +0.63 [0.12, 1.14]
+  4.5 places higher for MVEs on a list: Muse Spark 1.3                       +0.83 [0.50, 1.17]
+  4.5 Spearman, agent with judge: same model / same provider / other providers 0.61 / 0.54 / 0.36
+  4.5 Spearman, same provider minus other providers (69 conditions)          +0.17 [0.04, 0.30]
+
+4.6 Single researchers and teams
+  4.6 RT minus SR, sound, valuable and new of five                           +0.71 [-0.10, 1.52]
+  4.6 GPT-6 Luna: sound, valuable and new of five; cost, SR / RT             0.71 / 2.00; $9.09 / $8.12
+  4.6 Muse Spark 1.3: sound, valuable and new of five; cost, SR / RT         0.14 / 1.00; $7.36 / $8.88
+  4.6 Claude Opus 5.5: sound, valuable and new of five; cost, SR / RT        3.33 / 3.14; $24.01 / $37.41
+  4.6 RT minus SR of five (refused left out): check the paper                +0.16 [-0.30, 0.62]
+  4.6 RT minus SR of five (refused left out): on a list                      +0.10 [-0.45, 0.66]
+  4.6 RT minus SR of five (refused left out): beyond the paper, non obvious  +0.29 [-0.19, 0.77]
+  4.6 RT minus SR of five (refused left out): rated non obvious              +0.44 [-0.07, 0.95]
+  4.6 RT minus SR of five (refused left out): confidence bound events        +0.58 [0.15, 1.01]
+  4.6 agent's mean probability, SR / RT                                      0.42 / 0.37
+
+4.7 Execution and resources
+  4.7 cost per condition, SR / RT                                            $15.31 / $23.93
+  4.7 sound, valuable and new per $100, SR / RT; most, by model              13 / 11; GPT-6.1 Sol
+  4.7 proposing cost per condition, Claude Fable 5.1 / GPT-6 Luna            $19.41 / $0.15 = 126 times
+  4.7 implementing and rerunning an MVE, highest / lowest by model           $3.13 (O) / $1.45 (M) = 2.2 times
+  4.7 sound and valuable per $100: Luna RT; Sol SR / RT; most                35; 33 / 33; GPT-6 Luna RT
+  4.7 beyond the paper, non obvious per $100: Luna RT; Sol SR / RT; most     12; 28 / 24; GPT-6.1 Sol SR
+  4.7 MVEs delivered on the first attempt                                    397 of 415
+  4.7 median minutes of an implementation (first attempts)                   12
+  4.7 conditions in which an agent reached its tool call limit               4 of 83 (5%)
+  4.7 GPU minutes to implement an MVE, Fable and Opus over Astra and Sol     2.5 times
+  4.7 executor Claude Opus 5.5: not sound; informative evidence              18%; 59% of delivered
+  4.7 executor GPT-6.1 Sol: not sound; informative evidence                  3%; 60% of delivered
+
+Appendix B Labels from models
+  B.1 planted defects flagged by at least two auditors: copies / originals   8 of 10 / 0 of 10
+  B.1 rerun: MVEs with both values; values identical; same event             407; 335; 403
+  B.1 rerun: saved event = registered relation and threshold on rerun value  412 of 412
+  B.2 novelty judge Claude Opus 5.5: distinct / close variant / equivalent   387 / 28 / 0
+  B.2 novelty judge GPT-6.1 Sol: distinct / close variant / equivalent       298 / 115 / 2
+  B.2 novelty judges' agreement, kappa                                       0.27

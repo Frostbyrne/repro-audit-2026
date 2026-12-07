@@ -1,0 +1,13 @@
+{
+ "id": "2611.31619",
+ "repo": "therealram18/vernier",
+ "commit": "4d4e583425f30edfa28804e6b4e45ffa6ff94f4a",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 1.1,
+ "observed": 6.801,
+ "reported": 6.8,
+ "tolerance": 0.0068,
+ "abs_diff": 0.001000000000000334,
+ "total_seconds": 13.2
+}

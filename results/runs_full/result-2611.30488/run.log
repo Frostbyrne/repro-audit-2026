@@ -1,0 +1,5 @@
+
+$ python reproduce.py analysis --only leakage_deneb && python -c "import json; print('DENEB_polaris_all', json.load(open('runs/metrics/leakage_deneb.json'))['benchmarks']['polaris_test']['all']['released-pairclean']['mean'])"
+started leakage_deneb: leakage_seeds.py deneb nebula_train 12 13 14
+ok      leakage_deneb  runs/metrics/leakage_deneb.json  largest difference 0
+DENEB_polaris_all 0.5469532608395914

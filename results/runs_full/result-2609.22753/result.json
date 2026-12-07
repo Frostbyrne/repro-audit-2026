@@ -1,0 +1,13 @@
+{
+ "id": "2609.22753",
+ "repo": "OniReimu/Edge-Computing-JEV",
+ "commit": "61ae2d416fd13dcba241d43de3ca626a8374e425",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 83.7,
+ "observed": 22.7,
+ "reported": 22.7,
+ "tolerance": 0.05,
+ "abs_diff": 0.0,
+ "total_seconds": 220.0
+}

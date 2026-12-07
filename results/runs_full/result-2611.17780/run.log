@@ -1,0 +1,4 @@
+
+$ LUTHOR_FRESH_DBS=fresh_ds/databases python experiments/plain_api/score_fresh_q.py --run experiments/plain_api/artifacts/fresh_question_only --out /tmp/result_fresh_q.json
+{"ex": {"A0": 95.59, "S1": 63.88, "Q": 95.15}, "ex_kept": {"A0": 97.06, "S1": 96.08}, "cost_per_q": {"A0": 0.01087, "Q": 0.00725}, "saving_Q_vs_A0": {"point": 0.3327, "ci95": [0.2649, 0.3912]}, "missing": 0, "dollars_total": 2.4677}
+Q-A0 {'delta': np.float64(-0.4405286343612335), 'p': 1.0, 'ci': (np.float64(-3.700000000010606), np.float64(3.4399999999886077))}

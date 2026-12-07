@@ -1,0 +1,4 @@
+
+$ python -c "from sharpening_tax.metrics import Pair; from sharpening_tax.outcomes import load_table; cells = load_table('data/outcomes_42cells.csv.gz'); tax = Pair(cells['webshop', 'gemma-4-31B', 'base'], cells['webshop', 'gemma-4-31B', 'rl']).tax([128]); print('TAX_S=%.6f' % tax[128]['tax_S']); print('TAX_A=%.6f' % tax[128]['tax_A'])"
+TAX_S=0.036429
+TAX_A=4.486123

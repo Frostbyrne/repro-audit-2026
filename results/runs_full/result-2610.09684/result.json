@@ -1,0 +1,13 @@
+{
+ "id": "2610.09684",
+ "repo": "WangXinglin/PersonTTS",
+ "commit": "39cbc6ecc411a8a3389841705dfa97adb35e9f74",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 832.9,
+ "observed": 0.09355,
+ "reported": 0.0935,
+ "tolerance": 0.0001,
+ "abs_diff": 4.999999999999449e-05,
+ "total_seconds": 856.7
+}

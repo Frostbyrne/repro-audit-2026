@@ -1,0 +1,152 @@
+
+$ pip install -r requirements.txt
+Collecting numpy==1.26.4 (from -r requirements.txt (line 4))
+  Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting scipy==1.15.3 (from -r requirements.txt (line 5))
+  Downloading scipy-1.15.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting matplotlib==3.8.4 (from -r requirements.txt (line 6))
+  Downloading matplotlib-3.8.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.8 kB)
+Collecting pyarrow==25.0.1 (from -r requirements.txt (line 7))
+  Downloading pyarrow-25.0.1-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting pillow==12.3.0 (from -r requirements.txt (line 8))
+  Downloading pillow-12.3.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting contourpy>=1.0.1 (from matplotlib==3.8.4->-r requirements.txt (line 6))
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib==3.8.4->-r requirements.txt (line 6))
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib==3.8.4->-r requirements.txt (line 6))
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib==3.8.4->-r requirements.txt (line 6))
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting packaging>=20.0 (from matplotlib==3.8.4->-r requirements.txt (line 6))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pyparsing>=2.3.1 (from matplotlib==3.8.4->-r requirements.txt (line 6))
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting python-dateutil>=2.7 (from matplotlib==3.8.4->-r requirements.txt (line 6))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting tzdata (from python-dateutil>=2.7->matplotlib==3.8.4->-r requirements.txt (line 6))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 85.9 MB/s  0:00:00
+Downloading scipy-1.15.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 37.7/37.7 MB 75.5 MB/s  0:00:00
+Downloading matplotlib-3.8.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (11.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 120.5 MB/s  0:00:00
+Downloading pyarrow-25.0.1-cp311-cp311-manylinux_2_28_x86_64.whl (50.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.1/50.1 MB 57.6 MB/s  0:00:00
+Downloading pillow-12.3.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 118.1 MB/s  0:00:00
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 134.7 MB/s  0:00:00
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 62.3 MB/s  0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: tzdata, pyparsing, pyarrow, pillow, packaging, numpy, kiwisolver, fonttools, cycler, scipy, python-dateutil, contourpy, matplotlib
+
+Successfully installed contourpy-1.3.3 cycler-0.12.1 fonttools-4.69.1 kiwisolver-1.5.1 matplotlib-3.8.4 numpy-1.26.4 packaging-26.4 pillow-12.3.0 pyarrow-25.0.1 pyparsing-3.3.3 python-dateutil-4.0.0 scipy-1.15.3 tzdata-2026.6
+
+$ pip install -U huggingface_hub
+Collecting huggingface_hub
+  Downloading huggingface_hub-2.6.0-py3-none-any.whl.metadata (16 kB)
+Collecting click<9.0.0,>=8.4.2 (from huggingface_hub)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting filelock>=3.10.0 (from huggingface_hub)
+  Downloading filelock-4.3.3-py3-none-any.whl.metadata (2.3 kB)
+Collecting fsspec>=2023.5.0 (from huggingface_hub)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting hf-xet<2.0.0,>=1.8.0 (from huggingface_hub)
+  Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Collecting httpx2<3,>=2.0.0 (from huggingface_hub)
+  Downloading httpx2-2.18.1-py3-none-any.whl.metadata (9.7 kB)
+Requirement already satisfied: packaging>=20.9 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from huggingface_hub) (26.4)
+Collecting pyyaml>=5.1 (from huggingface_hub)
+  Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting tqdm>=4.42.1 (from huggingface_hub)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting typing-extensions>=4.1.0 (from huggingface_hub)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting httpcore2==2.18.1 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading httpcore2-2.18.1-py3-none-any.whl.metadata (31 kB)
+Collecting idna>=3.18 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.18.1->httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Downloading huggingface_hub-2.6.0-py3-none-any.whl (867 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 867.1/867.1 kB 88.2 MB/s  0:00:00
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 130.7 MB/s  0:00:00
+Downloading httpx2-2.18.1-py3-none-any.whl (99 kB)
+Downloading httpcore2-2.18.1-py3-none-any.whl (87 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading filelock-4.3.3-py3-none-any.whl (245 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 98.1 MB/s  0:00:00
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Installing collected packages: typing-extensions, truststore, tqdm, pyyaml, idna, hf-xet, h11, fsspec, filelock, click, httpcore2, anyio, httpx2, huggingface_hub
+
+Successfully installed anyio-4.16.0 click-8.5.1 filelock-4.3.3 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.0 httpcore2-2.18.1 httpx2-2.18.1 huggingface_hub-2.6.0 idna-3.21 pyyaml-6.0.4 tqdm-4.70.1 truststore-0.10.5 typing-extensions-4.16.0
+
+$ hf download hutmorning/ic-dataset-audit per_sample_scores.tar --repo-type dataset --local-dir .
+[90mHint: The `hf-cli` skill is not installed. Run `hf skills add -g` to teach your AI agents how to use the `hf` CLI.[0m
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[32m✓ Downloaded[0m
+  path: /home/runner/work/repro-audit-2026/repro-audit-2026/target/per_sample_scores.tar
+
+$ tar -xf per_sample_scores.tar
+
+$ python setup_data.py
+  reading the score column of https://huggingface.co/datasets/yuwd/Composite/resolve/d6c63cbe948daa123550d8b6a206c323c5cdde3f/data/test-00000-of-00001.parquet
+composite                     11,982 rows  ok
+  reading https://raw.githubusercontent.com/hjkim811/EXPERT/7fbfb00ae8d6cb214ab55c067880ce7acf730efe/annotations/crowdflower_flickr8k.json
+flickr8k_cf                   47,830 rows  ok
+  reading https://raw.githubusercontent.com/hjkim811/EXPERT/7fbfb00ae8d6cb214ab55c067880ce7acf730efe/annotations/flickr8k.json
+flickr8k_expert               16,992 rows  ok
+foil_1ref                    198,960 rows  ok
+foil_4ref                    198,960 rows  ok
+  reading the score column of https://huggingface.co/datasets/Ka2ukiMatsuda/Nebula/resolve/a4c99b14818d834bca2b9a8b1fa3741deda94b47/data/test-00000-of-00002.parquet
+  reading the score column of https://huggingface.co/datasets/Ka2ukiMatsuda/Nebula/resolve/a4c99b14818d834bca2b9a8b1fa3741deda94b47/data/test-00001-of-00002.parquet
+nebula_test                    3,298 rows  ok
+  reading the score column of https://huggingface.co/datasets/Ka2ukiMatsuda/Nebula/resolve/a4c99b14818d834bca2b9a8b1fa3741deda94b47/data/train-00000-of-00010.parquet
+  reading the score column of https://huggingface.co/datasets/Ka2ukiMatsuda/Nebula/resolve/a4c99b14818d834bca2b9a8b1fa3741deda94b47/data/train-00001-of-00010.parquet
+  reading the score column of https://huggingface.co/datasets/Ka2ukiMatsuda/Nebula/resolve/a4c99b14818d834bca2b9a8b1fa3741deda94b47/data/train-00002-of-00010.parquet
+  reading the score column of https://huggingface.co/datasets/Ka2ukiMatsuda/Nebula/resolve/a4c99b14818d834bca2b9a8b1fa3741deda94b47/data/train-00003-of-00010.parquet
+  reading the score column of https://huggingface.co/datasets/Ka2ukiMatsuda/Nebula/resolve/a4c99b14818d834bca2b9a8b1fa3741deda94b47/data/train-00004-of-00010.parquet
+  reading the score column of https://huggingface.co/datasets/Ka2ukiMatsuda/Nebula/resolve/a4c99b14818d834bca2b9a8b1fa3741deda94b47/data/train-00005-of-00010.parquet
+  reading the score column of https://huggingface.co/datasets/Ka2ukiMatsuda/Nebula/resolve/a4c99b14818d834bca2b9a8b1fa3741deda94b47/data/train-00006-of-00010.parquet
+  reading the score column of https://huggingface.co/datasets/Ka2ukiMatsuda/Nebula/resolve/a4c99b14818d834bca2b9a8b1fa3741deda94b47/data/train-00007-of-00010.parquet
+  reading the score column of https://huggingface.co/datasets/Ka2ukiMatsuda/Nebula/resolve/a4c99b14818d834bca2b9a8b1fa3741deda94b47/data/train-00008-of-00010.parquet
+  reading the score column of https://huggingface.co/datasets/Ka2ukiMatsuda/Nebula/resolve/a4c99b14818d834bca2b9a8b1fa3741deda94b47/data/train-00009-of-00010.parquet
+nebula_train                  26,382 rows  ok
+  reading the score column of https://huggingface.co/datasets/Ka2ukiMatsuda/Nebula/resolve/a4c99b14818d834bca2b9a8b1fa3741deda94b47/data/valid-00000-of-00002.parquet
+  reading the score column of https://huggingface.co/datasets/Ka2ukiMatsuda/Nebula/resolve/a4c99b14818d834bca2b9a8b1fa3741deda94b47/data/valid-00001-of-00002.parquet
+nebula_valid                   3,298 rows  ok
+pascal50s                     40,000 rows  ok
+  reading https://huggingface.co/datasets/yuwd/Polaris/resolve/e527aa82a79f08cd97792baf624853b80aecc81f/polaris_test.csv
+polaris_test                  26,122 rows  ok
+  reading https://huggingface.co/datasets/yuwd/Polaris/resolve/e527aa82a79f08cd97792baf624853b80aecc81f/polaris_train.csv
+polaris_train                 78,630 rows  ok
+  reading https://huggingface.co/datasets/yuwd/Polaris/resolve/e527aa82a79f08cd97792baf624853b80aecc81f/polaris_val.csv
+polaris_val                   26,268 rows  ok
+  reading https://huggingface.co/datasets/hiranohachiman/Spica/resolve/c382725/spica_test.csv
+spica_test                    15,238 rows  ok
+  reading https://huggingface.co/datasets/hiranohachiman/Spica/resolve/c382725/spica_train.csv
+spica_train                  160,576 rows  ok
+spica_train_noref            148,810 rows  ok
+  reading https://huggingface.co/datasets/hiranohachiman/Spica/resolve/c382725/spica_val.csv
+spica_val                      8,773 rows  ok
+row files written to /home/runner/work/repro-audit-2026/repro-audit-2026/target/feature_cache_v2

@@ -1,0 +1,4 @@
+
+$ python evaluate_ruler.py --rescore-reference --all --output-dir outputs/ruler-reference && python -c "import csv; r=[x for x in csv.DictReader(open('outputs/ruler-reference/ruler_results.csv')) if x['architecture']=='gdn' and x['initialization']=='dami'][0]; print('GDN_DAMI_AVG=%.4f' % float(r['Avg.']))"
+Saved 15 rows; 165/165 cells match the original paper results.
+GDN_DAMI_AVG=44.3636

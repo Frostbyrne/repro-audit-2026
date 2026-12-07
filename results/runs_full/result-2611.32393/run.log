@@ -1,0 +1,48 @@
+
+$ python paper1_v4/experiments/run_paper1_v4_suite.py
+================================================================================
+FNS REVISED EMPIRICAL & ABLATION SUITE (PEER-REVIEW HARDENED)
+================================================================================
+
+[Exp 1] Fully Procedural Boolean Gates (0B Readout) + Converged-Baseline 10-Fold 2D Manifolds...
+  Gate OR  : 10/10 verified@128 | median=3.0 gens (IQR=1.0)
+  Gate AND : 8/10 verified@128 | median=13.0 gens (IQR=11.8)
+  Gate NAND: 10/10 verified@128 | median=10.5 gens (IQR=24.0)
+  Gate NOR : 10/10 verified@128 | median=2.0 gens (IQR=1.8)
+  XOR (72B, 0B readout, continuous sigmoid): Acc=100.0%, min_margin=0.355, probs=[np.float64(0.02), np.float64(0.926), np.float64(0.932), np.float64(0.145)]
+  Two-Moons   : FNS-Grid=99.80%, FNS-Sp-INT8=99.00% (93B), Lin-INT8=87.40%, SeedRFF-INT8=99.90%, MLP-FP32=99.90%
+  Two-Spirals : FNS-Grid=96.00%, FNS-Sp-INT8=58.50% (93B), Lin-INT8=66.00%, SeedRFF-INT8=99.50%, MLP-FP32=99.50%
+  Exp 1 done in 20.3s
+
+[Exp 2] Generator Ablation (Multi-Scale Rank/Continuity + 48B Continuous Domain-Drift Tracking)...
+  [mandelbrot_boundary ] z=10^6: rank16=9.99, rho=0.842 | 1%-step retention=89.15% | Drift Track=87.07% +/- 2.46%
+  [prng_sha256         ] z=10^6: rank16=12.58, rho=0.019 | 1%-step retention=50.60% | Drift Track=89.88% +/- 3.00%
+  [fourier_smooth      ] z=10^6: rank16=2.26, rho=1.000 | 1%-step retention=29.25% | Drift Track=53.54% +/- 0.20%
+  [lattice_value       ] z=10^6: rank16=2.25, rho=1.000 | 1%-step retention=47.35% | Drift Track=66.51% +/- 5.41%
+  Exp 2 done in 8.6s
+
+[Exp 3] Four Geometric Apertures Ablation (Coprime 3x3 RoT, H=256, 10-Fold Stratified CV)...
+  UCI Ionosphere      : cartes=91.17% (r=22.8, p=1.000) | rule_o=90.87% (r=25.3, p=1.000) | vogel_=91.71% (r=23.2, p=0.959) | harmon=90.02% (r=27.5, p=0.344)
+  UCI Optical Digits  : cartes=97.38% (r=36.2, p=1.000) | rule_o=97.16% (r=43.5, p=0.645) | vogel_=96.33% (r=37.2, p=0.062) | harmon=97.22% (r=45.4, p=0.641)
+  UCI PenDigits       : cartes=96.65% (r=13.0, p=1.000) | rule_o=98.20% (r=13.5, p=0.012) | vogel_=97.15% (r=13.0, p=0.527) | harmon=97.90% (r=14.4, p=0.023)
+  Statlog Satimage    : cartes=86.35% (r=24.3, p=1.000) | rule_o=86.65% (r=27.5, p=0.699) | vogel_=85.45% (r=24.3, p=0.477) | harmon=87.25% (r=28.8, p=0.180)
+  Exp 3 done in 1.5s
+
+[Exp 4] Real-World Zero-Scaler 10-Fold CV, Fair Baselines & Unified 10-Fold Pareto...
+  UCI Ionosphere     (d=34, C= 2): FNS-INT8=90.30% (285B) | Lin-INT8=86.32% (39B) | SeedRFF=88.87% | HashELM=88.89% | MLP-FP32=92.30% (36868B) | boot=4.09ms, b1=5.2us (MLP=5.4us)
+  UCI Optical Digits (d=64, C=10): FNS-INT8=97.22% (2598B) | Lin-INT8=93.60% (654B) | SeedRFF=98.27% | HashELM=97.44% | MLP-FP32=98.39% (76840B) | boot=7.67ms, b1=7.1us (MLP=7.1us)
+  UCI PenDigits      (d=16, C=10): FNS-INT8=97.90% (2598B) | Lin-INT8=87.80% (174B) | SeedRFF=98.80% | HashELM=98.55% | MLP-FP32=98.60% (27688B) | boot=2.85ms, b1=4.4us (MLP=4.6us)
+  Statlog Satimage   (d=36, C= 6): FNS-INT8=87.00% (1570B) | Lin-INT8=76.25% (226B) | SeedRFF=86.95% | HashELM=87.90% | MLP-FP32=88.80% (44056B) | boot=4.90ms, b1=6.5us (MLP=6.6us)
+  Exp 4 done in 109.0s
+
+[Exp 5] Equal-Budget Multi-Patch Optimization Scaling (32 evals/gen, 144B, 0B Readout)...
+  elitist_coord_walk      : Acc=86.00% +/- 2.22%, Loss=0.2691, Time=273.1ms
+  antithetic_full_es      : Acc=75.00% +/- 10.26%, Loss=0.4455, Time=238.5ms
+  eggroll_rank1_es        : Acc=75.10% +/- 11.01%, Loss=0.4622, Time=238.5ms
+  hybrid_elitist_rank1_es : Acc=80.90% +/- 11.13%, Loss=0.3278, Time=244.1ms
+  Exp 5 done in 10.1s
+
+================================================================================
+ALL 5 REVISED EXPERIMENTS COMPLETED IN 159.3s
+Saved: /home/runner/work/repro-audit-2026/repro-audit-2026/target/paper1_v4/data/paper1_v4_results.json
+================================================================================

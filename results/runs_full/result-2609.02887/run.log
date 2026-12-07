@@ -1,0 +1,26 @@
+
+$ python scripts/make_main_table.py
+CHECK monotonic uncertainty propagation: 50 row-reference intervals passed
+At/below chance rows: none
+Rows without uncertainty: none
+CHECK C(S)*I: 50 cells; max absolute error=0
+CHECK contour cross-check: 10 SUBTLEX points; max absolute error=9.59e-13
+CHECK own-vocabulary ceiling C(S)*H(p_S): 0 violations; max excess=-0.0279 bits
+CHECK normalised scores <=100%: 0 violations; max excess=-2.5 percentage points
+Spearman rank correlations (OVMI; percentages give the same ranks):
+              subtlex  conversation   ucv  narrative  individual
+subtlex         1.000         1.000 0.964      0.806       0.927
+conversation    1.000         1.000 0.964      0.806       0.927
+ucv             0.964         0.964 1.000      0.697       0.964
+narrative       0.806         0.806 0.697      1.000       0.636
+individual      0.927         0.927 0.964      0.636       1.000
+FLAG identical system rankings: [('subtlex', 'conversation')]
+KEY SUBTLEX LibriBrain100: 0.237463087 bits, seed-SEM endpoints [0.234557041, 0.240378855]
+KEY SUBTLEX Moses isolated: 0.237653039 bits, 95% Wilson interval [0.230178174, 0.245209153]
+KEY headline difference: 0.000189953 bits; smaller than LibriBrain100 SEM=0.002915768: True; smaller than Moses interval half-width=0.007556114: True
+KEY SUBTLEX Willett isolated vs +LM: 0.655995734 [0.637146709, 0.671581944] vs 0.621065599 [0.598551038, 0.642192439]; non-overlapping=False
+Wrote 10 system points to /home/runner/work/repro-audit-2026/repro-audit-2026/target/tables/main_table.tex
+Wrote 10 system points to /home/runner/work/repro-audit-2026/repro-audit-2026/target/tables/main_table_no_specialisation_gap.tex
+Wrote 10 system points to /home/runner/work/repro-audit-2026/repro-audit-2026/target/tables/main_table_bits_only.tex
+Wrote individual-target appendix table to /home/runner/work/repro-audit-2026/repro-audit-2026/target/tables/main_table_individual_target.tex
+Wrote individual-target appendix table to /home/runner/work/repro-audit-2026/repro-audit-2026/target/tables/main_table_individual_target_bits_only.tex

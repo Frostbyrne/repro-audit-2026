@@ -1,0 +1,5 @@
+
+$ python evaluate.py
+FRLL: lowest mean D-EER DifFIQA(R) 11.42%, CLIB-FIQA 19.21%, eDifFIQA(L) 24.34%
+FEI: lowest mean D-EER ViT-FIQA(T) 39.75%, MagFace 40.55%, EX-FIQA-FW(T) 40.83%
+results written to results/

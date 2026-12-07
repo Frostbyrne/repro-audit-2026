@@ -1,0 +1,9 @@
+
+$ python3 scripts/results_table.py data/hf/results/pilot255/gpt-6.1-sol.judged.locked_ref.opus48.jsonl
+
+ALL ROWS PER FILE (tier1+judge % = headline accuracy over non-errored rows)
+file                                        model        effort  judge            n    api err  tier1 %  tier1+judge %  no-ans %  judge used %  judge err  compl. tokens
+gpt-6.1-sol.judged.locked_ref.opus48.jsonl  gpt-6.1-sol  medium  claude-opus-4.8  255  5        42.8     74.8           0.0       57.2          0          364,172      
+
+PUZZLE SETS (files sharing an identical post_id set are directly comparable):
+  set 1: 255 puzzles  <- gpt-6.1-sol.judged.locked_ref.opus48.jsonl

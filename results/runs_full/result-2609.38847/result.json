@@ -1,0 +1,13 @@
+{
+ "id": "2609.38847",
+ "repo": "Estrellajer/ProRubric",
+ "commit": "b7472088898fb86fcdc4738cba4f216fa44ce2df",
+ "stage": "number_mismatch",
+ "run_rc": 0,
+ "run_seconds": 2.5,
+ "observed": 0.6861,
+ "reported": 0.65,
+ "tolerance": 0.005,
+ "abs_diff": 0.03610000000000002,
+ "total_seconds": 27.3
+}

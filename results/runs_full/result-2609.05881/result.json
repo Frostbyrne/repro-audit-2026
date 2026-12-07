@@ -1,0 +1,13 @@
+{
+ "id": "2609.05881",
+ "repo": "aditi-p31/quantcheck",
+ "commit": "8bffbd3d673062697494667ba618897c34ce16fc",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.1,
+ "observed": 22.0,
+ "reported": 22.0,
+ "tolerance": 0.022,
+ "abs_diff": 0.0,
+ "total_seconds": 1.9
+}

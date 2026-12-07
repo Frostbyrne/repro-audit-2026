@@ -1,0 +1,13 @@
+{
+ "id": "2611.32393",
+ "repo": "pCwOrM/fractal-neural-synthesis",
+ "commit": "816ad8052e3cf6e9c6681e378d28ef655ca3dfc8",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 160.0,
+ "observed": 99.8,
+ "reported": 99.8,
+ "tolerance": 0.0998,
+ "abs_diff": 0.0,
+ "total_seconds": 171.7
+}

@@ -1,0 +1,13 @@
+{
+ "id": "2611.17780",
+ "repo": "IAMIbrahimmemon/luthorsql",
+ "commit": "02e3fc954346ebb9c0d380b77318b790e29290a7",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 7.1,
+ "observed": 0.3327,
+ "reported": 0.333,
+ "tolerance": 0.0006,
+ "abs_diff": 0.00030000000000002247,
+ "total_seconds": 19.4
+}

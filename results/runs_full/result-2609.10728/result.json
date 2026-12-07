@@ -1,0 +1,13 @@
+{
+ "id": "2609.10728",
+ "repo": "felipeocampoos/Towards-a-Deterministic-Math-Solver-for-Clinical-Language-Models",
+ "commit": "10bd1080c932fa249f0365f7d45932a1e688a7a9",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 7.9,
+ "observed": 35.31,
+ "reported": 35.31,
+ "tolerance": 0.03531,
+ "abs_diff": 0.0,
+ "total_seconds": 53.5
+}

@@ -1,0 +1,13 @@
+{
+ "id": "2610.16361",
+ "repo": "Iman998/HexaBee-4B",
+ "commit": "30c9201ef31c0ecb04034fb1be2bab2f883308ce",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.4,
+ "observed": 15.3102,
+ "reported": 15.31,
+ "tolerance": 0.006,
+ "abs_diff": 0.00019999999999953388,
+ "total_seconds": 16.8
+}

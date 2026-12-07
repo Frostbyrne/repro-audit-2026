@@ -1,0 +1,56 @@
+
+$ pip install huggingface_hub
+Collecting huggingface_hub
+  Downloading huggingface_hub-2.6.0-py3-none-any.whl.metadata (16 kB)
+Collecting click<9.0.0,>=8.4.2 (from huggingface_hub)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting filelock>=3.10.0 (from huggingface_hub)
+  Downloading filelock-4.3.3-py3-none-any.whl.metadata (2.3 kB)
+Collecting fsspec>=2023.5.0 (from huggingface_hub)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting hf-xet<2.0.0,>=1.8.0 (from huggingface_hub)
+  Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Collecting httpx2<3,>=2.0.0 (from huggingface_hub)
+  Downloading httpx2-2.18.1-py3-none-any.whl.metadata (9.7 kB)
+Collecting packaging>=20.9 (from huggingface_hub)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pyyaml>=5.1 (from huggingface_hub)
+  Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting tqdm>=4.42.1 (from huggingface_hub)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting typing-extensions>=4.1.0 (from huggingface_hub)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting httpcore2==2.18.1 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading httpcore2-2.18.1-py3-none-any.whl.metadata (31 kB)
+Collecting idna>=3.18 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.18.1->httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Downloading huggingface_hub-2.6.0-py3-none-any.whl (867 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 867.1/867.1 kB 146.2 MB/s  0:00:00
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 299.7 MB/s  0:00:00
+Downloading httpx2-2.18.1-py3-none-any.whl (99 kB)
+Downloading httpcore2-2.18.1-py3-none-any.whl (87 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading filelock-4.3.3-py3-none-any.whl (245 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 108.8 MB/s  0:00:00
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Installing collected packages: typing-extensions, truststore, tqdm, pyyaml, packaging, idna, hf-xet, h11, fsspec, filelock, click, httpcore2, anyio, httpx2, huggingface_hub
+
+Successfully installed anyio-4.16.0 click-8.5.1 filelock-4.3.3 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.0 httpcore2-2.18.1 httpx2-2.18.1 huggingface_hub-2.6.0 idna-3.21 packaging-26.4 pyyaml-6.0.4 tqdm-4.70.1 truststore-0.10.5 typing-extensions-4.16.0
+
+$ python -c "from huggingface_hub import snapshot_download; import shutil, pathlib; s = pathlib.Path(snapshot_download('Lumos-Jiateng/LMBuild', repo_type='dataset', allow_patterns=['core/core_v2.json', 'core/tasks/*/pool_sheet/pool_sheet_all.png'])) / 'core'; [(pathlib.Path('benchmark') / f.relative_to(s)).parent.mkdir(parents=True, exist_ok=True) or shutil.copy(f.resolve(), pathlib.Path('benchmark') / f.relative_to(s)) for f in s.rglob('*') if f.is_file()]"
+Fetching 41 files:   0%|          | 0/41 [00:00<?, ?it/s]Fetching 41 files:   2%|▏         | 1/41 [00:00<00:31,  1.26it/s]Fetching 41 files:   7%|▋         | 3/41 [00:00<00:09,  3.94it/s]Fetching 41 files:  17%|█▋        | 7/41 [00:01<00:03,  9.96it/s]Fetching 41 files:  24%|██▍       | 10/41 [00:01<00:03,  9.16it/s]Fetching 41 files:  29%|██▉       | 12/41 [00:01<00:02, 10.01it/s]Fetching 41 files:  39%|███▉      | 16/41 [00:01<00:01, 14.74it/s]Fetching 41 files:  46%|████▋     | 19/41 [00:01<00:01, 15.54it/s]Fetching 41 files:  54%|█████▎    | 22/41 [00:02<00:01, 15.58it/s]Fetching 41 files:  61%|██████    | 25/41 [00:02<00:00, 17.62it/s]Fetching 41 files:  71%|███████   | 29/41 [00:02<00:00, 21.46it/s]Fetching 41 files:  78%|███████▊  | 32/41 [00:02<00:00, 17.89it/s]Fetching 41 files:  90%|█████████ | 37/41 [00:02<00:00, 20.25it/s]Fetching 41 files: 100%|██████████| 41/41 [00:03<00:00, 15.00it/s]Fetching 41 files: 100%|██████████| 41/41 [00:03<00:00, 13.13it/s]

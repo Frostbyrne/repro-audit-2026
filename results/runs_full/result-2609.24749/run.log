@@ -1,0 +1,3 @@
+
+$ bash scripts/evaluate.sh --config configs/evaluation/pusht-independent.yaml
+{"count": 256, "checkpoint": "checkpoints/pusht-relational", "inputs": "data/D-JEPA-supervision-v1/pusht/independent_256/inputs.npz", "mode": "cached-feature checkpoint replay; no new simulator execution", "observed_count": 256, "unobserved_count": 0, "success_count": 223, "success_rate_on_observed": 0.87109375, "full_population_success_rate": 0.87109375}

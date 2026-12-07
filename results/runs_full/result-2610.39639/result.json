@@ -1,0 +1,13 @@
+{
+ "id": "2610.39639",
+ "repo": "leduckhai/BedBench",
+ "commit": "626c988339acb04a1ecb920e48d8ea84a87fa691",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.4,
+ "observed": 70.0,
+ "reported": 70.0,
+ "tolerance": 0.051,
+ "abs_diff": 0.0,
+ "total_seconds": 0.8
+}

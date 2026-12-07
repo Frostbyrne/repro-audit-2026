@@ -1,0 +1,10 @@
+
+$ python reproduce_tables.py && cat out/tables/accuracy.tex
+102e models present: {'main_v1': ['d3-nano', 'd3-nano-ftCc_s0', 'd3-nano-ftCc_s1', 'd3-nano-ftCc_s2', 'd3-nano-ftD_s0', 'd3-nano-ftD_s1', 'd3-nano-ftD_s2', 'd3-nano-ftDc_s0', 'd3-nano-ftDc_s1', 'd3-nano-ftDc_s2', 'jev', 'luna-chat', 'luna-chat-low', 'luna-openrouter', 'oracle', 'qwen35-2b'], 'gold_v1': ['d3-nano', 'd3-nano-ftCc_s0', 'd3-nano-ftCc_s1', 'd3-nano-ftCc_s2', 'd3-nano-ftD_s0', 'd3-nano-ftD_s1', 'd3-nano-ftD_s2', 'd3-nano-ftDc_s0', 'd3-nano-ftDc_s1', 'd3-nano-ftDc_s2', 'jev', 'luna-chat', 'luna-chat-low', 'luna-openrouter', 'oracle', 'qwen35-2b'], 'suff_v3': ['d3-nano', 'd3-nano-ftCc_s0', 'd3-nano-ftCc_s1', 'd3-nano-ftCc_s2', 'd3-nano-ftD_s0', 'd3-nano-ftD_s1', 'd3-nano-ftD_s2', 'd3-nano-ftDc_s0', 'd3-nano-ftDc_s1', 'd3-nano-ftDc_s2', 'jev', 'luna-chat', 'luna-chat-low', 'luna-openrouter', 'oracle', 'qwen35-2b'], 'gold_suff_v3': ['d3-nano', 'd3-nano-ftCc_s0', 'd3-nano-ftCc_s1', 'd3-nano-ftCc_s2', 'd3-nano-ftD_s0', 'd3-nano-ftD_s1', 'd3-nano-ftD_s2', 'd3-nano-ftDc_s0', 'd3-nano-ftDc_s1', 'd3-nano-ftDc_s2', 'jev', 'luna-chat', 'luna-chat-low', 'luna-openrouter', 'oracle', 'qwen35-2b']}
+wrote /home/runner/work/repro-audit-2026/repro-audit-2026/target/out
+d3-nano & 56 [54, 59] & 60 [57, 63] & 64 [59, 69] & 55 [48, 63] \\
+Jev & 78 [75, 81] & -- & 81 [77, 85] & -- \\
+Luna Decisions & 65 [62, 67] & 70 [67, 73] & 82 [77, 87] & 80 [75, 85] \\
+Luna gen. none & 74 [70, 77] & 60 [56, 63] & 86 [82, 90] & 74 [68, 79] \\
+Luna gen. low & 95 [94, 96] & 93 [91, 94] & 97 [96, 99] & 96 [93, 99] \\
+Qwen3.5-2B base & 40 [38, 42] & 46 [44, 49] & 44 [36, 51] & 58 [50, 65] \\

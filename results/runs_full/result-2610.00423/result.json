@@ -1,0 +1,13 @@
+{
+ "id": "2610.00423",
+ "repo": "apd-smcclendon/massive_activations_2",
+ "commit": "fc42e72e696d86e42e0c0c15a7aa9cd62cf6378d",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 28.8,
+ "observed": 0.0795,
+ "reported": 0.08,
+ "tolerance": 0.005,
+ "abs_diff": 0.0005000000000000004,
+ "total_seconds": 83.0
+}

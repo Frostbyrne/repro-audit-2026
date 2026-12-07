@@ -1,0 +1,13 @@
+{
+ "id": "2610.21561",
+ "repo": "idiap/dialfork",
+ "commit": "9b4ab4344cfdb0a97bd36b88c6805c65521ebd8b",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 4.0,
+ "observed": 0.844,
+ "reported": 0.84,
+ "tolerance": 0.005,
+ "abs_diff": 0.0040000000000000036,
+ "total_seconds": 4.9
+}

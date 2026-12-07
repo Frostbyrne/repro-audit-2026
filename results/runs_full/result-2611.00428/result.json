@@ -1,0 +1,13 @@
+{
+ "id": "2611.00428",
+ "repo": "zwang-devv/spectra-decision-audit",
+ "commit": "48fdfdfaad12b50f852a913dae1f72852a250cbb",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 13.7,
+ "observed": 95.0,
+ "reported": 95.0,
+ "tolerance": 0.5,
+ "abs_diff": 0.0,
+ "total_seconds": 25.6
+}

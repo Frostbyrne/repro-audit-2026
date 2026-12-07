@@ -1,0 +1,10 @@
+
+$ python run_hspr.py --data-root data --benchmark lite --workers 4 --output outputs/hspr_lite.json && python -c "import json; d=json.load(open('outputs/hspr_lite.json')); s=d['benchmarks']['lite']['summary']['hspr']['30']; print('n_targets', s['n_targets'], 'n_seeds', s['n_seeds']); print('LITE_MAXERR_PP', 100*s['metrics']['max_absolute_error']['mean']); print('LITE_MAE_PP', 100*s['metrics']['score_mae']['mean'])"
+lite fold 3 completed
+lite fold 1 completed
+lite fold 0 completed
+lite fold 2 completed
+Saved outputs/hspr_lite.json
+n_targets 35 n_seeds 5
+LITE_MAXERR_PP 5.682792717061889
+LITE_MAE_PP 1.919035187833671

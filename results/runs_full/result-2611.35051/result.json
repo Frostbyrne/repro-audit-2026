@@ -1,0 +1,13 @@
+{
+ "id": "2611.35051",
+ "repo": "MENGZHEGENG/vision-agent-interventional-audit",
+ "commit": "837d879072c2d53456ad4f13de7a7383803d2ded",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.1,
+ "observed": 18.402777777777775,
+ "reported": 18.4,
+ "tolerance": 0.05,
+ "abs_diff": 0.0027777777777764356,
+ "total_seconds": 0.8
+}

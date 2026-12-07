@@ -1,0 +1,13 @@
+{
+ "id": "2609.38426",
+ "repo": "Tier-Flow/LoopVL",
+ "commit": "6c14bed1d62fbecb559d5902459c6093c38da405",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 1.5,
+ "observed": 63.47,
+ "reported": 63.47,
+ "tolerance": 0.06347,
+ "abs_diff": 0.0,
+ "total_seconds": 4.5
+}

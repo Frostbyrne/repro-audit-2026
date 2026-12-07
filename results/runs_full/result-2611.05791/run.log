@@ -1,0 +1,29 @@
+
+$ cd src && python agent_memory_realistic_benchmark.py --seeds 10
+Agent-memory benchmark: 6000 memories, 150 queries, avg 4.00 relevant memories/query
+
+Embedding dim after TF-IDF + SVD: 256
+
+  seed 1/10 done
+  seed 2/10 done
+  seed 3/10 done
+  seed 4/10 done
+  seed 5/10 done
+  seed 6/10 done
+  seed 7/10 done
+  seed 8/10 done
+  seed 9/10 done
+  seed 10/10 done
+
+ k (bits) |  FlyHash mAP (labeled) |  SimHash mAP (labeled) | gap > 2*std?
+---------------------------------------------------------------------------
+       16 |          0.196+/-0.013  |          0.038+/-0.008  |          YES
+       32 |          0.271+/-0.018  |          0.103+/-0.009  |          YES
+       64 |          0.324+/-0.012  |          0.214+/-0.017  |          YES
+      128 |          0.367+/-0.009  |          0.299+/-0.011  |          YES
+      256 |          0.392+/-0.009  |          0.346+/-0.012  |          YES
+
+Corpus size: 6000 memories ('thousands', per the supervisor's ask).
+Relevance labels are CONSTRUCTED (which slot/value each sentence encodes),
+not derived from embedding nearest-neighbors — a genuine query-to-memory
+relevance label, unlike every other dataset in this project.

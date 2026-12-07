@@ -1,0 +1,3 @@
+
+$ python tools/count_gmac.py --config configs/dylomo_dit_xl.json
+dylomo_dit_xl: total 686.6M, active 411.3M; GMAC 1 pass: 80.748 (16 layer visits), 3 passes: 154.803 (30 layer visits); mean over 250 sampling steps (2.00 passes): 117.775

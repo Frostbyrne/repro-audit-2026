@@ -1,0 +1,13 @@
+{
+ "id": "2609.34970",
+ "repo": "WeiqiaoQUE/mechanistic-emergent-misalignment",
+ "commit": "c6492a0312fdc4506de717d6c9c7473b713c3bd6",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 1.6,
+ "observed": -36.5302,
+ "reported": -36.5,
+ "tolerance": 0.05,
+ "abs_diff": 0.03020000000000067,
+ "total_seconds": 45.8
+}

@@ -1,0 +1,129 @@
+
+$ python -m pip install -r requirements.txt
+Collecting numpy<3,>=2.0 (from -r requirements.txt (line 1))
+  Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting pandas<4,>=2.2 (from -r requirements.txt (line 2))
+  Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting scipy<2,>=1.13 (from -r requirements.txt (line 3))
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting sympy<2,>=1.13 (from -r requirements.txt (line 4))
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting matplotlib<4,>=3.9 (from -r requirements.txt (line 5))
+  Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+Collecting scikit-learn<2,>=1.5 (from -r requirements.txt (line 6))
+  Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+Collecting pyarrow>=17 (from -r requirements.txt (line 7))
+  Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting httpx<1,>=0.27 (from -r requirements.txt (line 8))
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting huggingface-hub<2,>=0.27 (from -r requirements.txt (line 9))
+  Downloading huggingface_hub-1.33.0-py3-none-any.whl.metadata (16 kB)
+Collecting tqdm>=4.66 (from -r requirements.txt (line 10))
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting python-dateutil>=2.9.0 (from pandas<4,>=2.2->-r requirements.txt (line 2))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy<2,>=1.13->-r requirements.txt (line 4))
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting contourpy>=1.0.1 (from matplotlib<4,>=3.9->-r requirements.txt (line 5))
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib<4,>=3.9->-r requirements.txt (line 5))
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib<4,>=3.9->-r requirements.txt (line 5))
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib<4,>=3.9->-r requirements.txt (line 5))
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting packaging>=20.0 (from matplotlib<4,>=3.9->-r requirements.txt (line 5))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pillow>=9 (from matplotlib<4,>=3.9->-r requirements.txt (line 5))
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pyparsing>=3 (from matplotlib<4,>=3.9->-r requirements.txt (line 5))
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting joblib>=1.4.0 (from scikit-learn<2,>=1.5->-r requirements.txt (line 6))
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting narwhals>=2.0.1 (from scikit-learn<2,>=1.5->-r requirements.txt (line 6))
+  Downloading narwhals-2.30.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn<2,>=1.5->-r requirements.txt (line 6))
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting anyio (from httpx<1,>=0.27->-r requirements.txt (line 8))
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting certifi (from httpx<1,>=0.27->-r requirements.txt (line 8))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting httpcore==1.* (from httpx<1,>=0.27->-r requirements.txt (line 8))
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting idna (from httpx<1,>=0.27->-r requirements.txt (line 8))
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting click<9.0.0,>=8.4.2 (from huggingface-hub<2,>=0.27->-r requirements.txt (line 9))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting filelock>=3.10.0 (from huggingface-hub<2,>=0.27->-r requirements.txt (line 9))
+  Downloading filelock-4.3.3-py3-none-any.whl.metadata (2.3 kB)
+Collecting fsspec>=2023.5.0 (from huggingface-hub<2,>=0.27->-r requirements.txt (line 9))
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting hf-xet<2.0.0,>=1.6.0 (from huggingface-hub<2,>=0.27->-r requirements.txt (line 9))
+  Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Collecting pyyaml>=5.1 (from huggingface-hub<2,>=0.27->-r requirements.txt (line 9))
+  Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting typing-extensions>=4.1.0 (from huggingface-hub<2,>=0.27->-r requirements.txt (line 9))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting h11>=0.16 (from httpcore==1.*->httpx<1,>=0.27->-r requirements.txt (line 8))
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn<2,>=1.5->-r requirements.txt (line 6))
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting tzdata (from python-dateutil>=2.9.0->pandas<4,>=2.2->-r requirements.txt (line 2))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 209.6 MB/s  0:00:00
+Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 317.1 MB/s  0:00:00
+Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 313.3 MB/s  0:00:00
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 310.5 MB/s  0:00:00
+Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 214.2 MB/s  0:00:00
+Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 309.4 MB/s  0:00:00
+Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+Downloading huggingface_hub-1.33.0-py3-none-any.whl (846 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 846.4/846.4 kB 159.8 MB/s  0:00:00
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 320.7 MB/s  0:00:00
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 102.1 MB/s  0:00:00
+Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl (55.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 321.0 MB/s  0:00:00
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading filelock-4.3.3-py3-none-any.whl (245 kB)
+Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 317.8 MB/s  0:00:00
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 237.2 MB/s  0:00:00
+Downloading narwhals-2.30.0-py3-none-any.whl (510 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 317.0 MB/s  0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 151.7 MB/s  0:00:00
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: mpmath, tzdata, typing-extensions, tqdm, threadpoolctl, sympy, pyyaml, pyparsing, pyarrow, pillow, packaging, numpy, narwhals, kiwisolver, idna, hf-xet, h11, fsspec, fonttools, filelock, cycler, cloudpickle, click, certifi, scipy, python-dateutil, joblib, httpcore, contourpy, anyio, scikit-learn, pandas, matplotlib, httpx, huggingface-hub
+
+Successfully installed anyio-4.16.0 certifi-2026.11.20 click-8.5.1 cloudpickle-3.1.3 contourpy-1.3.3 cycler-0.12.1 filelock-4.3.3 fonttools-4.69.1 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.0 httpcore-1.0.9 httpx-0.29.0 huggingface-hub-1.33.0 idna-3.21 joblib-1.6.0 kiwisolver-1.5.1 matplotlib-3.11.2 mpmath-1.3.0 narwhals-2.30.0 numpy-2.4.6 packaging-26.4 pandas-3.1.2 pillow-13.0.0 pyarrow-26.0.1 pyparsing-3.3.3 python-dateutil-4.0.0 pyyaml-6.0.4 scikit-learn-1.9.1 scipy-1.17.1 sympy-1.14.0 threadpoolctl-3.8.0 tqdm-4.70.1 typing-extensions-4.16.0 tzdata-2026.6
+
+$ python scripts/download_data.py
+Fetching 72 files:   0%|          | 0/72 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 72 files:   1%|▏         | 1/72 [00:00<00:13,  5.14it/s]Fetching 72 files:   8%|▊         | 6/72 [00:00<00:03, 20.28it/s]Fetching 72 files:  18%|█▊        | 13/72 [00:00<00:01, 35.46it/s]Fetching 72 files:  25%|██▌       | 18/72 [00:00<00:01, 38.26it/s]Fetching 72 files:  32%|███▏      | 23/72 [00:00<00:01, 37.31it/s]Fetching 72 files:  38%|███▊      | 27/72 [00:00<00:01, 37.73it/s]Fetching 72 files:  47%|████▋     | 34/72 [00:00<00:00, 39.35it/s]Fetching 72 files:  57%|█████▋    | 41/72 [00:01<00:00, 41.50it/s]Fetching 72 files:  65%|██████▌   | 47/72 [00:01<00:00, 44.52it/s]Fetching 72 files:  72%|███████▏  | 52/72 [00:01<00:00, 43.89it/s]Fetching 72 files:  79%|███████▉  | 57/72 [00:01<00:00, 38.01it/s]Fetching 72 files:  85%|████████▍ | 61/72 [00:01<00:00, 36.14it/s]Fetching 72 files:  92%|█████████▏| 66/72 [00:01<00:00, 37.20it/s]Fetching 72 files: 100%|██████████| 72/72 [00:02<00:00, 23.92it/s]Fetching 72 files: 100%|██████████| 72/72 [00:02<00:00, 32.47it/s]
+Legacy code/text replay inputs are available under /home/runner/work/repro-audit-2026/repro-audit-2026/target

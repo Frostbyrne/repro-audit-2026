@@ -1,0 +1,4 @@
+
+$ python scripts/build_latest_views.py --out _audit_out && grep '^Qwen3.5-2B' _audit_out/tables/latest_main.tex
+WROTE ['latest_main.tex', 'latest_graded.tex', 'latest_appx_quality.tex', 'latest_appx_results.tex', 'latest_appx_literal.tex', 'latest_appx_graded.tex', 'latest_appx_diag_d1.tex', 'latest_appx_diag_d2.tex', 'latest_predict.tex', 'latest_beyond.tex', 'latest_appx_predict.tex', 'latest_appx_layout.tex', 'latest_appx_countries.tex'] {'recovered': 25, 'evaluated': 28, 'predict_correct': 45, 'depth_only_wrong': 7, 'layout_transfers': 14}
+Qwen3.5-2B & 2B & \textbf{81.2} & 86.7 & \textbf{79.3} & 83.8 & \textbf{77.5} & 81.5 & 4.7 \\

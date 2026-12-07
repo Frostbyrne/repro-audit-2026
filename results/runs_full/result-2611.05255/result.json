@@ -1,0 +1,13 @@
+{
+ "id": "2611.05255",
+ "repo": "akhadangi/deepmem",
+ "commit": "08cbfbd9dd581cdcfb604a546677b7ec07dc6a35",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 2.5,
+ "observed": 100158582.0,
+ "reported": 100158582.0,
+ "tolerance": 100158.582,
+ "abs_diff": 0.0,
+ "total_seconds": 36.6
+}

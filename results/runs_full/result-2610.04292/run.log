@@ -1,0 +1,17 @@
+
+$ python scripts/make_tables.py --json /tmp/lmbuild_tables.json > /tmp/lmbuild_tables.md && python -c "import json; v = json.load(open('/tmp/lmbuild_tables.json'))['main']['gpt-6-astra']['A.1']; print('GPT6_ASTRA_A1', round(v, 2))"
+Traceback (most recent call last):
+  File "/home/runner/work/repro-audit-2026/repro-audit-2026/target/scripts/make_tables.py", line 360, in <module>
+    main()
+  File "/home/runner/work/repro-audit-2026/repro-audit-2026/target/scripts/make_tables.py", line 301, in main
+    R = resample(X, tasks, with_sheet)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repro-audit-2026/repro-audit-2026/target/scripts/make_tables.py", line 189, in resample
+    res["corr"][m] = {"A_vs_full": corr(MA, F, m), "B_vs_full": corr(MB, F, m), "A_vs_B": corr(MA, MB, m)}
+                                   ^^^^^^^^^^^^^^
+  File "/home/runner/work/repro-audit-2026/repro-audit-2026/target/scripts/make_tables.py", line 180, in corr
+    return _pearson(x, y)
+           ^^^^^^^^^^^^^^
+  File "/home/runner/work/repro-audit-2026/repro-audit-2026/target/scripts/make_tables.py", line 162, in _pearson
+    from scipy.stats import pearsonr, spearmanr
+ModuleNotFoundError: No module named 'scipy'

@@ -1,0 +1,13 @@
+{
+ "id": "2611.01598",
+ "repo": "elixpo/qfabric",
+ "commit": "0df25caf082ae858f3cf8d4dea97a78b882c86b0",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 21.7,
+ "observed": 18.81,
+ "reported": 18.81,
+ "tolerance": 0.01881,
+ "abs_diff": 0.0,
+ "total_seconds": 27.4
+}

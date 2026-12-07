@@ -1,0 +1,13 @@
+{
+ "id": "2609.24555",
+ "repo": "ricolalemon/endless-exam",
+ "commit": "9fc1ece969c0d9dec056f78ac4e83dbcf2c90a9e",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 5.3,
+ "observed": 91.9,
+ "reported": 91.9,
+ "tolerance": 0.09190000000000001,
+ "abs_diff": 0.0,
+ "total_seconds": 15.4
+}

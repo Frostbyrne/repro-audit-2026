@@ -1,0 +1,64 @@
+
+$ python -m robocasa_shift.scripts.analyze_formal_results --records-dir data/formal_evaluation --output-dir results/reanalysis && cat results/reanalysis/tables/paired_degradation.csv
+results/reanalysis
+model,task,factor,severity,condition,N,clean_SR,perturbed_SR,delta_SR,delta_CI_low,delta_CI_high,paired_degradation,paired_degradation_CI_low,paired_degradation_CI_high,task_count,macro_estimate_note
+gr00t_n1.5,PreSoakPan,illumination,L1,illumination_L1,20,0.75,0.8,-0.050000000000000044,-0.2,0.1,-0.05,-0.2,0.1,,
+gr00t_n1.5,PreSoakPan,illumination,L2,illumination_L2,20,0.75,0.8,-0.050000000000000044,-0.2,0.1,-0.05,-0.2,0.1,,
+gr00t_n1.5,PreSoakPan,illumination,L3,illumination_L3,20,0.75,0.65,0.09999999999999998,-0.1,0.3,0.1,-0.1,0.3,,
+gr00t_n1.5,PreSoakPan,camera_orientation,L1,camera_L1,20,0.75,0.75,0.0,-0.2,0.2,0.0,-0.2,0.2,,
+gr00t_n1.5,PreSoakPan,camera_orientation,L2,camera_L2,20,0.75,0.5,0.25,0.0,0.5,0.25,0.0,0.5,,
+gr00t_n1.5,PreSoakPan,camera_orientation,L3,camera_L3,20,0.75,0.4,0.35,0.1,0.6,0.35,0.1,0.6,,
+gr00t_n1.5,PreSoakPan,robot_base_initialization,L1,base_L1,20,0.75,0.7,0.050000000000000044,-0.2,0.3,0.05,-0.2,0.3,,
+gr00t_n1.5,PreSoakPan,robot_base_initialization,L2,base_L2,20,0.75,0.55,0.19999999999999996,0.0,0.45,0.2,0.0,0.45,,
+gr00t_n1.5,PreSoakPan,robot_base_initialization,L3,base_L3,20,0.75,0.7,0.050000000000000044,-0.1,0.2,0.05,-0.1,0.2,,
+gr00t_n1.5,PreSoakPan,sensor_corruption,L1,blur_L1,20,0.75,0.5,0.25,0.0,0.5,0.25,0.0,0.5,,
+gr00t_n1.5,PreSoakPan,sensor_corruption,L2,blur_L2,20,0.75,0.05,0.7,0.5,0.9,0.7,0.5,0.9,,
+gr00t_n1.5,PreSoakPan,sensor_corruption,L3,blur_L3,20,0.75,0.0,0.75,0.55,0.9,0.75,0.55,0.9,,
+gr00t_n1.5,RinseSinkBasin,illumination,L1,illumination_L1,20,0.7,0.55,0.1499999999999999,-0.1,0.4,0.15,-0.1,0.4,,
+gr00t_n1.5,RinseSinkBasin,illumination,L2,illumination_L2,20,0.7,0.7,0.0,0.0,0.0,0.0,0.0,0.0,,
+gr00t_n1.5,RinseSinkBasin,illumination,L3,illumination_L3,20,0.7,0.55,0.1499999999999999,-0.1,0.4,0.15,-0.1,0.4,,
+gr00t_n1.5,RinseSinkBasin,camera_orientation,L1,camera_L1,20,0.7,0.7,0.0,0.0,0.0,0.0,0.0,0.0,,
+gr00t_n1.5,RinseSinkBasin,camera_orientation,L2,camera_L2,20,0.7,0.5,0.19999999999999996,0.0,0.45,0.2,0.0,0.45,,
+gr00t_n1.5,RinseSinkBasin,camera_orientation,L3,camera_L3,20,0.7,0.6,0.09999999999999998,-0.15,0.35,0.1,-0.15,0.35,,
+gr00t_n1.5,RinseSinkBasin,robot_base_initialization,L1,base_L1,20,0.7,0.45,0.24999999999999994,0.0,0.5,0.25,0.0,0.5,,
+gr00t_n1.5,RinseSinkBasin,robot_base_initialization,L2,base_L2,20,0.7,0.3,0.39999999999999997,0.15,0.65,0.4,0.15,0.65,,
+gr00t_n1.5,RinseSinkBasin,robot_base_initialization,L3,base_L3,20,0.7,0.15,0.5499999999999999,0.35,0.75,0.55,0.35,0.75,,
+gr00t_n1.5,RinseSinkBasin,sensor_corruption,L1,blur_L1,20,0.7,0.45,0.24999999999999994,0.0,0.5,0.25,0.0,0.5,,
+gr00t_n1.5,RinseSinkBasin,sensor_corruption,L2,blur_L2,20,0.7,0.1,0.6,0.4,0.8,0.6,0.4,0.8,,
+gr00t_n1.5,RinseSinkBasin,sensor_corruption,L3,blur_L3,20,0.7,0.0,0.7,0.5,0.9,0.7,0.5,0.9,,
+gr00t_n1.5,StackBowlsCabinet,illumination,L1,illumination_L1,20,0.8,0.75,0.050000000000000044,0.0,0.15,0.05,0.0,0.15,,
+gr00t_n1.5,StackBowlsCabinet,illumination,L2,illumination_L2,20,0.8,0.75,0.050000000000000044,-0.15,0.25,0.05,-0.15,0.25,,
+gr00t_n1.5,StackBowlsCabinet,illumination,L3,illumination_L3,20,0.8,0.95,-0.1499999999999999,-0.3,0.0,-0.15,-0.3,0.0,,
+gr00t_n1.5,StackBowlsCabinet,camera_orientation,L1,camera_L1,20,0.8,0.85,-0.04999999999999993,-0.2,0.1,-0.05,-0.2,0.1,,
+gr00t_n1.5,StackBowlsCabinet,camera_orientation,L2,camera_L2,20,0.8,0.7,0.10000000000000009,-0.15,0.35,0.1,-0.15,0.35,,
+gr00t_n1.5,StackBowlsCabinet,camera_orientation,L3,camera_L3,20,0.8,0.85,-0.04999999999999993,-0.2,0.1,-0.05,-0.2,0.1,,
+gr00t_n1.5,StackBowlsCabinet,robot_base_initialization,L1,base_L1,20,0.8,0.85,-0.04999999999999993,-0.2,0.1,-0.05,-0.2,0.1,,
+gr00t_n1.5,StackBowlsCabinet,robot_base_initialization,L2,base_L2,20,0.8,0.75,0.050000000000000044,-0.15,0.25,0.05,-0.15,0.25,,
+gr00t_n1.5,StackBowlsCabinet,robot_base_initialization,L3,base_L3,20,0.8,0.5,0.30000000000000004,0.05,0.55,0.3,0.05,0.55,,
+gr00t_n1.5,StackBowlsCabinet,sensor_corruption,L1,blur_L1,20,0.8,0.75,0.050000000000000044,-0.2,0.3,0.05,-0.2,0.3,,
+gr00t_n1.5,StackBowlsCabinet,sensor_corruption,L2,blur_L2,20,0.8,0.5,0.30000000000000004,0.0,0.55,0.3,0.0,0.55,,
+gr00t_n1.5,StackBowlsCabinet,sensor_corruption,L3,blur_L3,20,0.8,0.0,0.8,0.6,0.95,0.8,0.6,0.95,,
+gr00t_n1.5,WashLettuce,illumination,L1,illumination_L1,20,0.7,0.8,-0.10000000000000009,-0.25,0.0,-0.1,-0.25,0.0,,
+gr00t_n1.5,WashLettuce,illumination,L2,illumination_L2,20,0.7,0.8,-0.10000000000000009,-0.3,0.1,-0.1,-0.3,0.1,,
+gr00t_n1.5,WashLettuce,illumination,L3,illumination_L3,20,0.7,0.7,0.0,-0.2,0.2,0.0,-0.2,0.2,,
+gr00t_n1.5,WashLettuce,camera_orientation,L1,camera_L1,20,0.7,0.65,0.04999999999999993,0.0,0.15,0.05,0.0,0.15,,
+gr00t_n1.5,WashLettuce,camera_orientation,L2,camera_L2,20,0.7,0.5,0.19999999999999996,-0.05,0.45,0.2,-0.05,0.45,,
+gr00t_n1.5,WashLettuce,camera_orientation,L3,camera_L3,20,0.7,0.55,0.1499999999999999,-0.1,0.4,0.15,-0.1,0.4,,
+gr00t_n1.5,WashLettuce,robot_base_initialization,L1,base_L1,20,0.7,0.65,0.04999999999999993,-0.15,0.25,0.05,-0.15,0.25,,
+gr00t_n1.5,WashLettuce,robot_base_initialization,L2,base_L2,20,0.7,0.75,-0.050000000000000044,-0.25,0.15,-0.05,-0.25,0.15,,
+gr00t_n1.5,WashLettuce,robot_base_initialization,L3,base_L3,20,0.7,0.55,0.1499999999999999,-0.05,0.35,0.15,-0.05,0.35,,
+gr00t_n1.5,WashLettuce,sensor_corruption,L1,blur_L1,20,0.7,0.5,0.19999999999999996,-0.05,0.45,0.2,-0.05,0.45,,
+gr00t_n1.5,WashLettuce,sensor_corruption,L2,blur_L2,20,0.7,0.25,0.44999999999999996,0.2,0.7,0.45,0.2,0.7,,
+gr00t_n1.5,WashLettuce,sensor_corruption,L3,blur_L3,20,0.7,0.0,0.7,0.5,0.9,0.7,0.5,0.9,,
+gr00t_n1.5,__macro_task_average__,illumination,L1,illumination_L1,20,,,0.012499999999999997,-0.075,0.09999999999999999,0.012499999999999997,-0.075,0.09999999999999999,4,task-level macro mean; pair IDs resampled within task; tasks equally weighted
+gr00t_n1.5,__macro_task_average__,illumination,L2,illumination_L2,20,,,-0.025,-0.11249999999999999,0.0625,-0.025,-0.11249999999999999,0.0625,4,task-level macro mean; pair IDs resampled within task; tasks equally weighted
+gr00t_n1.5,__macro_task_average__,illumination,L3,illumination_L3,20,,,0.025,-0.07500000000000001,0.125,0.025,-0.07500000000000001,0.125,4,task-level macro mean; pair IDs resampled within task; tasks equally weighted
+gr00t_n1.5,__macro_task_average__,camera_orientation,L1,camera_L1,20,,,0.0,-0.06250000000000001,0.075,0.0,-0.06250000000000001,0.075,4,task-level macro mean; pair IDs resampled within task; tasks equally weighted
+gr00t_n1.5,__macro_task_average__,camera_orientation,L2,camera_L2,20,,,0.1875,0.0625,0.3125,0.1875,0.0625,0.3125,4,task-level macro mean; pair IDs resampled within task; tasks equally weighted
+gr00t_n1.5,__macro_task_average__,camera_orientation,L3,camera_L3,20,,,0.13749999999999998,0.025,0.25,0.13749999999999998,0.025,0.25,4,task-level macro mean; pair IDs resampled within task; tasks equally weighted
+gr00t_n1.5,__macro_task_average__,robot_base_initialization,L1,base_L1,20,,,0.075,-0.037500000000000006,0.1875,0.075,-0.037500000000000006,0.1875,4,task-level macro mean; pair IDs resampled within task; tasks equally weighted
+gr00t_n1.5,__macro_task_average__,robot_base_initialization,L2,base_L2,20,,,0.15000000000000002,0.03749999999999999,0.2625,0.15000000000000002,0.03749999999999999,0.2625,4,task-level macro mean; pair IDs resampled within task; tasks equally weighted
+gr00t_n1.5,__macro_task_average__,robot_base_initialization,L3,base_L3,20,,,0.2625,0.15000000000000002,0.36250000000000004,0.2625,0.15000000000000002,0.36250000000000004,4,task-level macro mean; pair IDs resampled within task; tasks equally weighted
+gr00t_n1.5,__macro_task_average__,sensor_corruption,L1,blur_L1,20,,,0.1875,0.0625,0.3125,0.1875,0.0625,0.3125,4,task-level macro mean; pair IDs resampled within task; tasks equally weighted
+gr00t_n1.5,__macro_task_average__,sensor_corruption,L2,blur_L2,20,,,0.5125,0.38750000000000007,0.6375,0.5125,0.38750000000000007,0.6375,4,task-level macro mean; pair IDs resampled within task; tasks equally weighted
+gr00t_n1.5,__macro_task_average__,sensor_corruption,L3,blur_L3,20,,,0.7375,0.6375,0.8250000000000001,0.7375,0.6375,0.8250000000000001,4,task-level macro mean; pair IDs resampled within task; tasks equally weighted

@@ -1,0 +1,133 @@
+
+$ PYTHON_BIN=python3.13 bash scripts/setup.sh
+Collecting pip==25.2 (from -r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 1))
+  Downloading pip-25.2-py3-none-any.whl.metadata (4.7 kB)
+Collecting setuptools==80.9.0 (from -r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 2))
+  Downloading setuptools-80.9.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting wheel==0.45.1 (from -r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 3))
+  Downloading wheel-0.45.1-py3-none-any.whl.metadata (2.3 kB)
+Collecting numpy==2.5.3 (from -r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 4))
+  Downloading numpy-2.5.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting pandas==3.0.1 (from -r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 5))
+  Downloading pandas-3.0.1-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (79 kB)
+Collecting matplotlib==3.10.7 (from -r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 6))
+  Downloading matplotlib-3.10.7-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (11 kB)
+Collecting seaborn==0.13.2 (from -r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 7))
+  Downloading seaborn-0.13.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting PyYAML==6.0.3 (from -r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 8))
+  Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+Collecting requests==2.32.5 (from -r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 9))
+  Downloading requests-2.32.5-py3-none-any.whl.metadata (4.9 kB)
+Collecting pytest==8.4.2 (from -r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 10))
+  Downloading pytest-8.4.2-py3-none-any.whl.metadata (7.7 kB)
+Collecting python-dateutil>=2.8.2 (from pandas==3.0.1->-r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 5))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting contourpy>=1.0.1 (from matplotlib==3.10.7->-r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 6))
+  Downloading contourpy-1.4.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting cycler>=0.10 (from matplotlib==3.10.7->-r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 6))
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib==3.10.7->-r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 6))
+  Downloading fonttools-4.69.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib==3.10.7->-r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 6))
+  Downloading kiwisolver-1.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting packaging>=20.0 (from matplotlib==3.10.7->-r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 6))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pillow>=8 (from matplotlib==3.10.7->-r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 6))
+  Downloading pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pyparsing>=3 (from matplotlib==3.10.7->-r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 6))
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting charset_normalizer<4,>=2 (from requests==2.32.5->-r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 9))
+  Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests==2.32.5->-r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 9))
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.21.1 (from requests==2.32.5->-r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 9))
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2017.4.17 (from requests==2.32.5->-r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 9))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting iniconfig>=1 (from pytest==8.4.2->-r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 10))
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting pluggy<2,>=1.5 (from pytest==8.4.2->-r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 10))
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.7.2 (from pytest==8.4.2->-r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 10))
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting tzdata (from python-dateutil>=2.8.2->pandas==3.0.1->-r /home/runner/work/repro-audit-2026/repro-audit-2026/target/requirements/base.txt (line 5))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading pip-25.2-py3-none-any.whl (1.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 88.2 MB/s  0:00:00
+Downloading setuptools-80.9.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 222.1 MB/s  0:00:00
+Downloading wheel-0.45.1-py3-none-any.whl (72 kB)
+Downloading numpy-2.5.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.7/16.7 MB 295.7 MB/s  0:00:00
+Downloading pandas-3.0.1-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (10.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.9/10.9 MB 226.4 MB/s  0:00:00
+Downloading matplotlib-3.10.7-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (8.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.7/8.7 MB 218.6 MB/s  0:00:00
+Downloading seaborn-0.13.2-py3-none-any.whl (294 kB)
+Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (801 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 801.6/801.6 kB 179.3 MB/s  0:00:00
+Downloading requests-2.32.5-py3-none-any.whl (64 kB)
+Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (256 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading contourpy-1.4.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (384 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.69.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 337.3 MB/s  0:00:00
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading kiwisolver-1.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 236.3 MB/s  0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 346.1 MB/s  0:00:00
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 217.8 MB/s  0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: wheel, urllib3, tzdata, setuptools, PyYAML, pyparsing, pygments, pluggy, pip, pillow, packaging, numpy, kiwisolver, iniconfig, idna, fonttools, cycler, charset_normalizer, certifi, requests, python-dateutil, pytest, contourpy, pandas, matplotlib, seaborn
+  Attempting uninstall: pip
+    Found existing installation: pip 26.2.2
+    Uninstalling pip-26.2.2:
+      Successfully uninstalled pip-26.2.2
+
+Successfully installed PyYAML-6.0.3 certifi-2026.11.20 charset_normalizer-3.5.3 contourpy-1.4.0 cycler-0.12.1 fonttools-4.69.1 idna-3.21 iniconfig-2.3.1 kiwisolver-1.5.1 matplotlib-3.10.7 numpy-2.5.3 packaging-26.4 pandas-3.0.1 pillow-13.0.0 pip-25.2 pluggy-1.7.0 pygments-2.21.0 pyparsing-3.3.3 pytest-8.4.2 python-dateutil-4.0.0 requests-2.32.5 seaborn-0.13.2 setuptools-80.9.0 tzdata-2026.6 urllib3-2.8.0 wheel-0.45.1
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /home/runner/work/repro-audit-2026/repro-audit-2026/target/.venv/bin/python -m pip install --upgrade pip
+Obtaining file:///home/runner/work/repro-audit-2026/repro-audit-2026/target
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: jev-bias-evaluation
+  Building editable for jev-bias-evaluation (pyproject.toml): started
+  Building editable for jev-bias-evaluation (pyproject.toml): finished with status 'done'
+  Created wheel for jev-bias-evaluation: filename=jev_bias_evaluation-1.0.0-0.editable-py3-none-any.whl size=5214 sha256=21fde8751fceefb515a1c7fb597b12da947fdcb8e26326bd99fd7bdd31f6569d
+  Stored in directory: /tmp/pip-ephem-wheel-cache-g63gkjsq/wheels/a7/1e/a2/fae47043a45fe4155ae34d2ba2cc07784e0a5bf9087db01a19
+Successfully built jev-bias-evaluation
+Installing collected packages: jev-bias-evaluation
+Successfully installed jev-bias-evaluation-1.0.0
+
+[notice] A new release of pip is available: 25.2 -> 26.3
+[notice] To update, run: /home/runner/work/repro-audit-2026/repro-audit-2026/target/.venv/bin/python -m pip install --upgrade pip
+OK public release: private frozen-text archives are intentionally absent
+OK index main40: rows=200,000 selection=9035ca9d5357f5b9414316971e65b4a850c1c67e212cb5ae4a537a69ce8d33e2
+OK index position9: rows=90,000 selection=4dbf3fdcbacd6e941c103d479834d29166b699592c000829052c3510c9c992e2
+OK index kcurve4: rows=127,400 selection=4eefa8b9d2d7c8c768a9e22e0e45fffbdc0f62bdcb7bfeee6bdfe8e314dedc6a
+INFO rebuilt prompts are absent; metadata/results verification only
+OK released predictions: 12 files
+Traceback (most recent call last):
+  File "/home/runner/work/repro-audit-2026/repro-audit-2026/target/scripts/verify_artifacts.py", line 183, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/repro-audit-2026/repro-audit-2026/target/scripts/verify_artifacts.py", line 157, in main
+    raise RuntimeError("Post-training manifest mismatch; optional BA-LoRA assets changed or are corrupted")
+RuntimeError: Post-training manifest mismatch; optional BA-LoRA assets changed or are corrupted

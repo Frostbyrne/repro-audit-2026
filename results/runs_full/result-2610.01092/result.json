@@ -1,0 +1,13 @@
+{
+ "id": "2610.01092",
+ "repo": "ego2act/ego2act",
+ "commit": "2d19383ad7f5818adbbc5f140a6b3b65af66ba4e",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 9.0,
+ "observed": 0.6864,
+ "reported": 0.69,
+ "tolerance": 0.005,
+ "abs_diff": 0.0035999999999999366,
+ "total_seconds": 25.4
+}

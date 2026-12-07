@@ -1,0 +1,6 @@
+
+$ python scripts/reproduce_paper.py && python -c "import json; d=json.load(open('runs/paper/verification.json')); r=d['recomputed_paired_differences']['Gemma 3 4B IT']['reference']; print('MEAN_4B_REF=%.4f' % r['mean']); print('CI95_UPPER_4B_REF=%.4f' % r['ci95'][1])"
+Verified 90 direction rows and 329 data components.
+Wrote tables, summaries, and verification to /home/runner/work/repro-audit-2026/repro-audit-2026/target/runs/paper
+MEAN_4B_REF=12.5967
+CI95_UPPER_4B_REF=15.3102

@@ -1,0 +1,12 @@
+
+$ python scripts/verify_results.py
+PASS TTT-Discover / gpt-oss-120b / ac1: 1.502745081734020 (paper: 1.502745)
+PASS TTT-Discover / gpt-oss-120b / ac2: 0.960783987059814 (paper: 0.960784)
+PASS TTT-Discover / gpt-oss-120b / erdos: 0.380861541472157 (paper: 0.380862)
+PASS TTT-Discover / Qwen3-8B / ac1: 1.504328765067039 (paper: 1.504329)
+PASS TTT-Discover / Qwen3-8B / ac2: 0.949247991087857 (paper: 0.949248)
+PASS TTT-Discover / Qwen3-8B / erdos: 0.380927168056442 (paper: 0.380927)
+PASS ThetaEvolve / Distill-Qwen3-8B / ac2: 0.948147877369252 (paper: 0.948148)
+PASS ThetaEvolve / Distill-Qwen3-8B / ac3: 1.464224299582517 (paper: 1.464224)
+PASS ThetaEvolve / Distill-Qwen3-8B / hadamard: 0.579938205142553 (paper: 0.579938)
+9/9 constructions verified

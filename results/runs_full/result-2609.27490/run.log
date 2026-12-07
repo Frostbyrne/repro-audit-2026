@@ -1,0 +1,9 @@
+
+$ python scripts/run_baseline.py --task scifact --budget 8 --method ridge-pair --output output/scifact-ridge
+{
+  "effect_recovery": 0.7987873830589997,
+  "effect_mae": 0.015183261638769943,
+  "interaction_mae": 0.015681614417735495,
+  "support_regret": 0.0,
+  "exact_optimal_choice": true
+}

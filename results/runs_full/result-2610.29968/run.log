@@ -1,0 +1,155 @@
+
+$ rm -f data/derived/claims/claims.json && uv run --frozen python -m analysis.run_all && uv run --frozen python -c "import json; print('bestmodelaccuracy', json.load(open('data/derived/claims/claims.json'))['bestmodelaccuracy']['value'])"
+
+=== scoring ===
+Scored 170,520 responses: {'human': 100769, 'none': 3034, 'rule': 32171, 'llm_judges': 34546}
+
+=== judges ===
+judge-scored answers match the verdicts: 34,546
+shape: (48, 6)
+┌───────────┬─────────────────┬────────────────────┬──────────┬───────┬───────┐
+│ level     ┆ raters          ┆ statistic          ┆ estimate ┆ low   ┆ high  │
+│ ---       ┆ ---             ┆ ---                ┆ ---      ┆ ---   ┆ ---   │
+│ str       ┆ str             ┆ str                ┆ f64      ┆ f64   ┆ f64   │
+╞═══════════╪═════════════════╪════════════════════╪══════════╪═══════╪═══════╡
+│ binary    ┆ H1~H2           ┆ cohen_kappa        ┆ 0.796    ┆ 0.756 ┆ 0.833 │
+│ binary    ┆ H1~DeepSeek     ┆ cohen_kappa        ┆ 0.804    ┆ 0.775 ┆ 0.834 │
+│ binary    ┆ H1~Gemini       ┆ cohen_kappa        ┆ 0.807    ┆ 0.773 ┆ 0.838 │
+│ binary    ┆ H2~DeepSeek     ┆ cohen_kappa        ┆ 0.803    ┆ 0.766 ┆ 0.838 │
+│ binary    ┆ H2~Gemini       ┆ cohen_kappa        ┆ 0.791    ┆ 0.754 ┆ 0.826 │
+│ binary    ┆ DeepSeek~Gemini ┆ cohen_kappa        ┆ 0.852    ┆ 0.818 ┆ 0.883 │
+│ binary    ┆ H2~Hybrid       ┆ cohen_kappa        ┆ 0.823    ┆ 0.786 ┆ 0.857 │
+│ binary    ┆ H1~Ensemble     ┆ cohen_kappa        ┆ 0.833    ┆ 0.800 ┆ 0.862 │
+│ binary    ┆ H2~Ensemble     ┆ cohen_kappa        ┆ 0.824    ┆ 0.787 ┆ 0.860 │
+│ score     ┆ H1~H2           ┆ cohen_kappa        ┆ 0.800    ┆ 0.769 ┆ 0.827 │
+│ score     ┆ H1~DeepSeek     ┆ cohen_kappa        ┆ 0.833    ┆ 0.808 ┆ 0.859 │
+│ score     ┆ H1~Gemini       ┆ cohen_kappa        ┆ 0.823    ┆ 0.798 ┆ 0.847 │
+│ score     ┆ H2~DeepSeek     ┆ cohen_kappa        ┆ 0.810    ┆ 0.779 ┆ 0.835 │
+│ score     ┆ H2~Gemini       ┆ cohen_kappa        ┆ 0.790    ┆ 0.760 ┆ 0.815 │
+│ score     ┆ DeepSeek~Gemini ┆ cohen_kappa        ┆ 0.850    ┆ 0.821 ┆ 0.875 │
+│ score     ┆ H2~Hybrid       ┆ cohen_kappa        ┆ 0.829    ┆ 0.802 ┆ 0.852 │
+│ score     ┆ H1~Ensemble     ┆ cohen_kappa        ┆ 0.845    ┆ 0.819 ┆ 0.869 │
+│ score     ┆ H2~Ensemble     ┆ cohen_kappa        ┆ 0.830    ┆ 0.803 ┆ 0.853 │
+│ fine      ┆ H1~H2           ┆ cohen_kappa        ┆ 0.313    ┆ 0.282 ┆ 0.342 │
+│ fine      ┆ H1~DeepSeek     ┆ cohen_kappa        ┆ 0.255    ┆ 0.229 ┆ 0.281 │
+│ …         ┆ …               ┆ …                  ┆ …        ┆ …     ┆ …     │
+│ fine_tree ┆ H1~DeepSeek     ┆ cohen_kappa        ┆ 0.381    ┆ 0.355 ┆ 0.405 │
+│ fine_tree ┆ H1~Gemini       ┆ cohen_kappa        ┆ 0.416    ┆ 0.391 ┆ 0.441 │
+│ fine_tree ┆ H2~DeepSeek     ┆ cohen_kappa        ┆ 0.501    ┆ 0.476 ┆ 0.524 │
+│ fine_tree ┆ H2~Gemini       ┆ cohen_kappa        ┆ 0.515    ┆ 0.491 ┆ 0.539 │
+│ fine_tree ┆ DeepSeek~Gemini ┆ cohen_kappa        ┆ 0.683    ┆ 0.660 ┆ 0.705 │
+│ fine_tree ┆ H2~Hybrid       ┆ cohen_kappa        ┆ 0.527    ┆ 0.502 ┆ 0.550 │
+│ fine_tree ┆ H1~Ensemble     ┆ cohen_kappa        ┆ 0.387    ┆ 0.361 ┆ 0.411 │
+│ fine_tree ┆ H2~Ensemble     ┆ cohen_kappa        ┆ 0.508    ┆ 0.485 ┆ 0.530 │
+│ binary    ┆ H1+H2           ┆ krippendorff_alpha ┆ 0.796    ┆ 0.756 ┆ 0.833 │
+│ binary    ┆ DeepSeek+Gemini ┆ krippendorff_alpha ┆ 0.852    ┆ 0.818 ┆ 0.883 │
+│ binary    ┆ all four        ┆ krippendorff_alpha ┆ 0.809    ┆ 0.783 ┆ 0.835 │
+│ score     ┆ H1+H2           ┆ krippendorff_alpha ┆ 0.799    ┆ 0.769 ┆ 0.827 │
+│ score     ┆ DeepSeek+Gemini ┆ krippendorff_alpha ┆ 0.850    ┆ 0.821 ┆ 0.875 │
+│ score     ┆ all four        ┆ krippendorff_alpha ┆ 0.818    ┆ 0.796 ┆ 0.837 │
+│ fine      ┆ H1+H2           ┆ krippendorff_alpha ┆ 0.297    ┆ 0.262 ┆ 0.330 │
+│ fine      ┆ DeepSeek+Gemini ┆ krippendorff_alpha ┆ 0.645    ┆ 0.623 ┆ 0.667 │
+│ fine      ┆ all four        ┆ krippendorff_alpha ┆ 0.388    ┆ 0.369 ┆ 0.405 │
+│ fine_tree ┆ H1+H2           ┆ krippendorff_alpha ┆ 0.405    ┆ 0.375 ┆ 0.434 │
+│ fine_tree ┆ DeepSeek+Gemini ┆ krippendorff_alpha ┆ 0.682    ┆ 0.659 ┆ 0.704 │
+│ fine_tree ┆ all four        ┆ krippendorff_alpha ┆ 0.480    ┆ 0.461 ┆ 0.498 │
+└───────────┴─────────────────┴────────────────────┴──────────┴───────┴───────┘
+shape: (22, 6)
+┌──────────────────────────┬─────────────────────────────────┬───────┬───────┬───────┬─────────────────┐
+│ condition                ┆ level                           ┆ kappa ┆ low   ┆ high  ┆ routed_to_human │
+│ ---                      ┆ ---                             ┆ ---   ┆ ---   ┆ ---   ┆ ---             │
+│ str                      ┆ str                             ┆ f64   ┆ f64   ┆ f64   ┆ f64             │
+╞══════════════════════════╪═════════════════════════════════╪═══════╪═══════╪═══════╪═════════════════╡
+│ gemini-3.5-flash|zero    ┆ binary (score 3 vs rest)        ┆ 0.834 ┆ 0.822 ┆ 0.845 ┆ 0.000           │
+│ gemini-3.5-flash|zero    ┆ score 0-3 (unweighted)          ┆ 0.701 ┆ 0.689 ┆ 0.713 ┆ 0.000           │
+│ gemini-3.5-flash|zero    ┆ score 0-3 (quadratic)           ┆ 0.818 ┆ 0.808 ┆ 0.827 ┆ 0.000           │
+│ gemini-3.5-flash|zero    ┆ subcategory (all 3.x merged)    ┆ 0.460 ┆ 0.450 ┆ 0.470 ┆ 0.000           │
+│ gemini-3.5-flash|zero    ┆ subcategory (fine)              ┆ 0.406 ┆ 0.396 ┆ 0.415 ┆ 0.000           │
+│ deepseek-v4.1-flash|zero ┆ binary (score 3 vs rest)        ┆ 0.836 ┆ 0.824 ┆ 0.847 ┆ 0.000           │
+│ deepseek-v4.1-flash|zero ┆ score 0-3 (unweighted)          ┆ 0.716 ┆ 0.704 ┆ 0.728 ┆ 0.000           │
+│ deepseek-v4.1-flash|zero ┆ score 0-3 (quadratic)           ┆ 0.834 ┆ 0.824 ┆ 0.843 ┆ 0.000           │
+│ deepseek-v4.1-flash|zero ┆ subcategory (all 3.x merged)    ┆ 0.447 ┆ 0.436 ┆ 0.457 ┆ 0.000           │
+│ deepseek-v4.1-flash|zero ┆ subcategory (fine)              ┆ 0.393 ┆ 0.382 ┆ 0.403 ┆ 0.000           │
+│ agree-or-human (zero)    ┆ binary (score 3 vs rest)        ┆ 0.906 ┆ 0.898 ┆ 0.915 ┆ 0.095           │
+│ agree-or-human (zero)    ┆ score 0-3 (unweighted)          ┆ 0.824 ┆ 0.814 ┆ 0.834 ┆ 0.095           │
+│ agree-or-human (zero)    ┆ score 0-3 (quadratic)           ┆ 0.900 ┆ 0.892 ┆ 0.907 ┆ 0.095           │
+│ agree-or-human (zero)    ┆ subcategory (all 3.x merged)    ┆ 0.548 ┆ 0.538 ┆ 0.557 ┆ 0.095           │
+│ agree-or-human (zero)    ┆ subcategory (fine)              ┆ 0.492 ┆ 0.483 ┆ 0.502 ┆ 0.095           │
+│ agree-or-human (zero)    ┆ binary (judge-accepted rows on… ┆ 0.897 ┆ 0.888 ┆ 0.906 ┆ 0.095           │
+│ ensemble-min (zero)      ┆ binary (score 3 vs rest)        ┆ 0.845 ┆ 0.833 ┆ 0.856 ┆ 0.000           │
+│ ensemble-min (zero)      ┆ score 0-3 (unweighted)          ┆ 0.722 ┆ 0.710 ┆ 0.735 ┆ 0.000           │
+│ ensemble-min (zero)      ┆ score 0-3 (quadratic)           ┆ 0.837 ┆ 0.827 ┆ 0.846 ┆ 0.000           │
+│ ensemble-min (zero)      ┆ subcategory (all 3.x merged)    ┆ 0.457 ┆ 0.447 ┆ 0.467 ┆ 0.000           │
+│ ensemble-min (zero)      ┆ subcategory (fine)              ┆ 0.402 ┆ 0.392 ┆ 0.412 ┆ 0.000           │
+│ ensemble-min (zero)      ┆ binary (judge-accepted rows on… ┆ 0.845 ┆ 0.833 ┆ 0.856 ┆ 0.000           │
+└──────────────────────────┴─────────────────────────────────┴───────┴───────┴───────┴─────────────────┘
+shape: (6, 4)
+┌─────────────────────────────────┬──────────┬────────┬────────┐
+│ statistic                       ┆ estimate ┆ low    ┆ high   │
+│ ---                             ┆ ---      ┆ ---    ┆ ---    │
+│ str                             ┆ f64      ┆ f64    ┆ f64    │
+╞═════════════════════════════════╪══════════╪════════╪════════╡
+│ DeepSeek_error_rate             ┆ 0.054    ┆ 0.050  ┆ 0.058  │
+│ Gemini_error_rate               ┆ 0.056    ┆ 0.052  ┆ 0.060  │
+│ both_wrong_rate                 ┆ 0.036    ┆ 0.033  ┆ 0.039  │
+│ share_of_DeepSeek_errors_Gemin… ┆ 0.662    ┆ 0.629  ┆ 0.692  │
+│ share_of_Gemini_errors_DeepSee… ┆ 0.644    ┆ 0.611  ┆ 0.676  │
+│ lift_over_independence          ┆ 11.858   ┆ 11.150 ┆ 12.656 │
+└─────────────────────────────────┴──────────┴────────┴────────┘
+shape: (18, 8)
+┌─────────────┬───────┬──────────────────┬──────────────┬───────────────────────┬────────────────────┬─────────────────────┬──────────────┐
+│ granularity ┆ level ┆ population_pairs ┆ sample_pairs ┆ population_rows_share ┆ sample_pairs_share ┆ weighted_rows_share ┆ oversampling │
+│ ---         ┆ ---   ┆ ---              ┆ ---          ┆ ---                   ┆ ---                ┆ ---                 ┆ ---          │
+│ str         ┆ f64   ┆ i64              ┆ i64          ┆ f64                   ┆ f64                ┆ f64                 ┆ f64          │
+╞═════════════╪═══════╪══════════════════╪══════════════╪═══════════════════════╪════════════════════╪═════════════════════╪══════════════╡
+│ coarse      ┆ 0.000 ┆ 44575            ┆ 15838        ┆ 0.701                 ┆ 0.624              ┆ 0.701               ┆ 0.784        │
+│ coarse      ┆ 1.000 ┆ 126              ┆ 126          ┆ 0.002                 ┆ 0.005              ┆ 0.002               ┆ 2.206        │
+│ coarse      ┆ 2.000 ┆ 4174             ┆ 3577         ┆ 0.086                 ┆ 0.141              ┆ 0.086               ┆ 1.890        │
+│ coarse      ┆ 3.000 ┆ 7088             ┆ 5831         ┆ 0.211                 ┆ 0.230              ┆ 0.211               ┆ 1.815        │
+│ label       ┆ 0.000 ┆ 5                ┆ 0            ┆ 0.000                 ┆ 0.000              ┆ 0.000               ┆ 0.000        │
+│ label       ┆ 0.100 ┆ 5210             ┆ 1774         ┆ 0.091                 ┆ 0.070              ┆ 0.091               ┆ 0.751        │
+│ label       ┆ 0.200 ┆ 11260            ┆ 4475         ┆ 0.206                 ┆ 0.176              ┆ 0.207               ┆ 0.877        │
+│ label       ┆ 0.300 ┆ 22544            ┆ 7102         ┆ 0.318                 ┆ 0.280              ┆ 0.319               ┆ 0.695        │
+│ label       ┆ 0.400 ┆ 5548             ┆ 2486         ┆ 0.086                 ┆ 0.098              ┆ 0.083               ┆ 0.988        │
+│ label       ┆ 1.000 ┆ 126              ┆ 126          ┆ 0.002                 ┆ 0.005              ┆ 0.002               ┆ 2.206        │
+│ label       ┆ 2.100 ┆ 728              ┆ 633          ┆ 0.016                 ┆ 0.025              ┆ 0.015               ┆ 1.918        │
+│ label       ┆ 2.200 ┆ 2014             ┆ 1726         ┆ 0.044                 ┆ 0.068              ┆ 0.044               ┆ 1.890        │
+│ label       ┆ 2.300 ┆ 1046             ┆ 887          ┆ 0.020                 ┆ 0.035              ┆ 0.020               ┆ 1.870        │
+│ label       ┆ 2.400 ┆ 394              ┆ 332          ┆ 0.007                 ┆ 0.013              ┆ 0.007               ┆ 1.859        │
+│ label       ┆ 3.000 ┆ 3713             ┆ 3029         ┆ 0.125                 ┆ 0.119              ┆ 0.125               ┆ 1.799        │
+│ label       ┆ 3.100 ┆ 3179             ┆ 2642         ┆ 0.081                 ┆ 0.104              ┆ 0.081               ┆ 1.833        │
+│ label       ┆ 3.200 ┆ 184              ┆ 153          ┆ 0.006                 ┆ 0.006              ┆ 0.006               ┆ 1.834        │
+│ label       ┆ 3.300 ┆ 12               ┆ 7            ┆ 0.000                 ┆ 0.000              ┆ 0.000               ┆ 1.287        │
+└─────────────┴───────┴──────────────────┴──────────────┴───────────────────────┴────────────────────┴─────────────────────┴──────────────┘
+shape: (1, 4)
+┌───────────┬───────┬─────────────────┬───────────────┐
+│ community ┆ pairs ┆ effective_pairs ┆ design_effect │
+│ ---       ┆ ---   ┆ ---             ┆ ---           │
+│ str       ┆ u32   ┆ f64             ┆ f64           │
+╞═══════════╪═══════╪═════════════════╪═══════════════╡
+│ Pooled    ┆ 25372 ┆ 17031.819       ┆ 1.490         │
+└───────────┴───────┴─────────────────┴───────────────┘
+shape: (2, 2)
+┌────────┬───────┐
+│ census ┆ count │
+│ ---    ┆ ---   │
+│ bool   ┆ u32   │
+╞════════╪═══════╡
+│ false  ┆ 110   │
+│ true   ┆ 96    │
+└────────┴───────┘
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/repro-audit-2026/repro-audit-2026/target/analysis/run_all.py", line 108, in <module>
+    main(stage=parser.parse_args().stage)
+  File "/home/runner/work/repro-audit-2026/repro-audit-2026/target/analysis/run_all.py", line 71, in main
+    run_judge_studies()
+  File "/home/runner/work/repro-audit-2026/repro-audit-2026/target/analysis/run_all.py", line 58, in run_judge_studies
+    native_counterfactual.run()
+  File "/home/runner/work/repro-audit-2026/repro-audit-2026/target/analysis/llm_judge/native_counterfactual.py", line 289, in run
+    metadata = load_corpus_metadata().set_index("community")
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/repro-audit-2026/repro-audit-2026/target/analysis/corpus.py", line 45, in load_corpus_metadata
+    raise ValueError(f"Corpus metadata has empty required values: {CORPUS_METADATA_PATH}")
+ValueError: Corpus metadata has empty required values: /home/runner/work/repro-audit-2026/repro-audit-2026/target/data/canonical/corpus_metadata.csv

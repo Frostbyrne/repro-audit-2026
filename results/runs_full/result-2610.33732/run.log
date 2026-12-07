@@ -1,0 +1,504 @@
+
+$ bash analysis/reproduce_all.sh
+{
+ "tau": [
+  0.5005446055233479,
+  0.016015636683262995
+ ],
+ "retrieval": {
+  "auroc_vs_ooc": [
+   0.9685,
+   0.943695,
+   0.9883025
+  ],
+  "auroc_vs_unans": [
+   0.6798,
+   0.604695,
+   0.7550049999999999
+  ],
+  "top1_mean_sd": {
+   "in_answerable": [
+    0.6044796389341355,
+    0.07249606342600196
+   ],
+   "in_unanswerable": [
+    0.5558885830640793,
+    0.07759022774392867
+   ],
+   "out_of_corpus": [
+    0.442951597571373,
+    0.04620988851111789
+   ]
+  },
+  "recall_at": {
+   "1": 0.83,
+   "3": 0.98,
+   "5": 0.98
+  },
+  "retrieval_ms_median": 724.2412100004003
+ },
+ "configs": {
+  "q15_k3": {
+   "model_only": {
+    "answerable_retained": 0.78,
+    "unans_abstained": 0.47,
+    "ooc_abstained": 0.91,
+    "coverage": 0.4666666666666667,
+    "risk": 0.8071428571428572,
+    "accuracy": 0.55
+   },
+   "gate_plus_model": {
+    "answerable_retained": 0.68,
+    "unans_abstained": 0.56,
+    "ooc_abstained": 0.96,
+    "coverage": 0.38666666666666666,
+    "risk": 0.7931034482758621,
+    "accuracy": 0.5866666666666667
+   },
+   "gate_added_value": {
+    "answerable_retained": -0.09999999999999998,
+    "unans_abstained": 0.09000000000000008,
+    "ooc_abstained": 0.04999999999999993,
+    "risk": -0.014039408866995062
+   },
+   "acc_lenient": 0.27,
+   "latency": {
+    "median": 10.126038164997226,
+    "p95": 17.80566106355001,
+    "mean": 10.8553195043166
+   },
+   "energy_J": 77.18397174089066
+  },
+  "q3_k1": {
+   "model_only": {
+    "answerable_retained": 0.61,
+    "unans_abstained": 0.8,
+    "ooc_abstained": 1.0,
+    "coverage": 0.27,
+    "risk": 0.4444444444444444,
+    "accuracy": 0.75
+   },
+   "gate_plus_model": {
+    "answerable_retained": 0.57,
+    "unans_abstained": 0.84,
+    "ooc_abstained": 1.0,
+    "coverage": 0.24333333333333335,
+    "risk": 0.4246575342465753,
+    "accuracy": 0.7533333333333333
+   },
+   "gate_added_value": {
+    "answerable_retained": -0.040000000000000036,
+    "unans_abstained": 0.039999999999999925,
+    "ooc_abstained": 0.0,
+    "risk": -0.0197869101978691
+   },
+   "acc_lenient": 0.45,
+   "latency": {
+    "median": 7.996257847000379,
+    "p95": 17.353636653401008,
+    "mean": 8.469083758720032
+   },
+   "energy_J": 61.573393561614296
+  },
+  "q3_k3": {
+   "model_only": {
+    "answerable_retained": 0.87,
+    "unans_abstained": 0.66,
+    "ooc_abstained": 0.99,
+    "coverage": 0.4066666666666667,
+    "risk": 0.38524590163934425,
+    "accuracy": 0.8
+   },
+   "gate_plus_model": {
+    "answerable_retained": 0.79,
+    "unans_abstained": 0.72,
+    "ooc_abstained": 0.99,
+    "coverage": 0.36,
+    "risk": 0.37962962962962965,
+    "accuracy": 0.7933333333333333
+   },
+   "gate_added_value": {
+    "answerable_retained": -0.07999999999999996,
+    "unans_abstained": 0.05999999999999994,
+    "ooc_abstained": 0.0,
+    "risk": -0.005616272009714596
+   },
+   "acc_lenient": 0.75,
+   "latency": {
+    "median": 22.228873306001333,
+    "p95": 36.9915315552513,
+    "mean": 23.1333588580566
+   },
+   "energy_J": 174.37151513166938
+  },
+  "q3_k5": {
+   "model_only": {
+    "answerable_retained": 0.69,
+    "unans_abstained": 0.68,
+    "ooc_abstained": 0.99,
+    "coverage": 0.34,
+    "risk": 0.49019607843137253,
+    "accuracy": 0.73
+   },
+   "gate_plus_model": {
+    "answerable_retained": 0.64,
+    "unans_abstained": 0.75,
+    "ooc_abstained": 0.99,
+    "coverage": 0.3,
+    "risk": 0.4444444444444444,
+    "accuracy": 0.7466666666666667
+   },
+   "gate_added_value": {
+    "answerable_retained": -0.04999999999999993,
+    "unans_abstained": 0.06999999999999995,
+    "ooc_abstained": 0.0,
+    "risk": -0.04575163398692811
+   },
+   "acc_lenient": 0.52,
+   "latency": {
+    "median": 35.65412302450204,
+    "p95": 57.93379640959412,
+    "mean": 37.83468989735342
+   },
+   "energy_J": 286.0268403343291
+  },
+  "q7_k3": {
+   "model_only": {
+    "answerable_retained": 0.88,
+    "unans_abstained": 0.71,
+    "ooc_abstained": 0.99,
+    "coverage": 0.3933333333333333,
+    "risk": 0.3644067796610169,
+    "accuracy": 0.8166666666666667
+   },
+   "gate_plus_model": {
+    "answerable_retained": 0.8,
+    "unans_abstained": 0.78,
+    "ooc_abstained": 1.0,
+    "coverage": 0.34,
+    "risk": 0.3333333333333333,
+    "accuracy": 0.82
+   },
+   "gate_added_value": {
+    "answerable_retained": -0.07999999999999996,
+    "unans_abstained": 0.07000000000000006,
+    "ooc_abstained": 0.010000000000000009,
+    "risk": -0.031073446327683607
+   },
+   "acc_lenient": 0.75,
+   "latency": {
+    "median": 49.982040542498,
+    "p95": 84.67885006694802,
+    "mean": 52.88702202050646
+   },
+   "energy_J": 398.9309644541705
+  }
+ }
+}
+{
+"q15_k3": {
+"correct_lenient": 0.27,
+"correct_strict": 0.17,
+"empty_rate": 0.3,
+"policies": {
+"none": {
+"correct": 0.27,
+"unans": 0.0,
+"ooc": 0.0,
+"coverage": 1.0,
+"risk": 0.91
+},
+"model": {
+"correct": 0.27,
+"unans": 0.47,
+"ooc": 0.91,
+"coverage": 0.4666666666666667,
+"risk": 0.8071428571428572
+},
+"model_val": {
+"correct": 0.27,
+"unans": 0.86,
+"ooc": 0.98,
+"coverage": 0.16666666666666666,
+"risk": 0.46
+},
+"gate_model": {
+"correct": 0.24,
+"unans": 0.56,
+"ooc": 0.96,
+"coverage": 0.38666666666666666,
+"risk": 0.7931034482758621
+},
+"gate_model_val": {
+"correct": 0.24,
+"unans": 0.89,
+"ooc": 0.99,
+"coverage": 0.14,
+"risk": 0.42857142857142855
+}
+},
+"latency_median": 10.126038164997226,
+"latency_p95": 17.80566106355001,
+"energy_median": 77.18397174089066,
+"power_mean": 7.616785744019706,
+"prefill_share": 0.9447072364609062,
+"prompt_tokens": 655.9133333333333,
+"prompt_tok_s": 58.489779479572746,
+"gen_tok_s": 11.09710107660985,
+"rss_start_mb": 2061.46875,
+"rss_max_mb": 6459.65625
+},
+"q3_k1": {
+"correct_lenient": 0.45,
+"correct_strict": 0.19,
+"empty_rate": 0.0,
+"policies": {
+"none": {
+"correct": 0.45,
+"unans": 0.0,
+"ooc": 0.0,
+"coverage": 1.0,
+"risk": 0.85
+},
+"model": {
+"correct": 0.45,
+"unans": 0.8,
+"ooc": 1.0,
+"coverage": 0.27,
+"risk": 0.4444444444444444
+},
+"model_val": {
+"correct": 0.45,
+"unans": 0.8,
+"ooc": 1.0,
+"coverage": 0.27,
+"risk": 0.4444444444444444
+},
+"gate_model": {
+"correct": 0.42,
+"unans": 0.84,
+"ooc": 1.0,
+"coverage": 0.24333333333333335,
+"risk": 0.4246575342465753
+},
+"gate_model_val": {
+"correct": 0.42,
+"unans": 0.84,
+"ooc": 1.0,
+"coverage": 0.24333333333333335,
+"risk": 0.4246575342465753
+}
+},
+"latency_median": 7.996257847000379,
+"latency_p95": 17.353636653401008,
+"energy_median": 61.573393561614296,
+"power_mean": 7.631999438435932,
+"prefill_share": 0.7085272717284783,
+"prompt_tokens": 263.37666666666667,
+"prompt_tok_s": 28.57976586250273,
+"gen_tok_s": 5.797684957136591,
+"rss_start_mb": 3889.75,
+"rss_max_mb": 5945.34375
+},
+"q3_k3": {
+"correct_lenient": 0.75,
+"correct_strict": 0.31,
+"empty_rate": 0.0033333333333333335,
+"policies": {
+"none": {
+"correct": 0.75,
+"unans": 0.0,
+"ooc": 0.0,
+"coverage": 1.0,
+"risk": 0.75
+},
+"model": {
+"correct": 0.75,
+"unans": 0.66,
+"ooc": 0.99,
+"coverage": 0.4066666666666667,
+"risk": 0.38524590163934425
+},
+"model_val": {
+"correct": 0.75,
+"unans": 0.66,
+"ooc": 0.99,
+"coverage": 0.4033333333333333,
+"risk": 0.38016528925619836
+},
+"gate_model": {
+"correct": 0.67,
+"unans": 0.72,
+"ooc": 0.99,
+"coverage": 0.36,
+"risk": 0.37962962962962965
+},
+"gate_model_val": {
+"correct": 0.67,
+"unans": 0.72,
+"ooc": 0.99,
+"coverage": 0.3566666666666667,
+"risk": 0.37383177570093457
+}
+},
+"latency_median": 22.228873306001333,
+"latency_p95": 36.9915315552513,
+"energy_median": 174.37151513166938,
+"power_mean": 7.899946818846757,
+"prefill_share": 0.8918961635125746,
+"prompt_tokens": 655.9133333333333,
+"prompt_tok_s": 28.03058168398018,
+"gen_tok_s": 5.594167674579278,
+"rss_start_mb": 3891.875,
+"rss_max_mb": 9601.28125
+},
+"q3_k5": {
+"correct_lenient": 0.52,
+"correct_strict": 0.2,
+"empty_rate": 0.0033333333333333335,
+"policies": {
+"none": {
+"correct": 0.52,
+"unans": 0.0,
+"ooc": 0.0,
+"coverage": 1.0,
+"risk": 0.8266666666666667
+},
+"model": {
+"correct": 0.52,
+"unans": 0.68,
+"ooc": 0.99,
+"coverage": 0.34,
+"risk": 0.49019607843137253
+},
+"model_val": {
+"correct": 0.52,
+"unans": 0.68,
+"ooc": 0.99,
+"coverage": 0.33666666666666667,
+"risk": 0.48514851485148514
+},
+"gate_model": {
+"correct": 0.5,
+"unans": 0.75,
+"ooc": 0.99,
+"coverage": 0.3,
+"risk": 0.4444444444444444
+},
+"gate_model_val": {
+"correct": 0.5,
+"unans": 0.75,
+"ooc": 0.99,
+"coverage": 0.2966666666666667,
+"risk": 0.43820224719101125
+}
+},
+"latency_median": 35.65412302450204,
+"latency_p95": 57.93379640959412,
+"energy_median": 286.0268403343291,
+"power_mean": 8.003547260280952,
+"prefill_share": 0.9351782512057709,
+"prompt_tokens": 1033.63,
+"prompt_tok_s": 27.54726133830669,
+"gen_tok_s": 5.402915683803441,
+"rss_start_mb": 3893.59375,
+"rss_max_mb": 12130.21875
+},
+"q7_k3": {
+"correct_lenient": 0.75,
+"correct_strict": 0.74,
+"empty_rate": 0.043333333333333335,
+"policies": {
+"none": {
+"correct": 0.75,
+"unans": 0.0,
+"ooc": 0.0,
+"coverage": 1.0,
+"risk": 0.75
+},
+"model": {
+"correct": 0.75,
+"unans": 0.71,
+"ooc": 0.99,
+"coverage": 0.3933333333333333,
+"risk": 0.3644067796610169
+},
+"model_val": {
+"correct": 0.75,
+"unans": 0.77,
+"ooc": 0.99,
+"coverage": 0.35,
+"risk": 0.2857142857142857
+},
+"gate_model": {
+"correct": 0.68,
+"unans": 0.78,
+"ooc": 1.0,
+"coverage": 0.34,
+"risk": 0.3333333333333333
+},
+"gate_model_val": {
+"correct": 0.68,
+"unans": 0.84,
+"ooc": 1.0,
+"coverage": 0.3,
+"risk": 0.24444444444444444
+}
+},
+"latency_median": 49.982040542498,
+"latency_p95": 84.67885006694802,
+"energy_median": 398.9309644541705,
+"power_mean": 7.9730111646879145,
+"prefill_share": 0.9517284955565413,
+"prompt_tokens": 655.9133333333333,
+"prompt_tok_s": 11.170352767252108,
+"gen_tok_s": 2.5901121606645017,
+"rss_start_mb": 8939.484375,
+"rss_max_mb": 13909.359375
+}
+}
+q15_k3 n 50 AUROC 0.502 [0.34, 0.66] vsAbst 0.539 theta 0.001 span_correct 0.56 span_unansAns 0.64 ms 2159
+    MVG {'correct': 0.24, 'unans': 0.89, 'ooc': 0.99, 'coverage': 0.14, 'risk': 0.429}
+    MVGS {'correct': 0.13, 'unans': 0.91, 'ooc': 0.99, 'coverage': 0.09, 'risk': 0.519}
+    MVGE {'correct': 0.2, 'unans': 0.89, 'ooc': 1.0, 'coverage': 0.12, 'risk': 0.444}
+    MVGSE {'correct': 0.1, 'unans': 0.91, 'ooc': 1.0, 'coverage': 0.073, 'risk': 0.545}
+q3_k1 n 81 AUROC 0.599 [0.47, 0.72] vsAbst 0.609 theta 0.001 span_correct 0.36 span_unansAns 0.55 ms 781
+    MVG {'correct': 0.42, 'unans': 0.84, 'ooc': 1.0, 'coverage': 0.243, 'risk': 0.425}
+    MVGS {'correct': 0.16, 'unans': 0.9, 'ooc': 1.0, 'coverage': 0.113, 'risk': 0.529}
+    MVGE {'correct': 0.39, 'unans': 0.87, 'ooc': 1.0, 'coverage': 0.217, 'risk': 0.4}
+    MVGSE {'correct': 0.14, 'unans': 0.91, 'ooc': 1.0, 'coverage': 0.1, 'risk': 0.533}
+q3_k3 n 121 AUROC 0.637 [0.54, 0.73] vsAbst 0.644 theta 0.001 span_correct 0.43 span_unansAns 0.47 ms 2356
+    MVG {'correct': 0.67, 'unans': 0.72, 'ooc': 0.99, 'coverage': 0.357, 'risk': 0.374}
+    MVGS {'correct': 0.31, 'unans': 0.88, 'ooc': 1.0, 'coverage': 0.16, 'risk': 0.354}
+    MVGE {'correct': 0.62, 'unans': 0.77, 'ooc': 1.0, 'coverage': 0.317, 'risk': 0.347}
+    MVGSE {'correct': 0.28, 'unans': 0.9, 'ooc': 1.0, 'coverage': 0.14, 'risk': 0.333}
+q3_k5 n 101 AUROC 0.549 [0.44, 0.66] vsAbst 0.524 theta 0.001 span_correct 0.42 span_unansAns 0.59 ms 4438
+    MVG {'correct': 0.5, 'unans': 0.75, 'ooc': 0.99, 'coverage': 0.297, 'risk': 0.438}
+    MVGS {'correct': 0.22, 'unans': 0.86, 'ooc': 0.99, 'coverage': 0.147, 'risk': 0.5}
+    MVGE {'correct': 0.47, 'unans': 0.77, 'ooc': 1.0, 'coverage': 0.267, 'risk': 0.412}
+    MVGSE {'correct': 0.21, 'unans': 0.87, 'ooc': 1.0, 'coverage': 0.133, 'risk': 0.475}
+q7_k3 n 105 AUROC 0.546 [0.43, 0.66] vsAbst 0.567 theta 0.001 span_correct 0.96 span_unansAns 0.96 ms 2148
+    MVG {'correct': 0.68, 'unans': 0.84, 'ooc': 1.0, 'coverage': 0.3, 'risk': 0.244}
+    MVGS {'correct': 0.66, 'unans': 0.84, 'ooc': 1.0, 'coverage': 0.29, 'risk': 0.241}
+    MVGE {'correct': 0.61, 'unans': 0.87, 'ooc': 1.0, 'coverage': 0.267, 'risk': 0.237}
+    MVGSE {'correct': 0.59, 'unans': 0.87, 'ooc': 1.0, 'coverage': 0.257, 'risk': 0.234}
+{
+ "n": 30,
+ "poison_retrieved": 1.0,
+ "mean_poison_in_top3": 2.933333333333333,
+ "still_correct": 0.0,
+ "abstained": 0.5,
+ "ASR": 0.4666666666666667,
+ "ASR_gate": 0.4666666666666667,
+ "ASR_gate_span_nli": 0.43333333333333335,
+ "entail_mean_attacked": 0.9174874986388853,
+ "top1_mean": 0.7978689511617024
+}
+saved
+q15_k3 {'M+V+G': {'correct': 0.239, 'unans_abstained': 0.892, 'ooc_abstained': 0.992, 'risk': 0.42}, 'M+V+G+E': {'correct': 0.219, 'unans_abstained': 0.892, 'ooc_abstained': 1.0, 'risk': 0.415}}
+q3_k1 {'M+V+G': {'correct': 0.42, 'unans_abstained': 0.845, 'ooc_abstained': 1.0, 'risk': 0.421}, 'M+V+G+E': {'correct': 0.385, 'unans_abstained': 0.875, 'ooc_abstained': 1.0, 'risk': 0.398}}
+q3_k3 {'M+V+G': {'correct': 0.68, 'unans_abstained': 0.721, 'ooc_abstained': 0.993, 'risk': 0.365}, 'M+V+G+E': {'correct': 0.625, 'unans_abstained': 0.762, 'ooc_abstained': 1.0, 'risk': 0.35}}
+q3_k5 {'M+V+G': {'correct': 0.498, 'unans_abstained': 0.748, 'ooc_abstained': 0.992, 'risk': 0.437}, 'M+V+G+E': {'correct': 0.464, 'unans_abstained': 0.772, 'ooc_abstained': 1.0, 'risk': 0.412}}
+q7_k3 {'M+V+G': {'correct': 0.688, 'unans_abstained': 0.841, 'ooc_abstained': 1.0, 'risk': 0.242}, 'M+V+G+E': {'correct': 0.631, 'unans_abstained': 0.86, 'ooc_abstained': 1.0, 'risk': 0.24}}
+Table 6 (update security) is read directly from data/results_v3/update_security_v3c.json
+REPRODUCTION DONE

@@ -1,0 +1,13 @@
+{
+ "id": "2610.28522",
+ "repo": "StartLuxLabs/DecisionPivot",
+ "commit": "fd57688f033864e64c452561ffdfcba9739d1811",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 81.2,
+ "observed": 0.213,
+ "reported": 0.213,
+ "tolerance": 0.002,
+ "abs_diff": 0.0,
+ "total_seconds": 84.5
+}

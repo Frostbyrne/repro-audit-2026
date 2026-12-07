@@ -1,0 +1,26 @@
+
+$ python3 -m pip install -e .
+Obtaining file:///home/runner/work/repro-audit-2026/repro-audit-2026/target
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Collecting arduino-router-bridge>=0.5.1 (from qfabric==1.1.0)
+  Downloading arduino_router_bridge-0.5.3-py3-none-any.whl.metadata (6.8 kB)
+Collecting msgpack>=1.0.0 (from arduino-router-bridge>=0.5.1->qfabric==1.1.0)
+  Downloading msgpack-1.2.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Downloading arduino_router_bridge-0.5.3-py3-none-any.whl (25 kB)
+Downloading msgpack-1.2.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (480 kB)
+Building wheels for collected packages: qfabric
+  Building editable for qfabric (pyproject.toml): started
+  Building editable for qfabric (pyproject.toml): finished with status 'done'
+  Created wheel for qfabric: filename=qfabric-1.1.0-0.editable-py3-none-any.whl size=9515 sha256=4b0bf5fcb537b51c5a37108a586e9fc91e02f387612ab7d7cac3173fed290c20
+  Stored in directory: /tmp/pip-ephem-wheel-cache-14mxt7ct/wheels/da/cf/45/d36e98e7a2768e157c72e97bb9422c1e13c57dc54f6e55bf42
+Successfully built qfabric
+Installing collected packages: msgpack, arduino-router-bridge, qfabric
+
+Successfully installed arduino-router-bridge-0.5.3 msgpack-1.2.4 qfabric-1.1.0

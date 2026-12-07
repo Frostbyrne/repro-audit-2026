@@ -1,0 +1,13 @@
+{
+ "id": "2610.07226",
+ "repo": "TSUITUENYUE/MWRL",
+ "commit": "f87bfd755699c1b46094fbcb51aad29734d32994",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 53.2,
+ "observed": 0.05537011953904369,
+ "reported": 0.06,
+ "tolerance": 0.005,
+ "abs_diff": 0.004629880460956311,
+ "total_seconds": 79.3
+}

@@ -1,0 +1,13 @@
+{
+ "id": "2611.17610",
+ "repo": "mahmoudsajjadi/pace",
+ "commit": "0a11bb9cab08e51ce6832d578ac237f3e2535fab",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 1.6,
+ "observed": -0.19504838284728104,
+ "reported": -0.195,
+ "tolerance": 0.0005,
+ "abs_diff": 4.838284728103659e-05,
+ "total_seconds": 17.3
+}

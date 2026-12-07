@@ -1,0 +1,29 @@
+
+$ cd reproducibility && python -m unittest discover -s data-repair -p 'test_*.py' -v && python reproduce.py
+test_all_800_law_inputs_evidence_complete (test_repair_inputs.InputRepairTests) ... ok
+test_complete_benchmark_and_original_hashes (test_repair_inputs.InputRepairTests) ... ok
+test_complete_regeneration_is_byte_identical (test_repair_inputs.InputRepairTests) ... ok
+test_control_fix_changes_exactly_16_excerpts (test_repair_inputs.InputRepairTests) ... ok
+test_jsonl_unicode_and_truncated_tail (test_repair_inputs.InputRepairTests) ... ok
+test_no_overwrite_of_different_artifact (test_repair_inputs.InputRepairTests) ... ok
+test_science_recovery_does_not_join_on_excerpt_alone (test_repair_inputs.InputRepairTests) ... ok
+test_surviving_frozen_inputs_and_two_missing_medicine_items (test_repair_inputs.InputRepairTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.146s
+
+OK
+/home/runner/work/repro-audit-2026/repro-audit-2026/target/reproducibility/results/analyze_controls.py:98: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  df[c] = df[c].fillna(False).astype(bool)
+/home/runner/work/repro-audit-2026/repro-audit-2026/target/reproducibility/results/analyze_controls.py:98: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  df[c] = df[c].fillna(False).astype(bool)
+/home/runner/work/repro-audit-2026/repro-audit-2026/target/reproducibility/results/analyze_controls.py:98: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  df[c] = df[c].fillna(False).astype(bool)
+/home/runner/work/repro-audit-2026/repro-audit-2026/target/reproducibility/results/analyze_controls.py:98: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  df[c] = df[c].fillna(False).astype(bool)
+/home/runner/work/repro-audit-2026/repro-audit-2026/target/reproducibility/results/analyze_controls.py:98: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  df[c] = df[c].fillna(False).astype(bool)
+/home/runner/work/repro-audit-2026/repro-audit-2026/target/reproducibility/results/analyze_controls.py:98: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  df[c] = df[c].fillna(False).astype(bool)
+Verified main rows, regenerated paired analyses and appendix tables without network/API calls.
+Clean pooled effect with item clustering: 4.95 [2.68, 7.36] pp

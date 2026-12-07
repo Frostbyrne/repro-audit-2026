@@ -1,0 +1,13 @@
+{
+ "id": "2610.40488",
+ "repo": "ArtKanke/rTaste",
+ "commit": "641f2c6d23ce50da59f57e1bb36220cc98d38146",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.5,
+ "observed": 0.71,
+ "reported": 0.71,
+ "tolerance": 0.005,
+ "abs_diff": 0.0,
+ "total_seconds": 1.0
+}

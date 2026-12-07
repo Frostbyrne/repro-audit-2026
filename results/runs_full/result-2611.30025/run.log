@@ -1,0 +1,14 @@
+
+$ python run_dawin_experiments.py --backbone mlp --task damped_oscillator --precision bf16 --epochs 100 --hidden-dim 128 --num-layers 2 --laplacian-weight 1e-4 --seeds 101 102 103 104 105 106 107 108 109 110 --comparators relu_mlp --out-dir results_dawin
+[Warning] --precision bf16 requested on cpu; falling back to fp32.
+Device: cpu | Requested precision: bf16 | Active precision: fp32
+Target DAWIN (mlp) parameter count: 202,502
+[dawin | seed=101 | fp32] val=0.11762 | test=0.73680 | dt_shuf_delta=+0.48151
+[dawin | seed=102 | fp32] val=0.12010 | test=0.77632 | dt_shuf_delta=+0.46310
+[dawin | seed=103 | fp32] val=0.11683 | test=0.74218 | dt_shuf_delta=+0.47187
+[dawin | seed=104 | fp32] val=0.11888 | test=0.75352 | dt_shuf_delta=+0.46061
+[dawin | seed=105 | fp32] val=0.12256 | test=0.73506 | dt_shuf_delta=+0.48738
+[dawin | seed=106 | fp32] val=0.11707 | test=0.74225 | dt_shuf_delta=+0.46548
+[dawin | seed=107 | fp32] val=0.11938 | test=0.73231 | dt_shuf_delta=+0.49303
+[dawin | seed=108 | fp32] val=0.11930 | test=0.80336 | dt_shuf_delta=+0.42044
+[dawin | seed=109 | fp32] val=0.11878 | test=0.72280 | dt_shuf_delta=+0.49945

@@ -1,0 +1,6 @@
+
+$ python scripts/seed_tables.py
+s1 {'OBB': 0.3124, 'ENVELOPE': 0.2527, 'HBBPBD': 0.2523} {'finetune': 0.1271, 'format_switch': 0.0004, 'orientation': 0.0597, 'total': 0.1872}
+s2 {'OBB': 0.3062, 'ENVELOPE': 0.2476, 'HBBPBD': 0.2484} {'finetune': 0.1231, 'format_switch': -0.0009, 'orientation': 0.0587, 'total': 0.181}
+s3 {'OBB': 0.2898, 'ENVELOPE': 0.2442, 'HBBPBD': 0.2493} {'finetune': 0.1241, 'format_switch': -0.0051, 'orientation': 0.0456, 'total': 0.1645}
+seed 1 reproduces the submitted Tables 2-3; wrote experiments/analysis/SEED_TABLES.json

@@ -1,0 +1,13 @@
+{
+ "id": "2609.35347",
+ "repo": "LiXin97/DN-MOPD",
+ "commit": "7a973203a765f6d54ec6e5457debd5015f90b667",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.4,
+ "observed": 2.36,
+ "reported": 2.36,
+ "tolerance": 0.01,
+ "abs_diff": 0.0,
+ "total_seconds": 5.8
+}

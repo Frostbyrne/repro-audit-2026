@@ -1,0 +1,6 @@
+
+$ python -m deepmem.checks --config configs/paper_r2.json --test params --device cpu
+{
+  "parameters": 100158582,
+  "bottleneck_parameters": 69280
+}

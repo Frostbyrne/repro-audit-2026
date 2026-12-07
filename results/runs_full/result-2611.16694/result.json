@@ -1,0 +1,13 @@
+{
+ "id": "2611.16694",
+ "repo": "yupengtang/when-expert-disagreement-hurts",
+ "commit": "e956132d5fec4e1c95c2341dd5452cc822df7b65",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 18.8,
+ "observed": 4.95,
+ "reported": 4.95,
+ "tolerance": 0.005,
+ "abs_diff": 0.0,
+ "total_seconds": 36.7
+}

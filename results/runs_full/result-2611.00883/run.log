@@ -1,0 +1,35 @@
+
+$ python run.py --preset paper --benchmarks arc-challenge --output results/arc_paper && cat results/arc_paper/summary.md
+arc-challenge     2% k=23    10000 seeds complete
+arc-challenge     5% k=59    10000 seeds complete
+arc-challenge    10% k=117   10000 seeds complete
+arc-challenge    15% k=176   10000 seeds complete
+arc-challenge    20% k=234   10000 seeds complete
+arc-challenge    50% k=586   10000 seeds complete
+Results: /home/runner/work/repro-audit-2026/repro-audit-2026/target/results/arc_paper/summary.md
+# BestRand Results
+
+Seeds 0–9999; five construction models and twenty test models.
+
+MAE is in percentage points (lower is better). Benchmarks have equal weight.
+
+| Method | Retained | MAE | Benchmark std. | Spearman | Above Random mean | Above Random q70 |
+|---|---:|---:|---:|---:|---:|---:|
+| BestRand | 2% | 6.246 | N/A | 0.921 | 16.9% | 9.2% |
+| Random | 2% | 7.729 | N/A | 0.920 | 39.3% | 30.0% |
+| BestRand | 5% | 3.823 | N/A | 0.961 | 16.4% | 9.0% |
+| Random | 5% | 4.727 | N/A | 0.961 | 39.2% | 30.0% |
+| BestRand | 10% | 2.607 | N/A | 0.977 | 14.7% | 7.7% |
+| Random | 10% | 3.257 | N/A | 0.978 | 39.1% | 30.0% |
+| BestRand | 15% | 2.033 | N/A | 0.985 | 12.7% | 6.5% |
+| Random | 15% | 2.584 | N/A | 0.985 | 38.6% | 30.0% |
+| BestRand | 20% | 1.669 | N/A | 0.989 | 9.5% | 4.5% |
+| Random | 20% | 2.189 | N/A | 0.988 | 39.0% | 30.0% |
+| BestRand | 50% | 0.814 | N/A | 0.996 | 6.9% | 2.8% |
+| Random | 50% | 1.092 | N/A | 0.996 | 38.9% | 30.0% |
+| BestRand | Mean | 2.865 | 1.936 | 0.972 | 12.9% | 6.6% |
+| Random | Mean | 3.596 | 2.356 | 0.971 | 39.0% | 30.0% |
+
+High-error probabilities use Random's mean and linearly interpolated 70th-percentile MAE as thresholds within each benchmark and budget; comparisons use strict >.
+
+Std. is across benchmark means at each ratio, and across benchmark–budget means in the Mean row. Undefined Spearman entries and their affected averages are N/A.

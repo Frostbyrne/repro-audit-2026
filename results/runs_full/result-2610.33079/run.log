@@ -1,0 +1,12 @@
+
+$ python analysis/decode_amplification.py --output-dir outputs/analysis
+sweep   T_I   K   stride   E[A_seq]   E[A_sparse]   E[A_DDRA]   E[A_LeRobot]
+stride  32  10        1     2.800000     1.500000     1.193750     1.050000
+stride  32  10       30    16.400000     5.043750     2.009375     1.500000
+Wrote outputs/analysis/theoretical_amplification_stride.csv
+frames  32   1        4    17.468750     6.000000     2.937500     1.500000
+frames  32  30        4     4.188542     2.375000     1.155208     1.500000
+Wrote outputs/analysis/theoretical_amplification_frames.csv
+period   1  10        4     1.000000     1.000000     1.000000     1.500000
+period  32  10        4     5.128125     2.625000     1.278125     1.500000
+Wrote outputs/analysis/theoretical_amplification_period.csv

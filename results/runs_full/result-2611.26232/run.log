@@ -1,0 +1,123 @@
+
+$ python -m itpd.experiments run configs/main_setting.yaml --out out/main_setting --methods ITPD --M 500 && python -m itpd.experiments table configs/main_setting.yaml --runs out/main_setting --compare
+standard_N20_T16_lag1_in_degree1_nonstationary/g00/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree1_nonstationary/g01/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree1_nonstationary/g02/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree1_nonstationary/g03/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree1_nonstationary/g04/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree1_nonstationary/g05/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree1_nonstationary/g06/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree1_nonstationary/g07/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree1_nonstationary/g08/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree1_nonstationary/g09/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree1_nonstationary/g10/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree1_nonstationary/g11/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree1_nonstationary/g12/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree1_nonstationary/g13/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree1_nonstationary/g14/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree1_nonstationary/g15/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree1_nonstationary/g16/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree1_nonstationary/g17/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree1_nonstationary/g18/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree1_nonstationary/g19/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree2_nonstationary/g00/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree2_nonstationary/g01/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree2_nonstationary/g02/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree2_nonstationary/g03/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree2_nonstationary/g04/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree2_nonstationary/g05/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree2_nonstationary/g06/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree2_nonstationary/g07/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree2_nonstationary/g08/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree2_nonstationary/g09/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree2_nonstationary/g10/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree2_nonstationary/g11/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree2_nonstationary/g12/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree2_nonstationary/g13/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree2_nonstationary/g14/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree2_nonstationary/g15/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree2_nonstationary/g16/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree2_nonstationary/g17/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree2_nonstationary/g18/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree2_nonstationary/g19/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree3_nonstationary/g00/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree3_nonstationary/g01/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree3_nonstationary/g02/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree3_nonstationary/g03/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree3_nonstationary/g04/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree3_nonstationary/g05/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree3_nonstationary/g06/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree3_nonstationary/g07/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree3_nonstationary/g08/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree3_nonstationary/g09/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree3_nonstationary/g10/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree3_nonstationary/g11/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree3_nonstationary/g12/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree3_nonstationary/g13/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree3_nonstationary/g14/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree3_nonstationary/g15/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree3_nonstationary/g16/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree3_nonstationary/g17/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree3_nonstationary/g18/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree3_nonstationary/g19/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree5_nonstationary/g00/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree5_nonstationary/g01/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree5_nonstationary/g02/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree5_nonstationary/g03/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree5_nonstationary/g04/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree5_nonstationary/g05/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree5_nonstationary/g06/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree5_nonstationary/g07/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree5_nonstationary/g08/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree5_nonstationary/g09/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree5_nonstationary/g10/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree5_nonstationary/g11/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree5_nonstationary/g12/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree5_nonstationary/g13/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree5_nonstationary/g14/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree5_nonstationary/g15/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree5_nonstationary/g16/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree5_nonstationary/g17/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree5_nonstationary/g18/M500/fisherz/ITPD.json: ok
+standard_N20_T16_lag1_in_degree5_nonstationary/g19/M500/fisherz/ITPD.json: ok
+80 runs written, 0 finished runs skipped
+Table: mean F1 in the main finite data setting
+3600 runs: 3520 missing, 80 with a result
+
+f1
+in_degree  M    method  graphs  mean   lo     hi     expected  difference
+1          500  ITPD    20      0.995  0.993  0.996  0.995     +0.0e+00
+2          500  ITPD    20      0.992  0.991  0.993  0.992     +0.0e+00
+3          500  ITPD    20      0.985  0.984  0.986  0.985     +0.0e+00
+5          500  ITPD    20      0.961  0.959  0.962  0.961     +0.0e+00
+
+Table: unique CI tests per candidate and conditioning set sizes in the main finite data setting
+880 runs: 880 missing
+
+Figure: mean F1 against wall-clock time in the main setting (Pareto frontier)
+520 runs: 40 with a result, 480 missing
+
+f1
+in_degree  M    method  graphs  mean   expected  difference
+2          500  ITPD    20      0.992  0.992     +0.0e+00
+5          500  ITPD    20      0.961  0.961     +0.0e+00
+
+seconds
+in_degree  M    method  graphs  mean
+2          500  ITPD    20      1.901
+5          500  ITPD    20      2.148
+
+Figure: mean F1 against unique CI tests per candidate in the main setting
+360 runs: 40 with a result, 320 missing
+
+f1
+in_degree  M    method  graphs  mean   expected  difference
+2          500  ITPD    20      0.992  0.992     +0.0e+00
+5          500  ITPD    20      0.961  0.961     +0.0e+00
+
+unique_per_candidate
+in_degree  M    method  graphs  mean   expected  difference
+2          500  ITPD    20      1.335  1.335     +0.0e+00
+5          500  ITPD    20      1.376  1.376     +0.0e+00
+
+6 means compared with the expected means: largest absolute difference 0.0e+00; 0 with another number of graphs; 0 with another better level

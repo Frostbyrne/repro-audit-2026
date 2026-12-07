@@ -1,0 +1,9 @@
+{
+ "id": "2609.25716",
+ "repo": "JHLew/FoMo",
+ "commit": "715be0fae5496513c47f28d2c51023ebf2f5b89a",
+ "stage": "install_failed",
+ "install_error_cmd": "huggingface-cli download chaofengc/IQA-PyTorch-Datasets --repo-type dataset --include csiq.tgz --local-dir ./hf_iqa",
+ "install_rc": 127,
+ "total_seconds": 50.2
+}

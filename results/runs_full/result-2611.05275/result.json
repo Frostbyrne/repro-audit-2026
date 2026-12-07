@@ -1,0 +1,13 @@
+{
+ "id": "2611.05275",
+ "repo": "InfRec-Cardinal/route-anything",
+ "commit": "e137f3f83c4b62dc1b3ab885d030ccfec64f23e9",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 79.3,
+ "observed": 19.38,
+ "reported": 19.38,
+ "tolerance": 0.019379999999999998,
+ "abs_diff": 0.0,
+ "total_seconds": 111.9
+}

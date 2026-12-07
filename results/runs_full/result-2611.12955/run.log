@@ -1,0 +1,20 @@
+
+$ python src/evaluate.py --dataset Epilepsy --artifact checkpoints/Epilepsy/pipeline_best.pt --density checkpoints/Epilepsy/density_model_best.pt --split test
+
+============================================================
+  ConceptTime evaluation  |  Epilepsy  |  split=test
+============================================================
+GaussianDensityModel[transformer(n_head=8)]: 810,626 params  (n_layer=4 n_embd=128 n_channels=1)
+Loaded density model  val_loss=-1.7444  epoch=19
+  M=32  K=8  patcher=entropy  boundary=surprise  sig_mode=surprise_full  encoder=direct
+[test] Epilepsy: 2300 samples  T=178  C=1
+
+  Labels        Accuracy    Macro-F1
+  ----------------------------------
+TransformerClassifier: 102,850 params  (M=32 K=8 d=64 L=2 cls=2)
+  1%              97.78%      96.57%
+TransformerClassifier: 102,850 params  (M=32 K=8 d=64 L=2 cls=2)
+  5%              97.52%      96.22%
+TransformerClassifier: 102,850 params  (M=32 K=8 d=64 L=2 cls=2)
+  Full            98.30%      97.37%
+

@@ -1,0 +1,9 @@
+{
+ "id": "2609.28470",
+ "repo": "Handshake-AI-Research/studentbench",
+ "commit": "a3c0e638a6a9d76c42cdcb633781f2a392aefa3e",
+ "stage": "install_timeout",
+ "install_error_cmd": "python download_data.py --output data",
+ "install_rc": "timeout",
+ "total_seconds": 1200.0
+}

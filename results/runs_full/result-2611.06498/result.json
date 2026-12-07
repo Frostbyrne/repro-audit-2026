@@ -1,0 +1,13 @@
+{
+ "id": "2611.06498",
+ "repo": "securagenai/signed-but-steerable",
+ "commit": "855fc42c4439ca2fa95a3dd2fefba44e86c92854",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 15.2,
+ "observed": 0.857,
+ "reported": 0.86,
+ "tolerance": 0.005,
+ "abs_diff": 0.0030000000000000027,
+ "total_seconds": 68.9
+}

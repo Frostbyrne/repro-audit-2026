@@ -1,0 +1,13 @@
+{
+ "id": "2611.05791",
+ "repo": "mohanji/flyhash-agent-memory",
+ "commit": "326468fd652570adb866d8eba5e710c1cd3a5266",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 81.8,
+ "observed": 0.324,
+ "reported": 0.324,
+ "tolerance": 0.012,
+ "abs_diff": 0.0,
+ "total_seconds": 94.0
+}

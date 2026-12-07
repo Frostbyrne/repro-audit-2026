@@ -1,0 +1,13 @@
+{
+ "id": "2609.37040",
+ "repo": "federicotorrielli/nla-token-selector",
+ "commit": "3511a02e8cc5df9295f2e13feca088f79f2b0748",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 28.4,
+ "observed": 0.239,
+ "reported": 0.239,
+ "tolerance": 0.0005,
+ "abs_diff": 0.0,
+ "total_seconds": 65.8
+}

@@ -1,0 +1,13 @@
+{
+ "id": "2609.27490",
+ "repo": "EthanNing/WhatWorkedBench",
+ "commit": "ddb68ea0f59965d2270b0334ed1fb1b4de56dd8c",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.2,
+ "observed": 0.7987873830589997,
+ "reported": 0.799,
+ "tolerance": 0.0015,
+ "abs_diff": 0.00021261694100038753,
+ "total_seconds": 6.6
+}

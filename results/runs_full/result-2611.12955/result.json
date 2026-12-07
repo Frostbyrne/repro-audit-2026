@@ -1,0 +1,13 @@
+{
+ "id": "2611.12955",
+ "repo": "Sachithx/ConceptTime",
+ "commit": "59392d38a67642186dadb3257a1d2e54609774b7",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 22.5,
+ "observed": 98.3,
+ "reported": 98.39,
+ "tolerance": 0.35,
+ "abs_diff": 0.09000000000000341,
+ "total_seconds": 56.0
+}

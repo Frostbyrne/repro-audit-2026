@@ -1,0 +1,13 @@
+{
+ "id": "2611.30488",
+ "repo": "morninghut/ic-dataset-audit",
+ "commit": "187e4018f6e71d7cb50a22d46081523eed507e3a",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 1004.1,
+ "observed": 0.5469532608395914,
+ "reported": 0.55,
+ "tolerance": 0.006,
+ "abs_diff": 0.0030467391604086513,
+ "total_seconds": 1072.3
+}

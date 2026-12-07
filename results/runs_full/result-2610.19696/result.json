@@ -1,0 +1,13 @@
+{
+ "id": "2610.19696",
+ "repo": "LiXin97/SYNC",
+ "commit": "36f884c45b02b2961c47e1a7821b886672469bd6",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 2.2,
+ "observed": 81.2,
+ "reported": 81.2,
+ "tolerance": 0.08120000000000001,
+ "abs_diff": 0.0,
+ "total_seconds": 11.8
+}

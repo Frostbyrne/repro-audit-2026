@@ -1,0 +1,23 @@
+
+$ rm -f analysis/results/human_alignment.json && python analysis/reproduce.py && python -c "import json; d=json.load(open('analysis/results/human_alignment.json')); r=[x for x in d['alignment'] if x['evaluator']=='ego2act' and x['axis']=='final'][0]; print('EGO2ACT_FINAL_PEARSON=%.4f' % r['pearson'])"
+ok    leaderboard                      Table 2 (leaderboard)
+ok    build_human_alignment            Table 3, backbone ablation, alignment figure data
+ok    build_confidence_intervals       confidence intervals
+ok    build_trial_instability          Figure 4b data (3-seed stability)
+ok    build_task_physics_scatter       Figure 4a data (Task vs Physics)
+ok    build_benchmark_statistics       Figure 2 statistics
+ok    build_case_features              task-feature tables
+ok    build_robustness                 robustness and ranking agreement
+ok    build_validation_checks          score coverage and validation checks
+skip  build_gate_ablation              needs the judge traces: run `ego2act data pull --subset traces`
+ok    build_prompt_expansion           prompt-expansion diagnostic
+skip  build_subgoal_action_types       needs the judge traces: run `ego2act data pull --subset traces`
+ok    build_physics_controls           physics negative controls
+skip  build_plan_stability             needs the judge traces: run `ego2act data pull --subset traces`
+ok    build_repeatability              judge repeatability
+ok    build_inline_claims              numbers quoted in the text (inline_claims.json)
+ok    build_prompt_appendix            appendix prompt listings (tables/judge_prompts.tex, baseline_prompts.tex)
+ok    build_paper_tables               every paper table as a compile-ready .tex (tables/*.tex)
+
+15 of 18 builders finished, 3 skipped (traces missing). Outputs in analysis/results/.
+EGO2ACT_FINAL_PEARSON=0.6864

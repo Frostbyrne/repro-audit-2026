@@ -1,0 +1,7 @@
+
+$ cd notebooks && jupyter nbconvert --to notebook --execute esa_worldcereal_morocco_cereals_medium_model_training_and_evaluation.ipynb --output executed.ipynb --ExecutePreprocessor.timeout=-1 && python -c "import pandas as pd; d=pd.read_csv('artifacts/best_models_summary.csv'); r=d[d.crop_name=='Barley (Rainfed)'].iloc[0]; print('MODEL', r.model_name); print('BARLEY_MAE', r.MAE)"
+[NbConvertApp] Converting notebook esa_worldcereal_morocco_cereals_medium_model_training_and_evaluation.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 107458 bytes to executed.ipynb
+MODEL LightGBM
+BARLEY_MAE 0.040212871471789834

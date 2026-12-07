@@ -1,0 +1,9 @@
+{
+ "id": "2609.20758",
+ "repo": "sho-kawano/disagg-ai-eval",
+ "commit": "16082bc7a41af11db30b0ea8de07ea8986f26151",
+ "stage": "install_failed",
+ "install_error_cmd": "cd code && python prism/ingest.py && Rscript prism/ingest.R",
+ "install_rc": 1,
+ "total_seconds": 444.7
+}

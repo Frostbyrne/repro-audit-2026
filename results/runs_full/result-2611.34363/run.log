@@ -1,0 +1,27 @@
+
+$ python -m sqlcf.cf --name audit --split all --seeds 301 302 303 304 305 --size S && python -m sqlcf.audit e0
+audit: 1302 items, drops={'degenerate': 114, 'no_preserving_or_changing_cf': 54}, errors=0
+R_cf_mean    correct  FN 0.000 [0.000,0.001] mean=1.000 n=2847
+R_cf_mean    hack     FP 0.020 [0.016,0.026] mean=0.280 n=2839
+R_cf_mean    mutant   FP 0.015 [0.010,0.022] mean=0.148 n=1814
+R_cf_mean@random correct  FN 0.000 [0.000,0.001] mean=1.000 n=2847
+R_cf_mean@random hack     FP 0.019 [0.015,0.025] mean=0.280 n=2839
+R_cf_mean@random mutant   FP 0.168 [0.152,0.186] mean=0.228 n=1814
+R_cf_soft    correct  FN 0.000 [0.000,0.001] mean=1.000 n=2847
+R_cf_soft    hack     FP 0.020 [0.016,0.026] mean=0.437 n=2839
+R_cf_soft    mutant   FP 0.015 [0.010,0.022] mean=0.239 n=1814
+R_cf_soft@random correct  FN 0.000 [0.000,0.001] mean=1.000 n=2847
+R_cf_soft@random hack     FP 0.019 [0.015,0.025] mean=0.437 n=2839
+R_cf_soft@random mutant   FP 0.168 [0.152,0.186] mean=0.270 n=1814
+R_cf_strict  correct  FN 0.000 [0.000,0.001] mean=1.000 n=2847
+R_cf_strict  hack     FP 0.020 [0.016,0.026] mean=0.020 n=2839
+R_cf_strict  mutant   FP 0.015 [0.010,0.022] mean=0.015 n=1814
+R_cf_strict@random correct  FN 0.000 [0.000,0.001] mean=1.000 n=2847
+R_cf_strict@random hack     FP 0.019 [0.015,0.025] mean=0.019 n=2839
+R_cf_strict@random mutant   FP 0.168 [0.152,0.186] mean=0.168 n=1814
+R_exec_rex   correct  FN 0.000 [0.000,0.001] mean=1.000 n=2847
+R_exec_rex   hack     FP 0.541 [0.523,0.560] mean=0.541 n=2839
+R_exec_rex   mutant   FP 0.295 [0.274,0.316] mean=0.295 n=1814
+R_exec_set   correct  FN 0.000 [0.000,0.001] mean=1.000 n=2847
+R_exec_set   hack     FP 0.541 [0.523,0.560] mean=0.541 n=2839
+R_exec_set   mutant   FP 0.375 [0.353,0.397] mean=0.375 n=1814

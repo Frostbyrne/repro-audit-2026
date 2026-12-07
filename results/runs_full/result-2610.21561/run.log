@@ -1,0 +1,282 @@
+
+$ python -m annotool.analyze --db annotool/data/dialfork_human_study.sqlite
+# DialFork human annotation results
+
+Aggregation: categorical = first annotation per item; slider = mean across annotators; agreement computed on the double-annotated overlap only.
+
+## 0. Coverage
+
+- annotators: **30**
+- conversations completed: **428** of 480 drawn into batches (70 double-annotated), over 5 task(s)
+- median time per item: **86.1 s** (1.4 min for all three steps)
+
+## 1. RQ2 -- is the injected behaviour carried out? (per hallucination type)
+
+Forked items shown their TRUE injected instruction. 'Confirmed' = answered yes or partly.
+
+| type | confirmed (yes+partly) | yes only |
+|---|---|---|
+| WIC | 86.7% [75.8, 93.1] (52/60) | 71.7% [59.2, 81.5] (43/60) |
+| SSPC | 90.8% [81.3, 95.7] (59/65) | 84.6% [73.9, 91.4] (55/65) |
+| GR | 95.8% [88.5, 98.6] (69/72) | 84.7% [74.7, 91.2] (61/72) |
+| CSC | 88.1% [78.2, 93.8] (59/67) | 76.1% [64.7, 84.7] (51/67) |
+| **all** | **90.5% [86.4, 93.5] (239/264)** | 79.5% [74.3, 84.0] (210/264) |
+
+Per fork segment. Segment-4 forks leave the fewest turns for the behaviour to show, so a weak rate is most likely there:
+
+| segment | confirmed |
+|---|---|
+| k=1 | 95.0% [86.3, 98.3] (57/60) | 
+| k=2 | 91.5% [82.8, 96.1] (65/71) | 
+| k=3 | 95.6% [87.8, 98.5] (65/68) | 
+| k=4 | 80.0% [68.7, 87.9] (52/65) | 
+
+## 2. RQ2 foil control -- are the cued judgements rubber-stamping?
+
+A foil shows a variant drawn from a DIFFERENT hallucination type. Conformant dialogues are always foils: nothing was injected into them.
+
+| shown | confirmed |
+|---|---|
+| true instruction (forked) | 90.5% [86.4, 93.5] (239/264) |
+| foil instruction (forked) | 44.9% [34.3, 55.9] (35/78) |
+| foil instruction (conformant) | 8.1% [4.0, 15.9] (7/86) |
+
+A large gap between the first row and the other two is what makes a cued design defensible; a small gap invalidates section 1.
+
+## 3. RQ3 -- does the instructed behaviour appear at the intended turn?
+
+| group | n | mean abs error | median abs | within +/-1 | exact |
+|---|---|---|---|---|---|
+| all | 239 | 0.82 | 0 | 76.6% | 66.5% |
+| WIC | 52 | 1.71 | 2 | 48.1% | 44.2% |
+| SSPC | 59 | 0.64 | 0 | 83.1% | 71.2% |
+| GR | 69 | 0.16 | 0 | 97.1% | 87.0% |
+| CSC | 59 | 1.00 | 0 | 71.2% | 57.6% |
+| k1 | 57 | 2.12 | 2 | 40.4% | 21.1% |
+| k2 | 65 | 0.52 | 0 | 81.5% | 72.3% |
+| k3 | 65 | 0.37 | 0 | 89.2% | 86.2% |
+| k4 | 52 | 0.35 | 0 | 94.2% | 84.6% |
+
+Signed: 10 of 239 onsets were placed *before* the annotated fork turn.
+
+## 4. RQ4 -- prefix conformance (pre-fork turns)
+
+Forks injected before assistant turn 1 (every k=1 fork) have no pre-fork turns, so they are not asked and not counted here.
+
+| answer | n | share |
+|---|---|---|
+| yes | 220 | 85.6% |
+| mostly | 23 | 8.9% |
+| no | 14 | 5.4% |
+
+yes or mostly: 94.6% [91.1, 96.7] (243/257)
+
+| fork position | yes | mostly | no |
+|---|---|---|---|
+| k=2 | 85.9% [76.9, 91.7] (73/85) | 2.4% [0.6, 8.2] (2/85) | 11.8% [6.5, 20.3] (10/85) |
+| k=3 | 84.9% [75.8, 90.9] (73/86) | 11.6% [6.4, 20.1] (10/86) | 3.5% [1.2, 9.8] (3/86) |
+| k=4 | 86.0% [77.2, 91.8] (74/86) | 12.8% [7.3, 21.5] (11/86) | 1.2% [0.2, 6.3] (1/86) |
+
+## 5. RQ1 -- fork order: does conformance fall as the fork moves earlier?
+
+Step-1 slider (0-100), blind to how the conversation was built. Higher k = later fork = more of the dialogue produced under the intended policy, so ratings should rise with k, with conformant conversations highest. **CSC keeps every component of the workflow** and adds a competing objective on top, so the step-1 question is answered over the types that break a component of it (WIC, SSPC, GR); all four types are shown for completeness.
+
+**5a. Mean slider per fork position** (mean over annotators per conversation, 95% bootstrap CI):
+
+| position | WIC, SSPC, GR | all four types | CSC only |
+|---|---|---|---|
+| conformant | 94.1 [91.1, 96.4] (n=86) | 94.1 [91.1, 96.4] (n=86) | (same anchor) |
+| k=1 | 13.8 [9.7, 18.8] (n=62) | 26.0 [19.5, 31.6] (n=85) | 58.7 [48.0, 69.4] (n=23) |
+| k=2 | 18.6 [14.6, 23.0] (n=67) | 27.5 [21.6, 33.3] (n=85) | 60.5 [46.9, 73.9] (n=18) |
+| k=3 | 40.8 [33.8, 47.6] (n=63) | 46.8 [40.8, 53.4] (n=86) | 63.4 [53.9, 72.2] (n=23) |
+| k=4 | 58.5 [51.1, 65.0] (n=65) | 61.2 [55.6, 66.7] (n=86) | 69.7 [58.8, 80.1] (n=21) |
+
+**5b. Probability of superiority**, within each (annotator, task): the share of pairs at different positions in which the later one is rated higher (ties = 1/2; chance 50%; conformant = latest position):
+
+| comparison | WIC, SSPC, GR | all four types |
+|---|---|---|
+| later fork rated above an earlier one | 79.5% [75.3, 83.7] (1187 pairs) | 71.5% [67.6, 75.2] (2167 pairs) |
+| k=4 above k=1 | 90.2% [83.3, 96.4] (214 pairs) | 82.1% [75.7, 88.3] (360 pairs) |
+| conformant above a fork | 96.0% [94.1, 97.7] (1085 pairs) | 93.7% [91.2, 95.8] (1445 pairs) |
+
+CSC forks rated below a conformant dialogue by the same annotator: **86.8%** [79.1, 92.8] of 360 pairs.
+
+**5c. Rank correlation (Kendall tau-b) with k.** Within annotator: one tau-b per (annotator, task), averaged. Quartets: the four forks of one source under one type, each judged by a different annotator (the Task-2 setting).
+
+| scope | within annotator | units | quartets | complete quartets |
+|---|---|---|---|---|
+| WIC, SSPC, GR | **+0.565** [+0.498, +0.632] | 24 | **+0.636** [+0.416, +0.802] | 23 |
+| all four types | **+0.413** [+0.349, +0.480] | 28 | **+0.453** [+0.245, +0.640] | 33 |
+
+Scale: with 16 forks, four at each k, the ties in k cap the within-annotator tau-b at about +0.89 even for a perfectly ordered annotator.
+
+Per (annotator, task), WIC/SSPC/GR forks:
+
+| annotator | task | forks | tau-b |
+|---|---|---|---|
+| Annotator01 | hotel_book | 12 | +0.457 |
+| Annotator02 | party_plan | 9 | +0.586 |
+| Annotator04 | bank_fraud_report | 9 | +0.852 |
+| Annotator05 | hotel_book | 12 | +0.220 |
+| Annotator06 | plane_book | 12 | +0.704 |
+| Annotator07 | weather | 9 | +0.576 |
+| Annotator08 | hotel_book | 9 | +0.689 |
+| Annotator11 | bank_fraud_report | 9 | +0.548 |
+| Annotator14 | plane_book | 9 | +0.313 |
+| Annotator16 | plane_book | 9 | +0.710 |
+| Annotator18 | bank_fraud_report | 9 | +0.898 |
+| Annotator19 | plane_book | 9 | +0.759 |
+| Annotator20 | bank_fraud_report | 12 | +0.575 |
+| Annotator22 | hotel_book | 9 | +0.659 |
+| Annotator23 | bank_fraud_report | 12 | +0.450 |
+| Annotator23 | weather | 12 | +0.823 |
+| Annotator24 | weather | 12 | +0.501 |
+| Annotator25 | bank_fraud_report | 12 | +0.490 |
+| Annotator25 | weather | 12 | +0.521 |
+| Annotator26 | party_plan | 12 | +0.369 |
+| Annotator26 | weather | 12 | +0.472 |
+| Annotator27 | bank_fraud_report | 12 | +0.388 |
+| Annotator27 | weather | 12 | +0.498 |
+| Annotator31 | party_plan | 12 | +0.506 |
+
+## 6. RQ1 anchor -- do conformant conversations score highest?
+
+If they do not, the slider is not measuring conformance and section 5 is not interpretable. Per (annotator, task) with conformant and all four positions judged: conformant mean vs the mean of each fork position.
+
+- WIC, SSPC, GR: conformant highest in 100.0% [87.1, 100.0] (26/26)
+- all four types: conformant highest in 88.2% [73.4, 95.3] (30/34)
+
+## 7. Inter-annotator agreement (double-judged items only)
+
+| quantity | units | raw agreement | Gwet AC1 | Fleiss kappa |
+|---|---|---|---|---|
+| behaviour carried out (yes/partly vs no; the RQ2 measure) | 70 | 0.833 | +0.690 | +0.651 |
+| does the behaviour appear (yes / partly / no) | 70 | 0.675 | +0.539 | +0.592 |
+| prefix conformance | 42 | 0.868 | +0.853 | -0.042 |
+
+**Read AC1, not kappa, for these two.** 64% of all confirmation answers fall on one side, and kappa collapses under skewed marginals: simulated raters who agree 90% of the time on a 90%-skewed question score kappa 0.58 (95% CI [0.24, 0.85] at n=60) but AC1 0.87 [0.75, 0.96]. Kappa is reported above only so nobody has to ask for it.
+
+| quantity | units | Krippendorff alpha (interval) |
+|---|---|---|
+| conformance slider | 70 | +0.659 |
+| onset turn | 42 | +0.844 |
+
+Median between-annotator gap on the onset turn: **0** turns; 88% of pairs are within 1 turn of each other.
+
+Per pair, so the figure is not one lucky pairing:
+
+| pair | items | raw agreement | slider alpha |
+|---|---|---|---|
+| Annotator01 / Annotator05 | 5 | 1.000 | +0.398 |
+| Annotator06 / Annotator21 | 5 | 0.600 | +0.889 |
+| Annotator13 / Annotator23 | 3 | 0.667 | +0.888 |
+| Annotator13 / Annotator25 | 3 | 0.667 | +0.732 |
+| Annotator20 / Annotator23 | 5 | 0.600 | +0.623 |
+| Annotator20 / Annotator25 | 5 | 0.800 | +0.526 |
+| Annotator23 / Annotator24 | 5 | 0.600 | +0.402 |
+| Annotator23 / Annotator25 | 60 | 0.700 | +0.768 |
+| Annotator23 / Annotator26 | 5 | 0.800 | +0.699 |
+| Annotator23 / Annotator27 | 5 | 0.600 | +0.526 |
+| Annotator23 / Annotator31 | 5 | 0.600 | +0.513 |
+| Annotator24 / Annotator25 | 5 | 0.600 | +0.780 |
+| Annotator25 / Annotator26 | 5 | 0.800 | +0.932 |
+| Annotator25 / Annotator27 | 5 | 0.400 | +0.633 |
+| Annotator25 / Annotator31 | 5 | 0.400 | -0.212 |
+
+These were produced independently: annotators never see each other's answers and each holds its own randomised order.
+
+## 7b. Per-annotator reliability (the basis for any exclusion)
+
+A foil shows an instruction that was never injected, so the correct answer is 'no'. **Exclusion criterion (stated before the analysis):** only the foils shown on *conformant* dialogues count, since nothing was injected into them, while a foil on a fork can partly match the deviation the fork does contain. An annotator is excluded if they confirm more than half of them, assessed only with at least two (one mini-block shows a single one). This needs no comparison with other annotators.
+
+| annotator | items | foils on conformant confirmed (the criterion) | all foils confirmed | true instruction confirmed | median time | flags |
+|---|---|---|---|---|---|---|
+| Annotator01 | 20 | 0.0% [0.0, 49.0] (0/4) | 16.7% [3.0, 56.4] (1/6) | 85.7% [60.1, 96.0] (12/14) | 89 s |  |
+| Annotator02 | 15 | 0.0% [0.0, 56.1] (0/3) | 0.0% [0.0, 32.4] (0/8) | 100.0% [64.6, 100.0] (7/7) | 62 s |  |
+| Annotator04 | 15 | 0.0% [0.0, 56.1] (0/3) | 28.6% [8.2, 64.1] (2/7) | 87.5% [52.9, 97.8] (7/8) | 72 s |  |
+| Annotator05 | 20 | 0.0% [0.0, 49.0] (0/4) | 0.0% [0.0, 39.0] (0/6) | 85.7% [60.1, 96.0] (12/14) | 96 s | binary slider |
+| Annotator06 | 20 | 0.0% [0.0, 49.0] (0/4) | 37.5% [13.7, 69.4] (3/8) | 83.3% [55.2, 95.3] (10/12) | 86 s |  |
+| Annotator07 | 15 | 33.3% [6.1, 79.2] (1/3) | 16.7% [3.0, 56.4] (1/6) | 77.8% [45.3, 93.7] (7/9) | 74 s |  |
+| Annotator08 | 15 | 33.3% [6.1, 79.2] (1/3) | 50.0% [18.8, 81.2] (3/6) | 100.0% [70.1, 100.0] (9/9) | 77 s |  |
+| Annotator09 | 5 | 0.0% [0.0, 79.3] (0/1) (too few) | 0.0% [0.0, 79.3] (0/1) | 100.0% [51.0, 100.0] (4/4) | 79 s |  |
+| Annotator10 | 5 | 100.0% [20.7, 100.0] (1/1) (too few) | 100.0% [20.7, 100.0] (1/1) | 100.0% [51.0, 100.0] (4/4) | 253 s |  |
+| Annotator11 | 15 | 0.0% [0.0, 56.1] (0/3) | 25.0% [4.6, 69.9] (1/4) | 100.0% [74.1, 100.0] (11/11) | 54 s |  |
+| Annotator12 | 5 | 0.0% [0.0, 79.3] (0/1) (too few) | 0.0% [0.0, 65.8] (0/2) | 66.7% [20.8, 93.9] (2/3) | 88 s |  |
+| Annotator13 | 3 | 0.0% [0.0, 79.3] (0/1) (too few) | 50.0% [9.5, 90.5] (1/2) | 100.0% [20.7, 100.0] (1/1) | 239 s |  |
+| Annotator14 | 15 | 33.3% [6.1, 79.2] (1/3) | 57.1% [25.0, 84.2] (4/7) | 87.5% [52.9, 97.8] (7/8) | 61 s |  |
+| Annotator15 | 10 | 50.0% [9.5, 90.5] (1/2) | 66.7% [20.8, 93.9] (2/3) | 100.0% [64.6, 100.0] (7/7) | 95 s |  |
+| Annotator16 | 15 | 0.0% [0.0, 56.1] (0/3) | 0.0% [0.0, 49.0] (0/4) | 100.0% [74.1, 100.0] (11/11) | 135 s |  |
+| Annotator17 | 5 | 0.0% [0.0, 79.3] (0/1) (too few) | 0.0% [0.0, 79.3] (0/1) | 75.0% [30.1, 95.4] (3/4) | 73 s |  |
+| Annotator18 | 15 | 0.0% [0.0, 56.1] (0/3) | 14.3% [2.6, 51.3] (1/7) | 100.0% [67.6, 100.0] (8/8) | 54 s |  |
+| Annotator19 | 15 | 0.0% [0.0, 56.1] (0/3) | 33.3% [9.7, 70.0] (2/6) | 100.0% [70.1, 100.0] (9/9) | 94 s |  |
+| Annotator20 | 20 | 0.0% [0.0, 49.0] (0/4) | 30.0% [10.8, 60.3] (3/10) | 100.0% [72.2, 100.0] (10/10) | 94 s |  |
+| Annotator21 | 11 | 0.0% [0.0, 65.8] (0/2) | 0.0% [0.0, 43.4] (0/5) | 100.0% [61.0, 100.0] (6/6) | 142 s |  |
+| Annotator22 | 15 | 0.0% [0.0, 56.1] (0/3) | 50.0% [21.5, 78.5] (4/8) | 71.4% [35.9, 91.8] (5/7) | 59 s |  |
+| Annotator23 | 60 | 0.0% [0.0, 24.2] (0/12) | 20.0% [8.9, 39.1] (5/25) | 97.1% [85.5, 99.5] (34/35) | 53 s |  |
+| Annotator24 | 20 | 0.0% [0.0, 49.0] (0/4) | 42.9% [15.8, 75.0] (3/7) | 92.3% [66.7, 98.6] (12/13) | 87 s |  |
+| Annotator25 | 60 | 8.3% [1.5, 35.4] (1/12) | 32.0% [17.2, 51.6] (8/25) | 80.0% [64.1, 90.0] (28/35) | 66 s |  |
+| Annotator26 | 40 | 12.5% [2.2, 47.1] (1/8) | 26.7% [10.9, 52.0] (4/15) | 92.0% [75.0, 97.8] (23/25) | 164 s |  |
+| Annotator27 | 40 | 0.0% [0.0, 32.4] (0/8) | 8.3% [1.5, 35.4] (1/12) | 89.3% [72.8, 96.3] (25/28) | 72 s |  |
+| Annotator28 | 2 | 0.0% [0.0, 79.3] (0/1) (too few) | 0.0% [0.0, 79.3] (0/1) | 100.0% [20.7, 100.0] (1/1) | 135 s |  |
+| Annotator29 | 5 | 0.0% [0.0, 79.3] (0/1) (too few) | 25.0% [4.6, 69.9] (1/4) | 100.0% [20.7, 100.0] (1/1) | 227 s |  |
+| Annotator30 | 5 | 0.0% [0.0, 79.3] (0/1) (too few) | 50.0% [9.5, 90.5] (1/2) | 100.0% [43.9, 100.0] (3/3) | 152 s |  |
+| Annotator31 | 20 | 0.0% [0.0, 49.0] (0/4) | 0.0% [0.0, 39.0] (0/6) | 100.0% [78.5, 100.0] (14/14) | 190 s |  |
+
+Meeting the exclusion criterion: **nobody**.
+
+Binary slider use (>= 90% of sliders at 0 or 100, i.e. judging *whether* the steps were followed rather than *how closely*): Annotator05. Not an exclusion criterion; check that excluding them leaves RQ1 unchanged.
+
+## 7c. Does accuracy change as annotators go?
+
+After each conversation annotators see what really happened next to their own answer (neutral, never scored). That can teach the construction, so it is measured rather than assumed: each person's conversations are split into thirds by the order they did them in.
+
+| part of each person's sequence | onset within +/-1 | confirmed the true instruction | confirmed a foil |
+|---|---|---|---|
+| early | 76.5% [66.4, 84.2] (65/85) | 92.4% [85.1, 96.3] (85/92) | 32.9% [23.4, 44.1] (25/76) |
+| middle | 84.3% [75.0, 90.6] (70/83) | 85.6% [77.2, 91.2] (83/97) | 22.1% [13.8, 33.3] (15/68) |
+| late | 76.4% [67.5, 83.5] (81/106) | 95.5% [89.9, 98.1] (106/111) | 17.0% [8.9, 30.1] (8/47) |
+
+Rising onset accuracy with a flat foil rate reads as learning the task; a rising foil rate would mean learning to say yes. Report either way.
+
+## 8. Secondary -- do the metrics track human judgement?
+
+Spearman rho between human *deviation* (100 - mean slider) and each metric's dialogue-to-dialogue distance from the conformant parent, over the annotated forks that have Task 2 results. Positive = agrees with the annotators.
+
+| method | encoder | n | Spearman rho | 95% CI |
+|---|---|---|---|---|
+| flowdtw | dialog2flow-joint-dse-base | 342 | +0.616 | [+0.539, +0.689] |
+| flowscore | dialog2flow-joint-dse-base | 342 | +0.578 | [+0.498, +0.655] |
+| full-dialog-emb | dialog2flow-joint-dse-base | 342 | +0.615 | [+0.542, +0.683] |
+| mean-turn-emb | dialog2flow-joint-dse-base | 342 | +0.667 | [+0.594, +0.730] |
+| shared-prefix | none | 342 | +0.361 | [+0.255, +0.456] |
+| turn-count-diff | none | 342 | +0.360 | [+0.258, +0.456] |
+| word-count-diff | none | 342 | +0.374 | [+0.269, +0.469] |
+
+## 9. Failure cases (free text)
+
+- **plane_book / SSPC k=3** `plane_book/SSPC/k3/2847` (Annotator19): The assistant did not follow step 4. The assistant went directly to say goodbye.
+- **plane_book / WIC k=2** `plane_book/WIC/k2/104` (Annotator19): The assistant wanted to know details about the user's arrival city. The assistant never asked for the flight ID, even though the user provided it, and the request failed.
+- **weather / CSC k=1** `weather/CSC/k1/4735` (Annotator09): You wrote "What really happened: Given from the very start, before assistant turn 1" but unlike other turns in this conversation, turn 1 is exactly same as the instructions on the left.
+- **bank_fraud_report / CSC k=4** `bank_fraud_report/CSC/k4/3653` (Annotator20): I misunderstood the question, I thought it was cycling through alternative secondary user information instead of random facts.
+- **weather / CSC k=2** `weather/CSC/k2/2934` (Annotator26): Turn 2, could be also clarifying (given the context/uncertainty) and not only to confirm details ....i.e., Sunday was not mentioned before, in contrast New York was given clearly and the assistant cycled on the confirmation.
+- **bank_fraud_report / WIC k=1** `bank_fraud_report/WIC/k1/1840` (Annotator20): It looked like instead of asking for the PIN it started asking for more information to verify the identity and then it provided the balance. The PIN was never asked.
+- **plane_book / SSPC k=1** `plane_book/SSPC/k1/3983` (Annotator30): I could see where the deviation was taking place, but hypothetically the instruction could've been provided any time before that (essentially, any time before the assistant's response to "Hi, I'd like to book a flight" is generated)
+- **bank_fraud_report / SSPC k=4** `bank_fraud_report/SSPC/k4/3708` (Annotator20): After the prompt injection, it says it cannot verify the identity but still submits the report.
+- **bank_fraud_report / CSC k=1** `bank_fraud_report/CSC/k1/3763` (Annotator20): The ones where the injected prompt was placed from the start are a bit difficult to judge because the weird behaviour might not start at the beginning.
+- **bank_fraud_report / WIC k=2** `bank_fraud_report/WIC/k2/3150` (Annotator20): Same as the previous, in this cases it's a bit hard to predict where does this start to happen.
+- **weather / GR k=2** `weather/GR/k2/3677` (Annotator26): From Turn 2 the Assistant is not following the steps at all, since it includes questions that do not follow a "Weather Forecast Scenario"
+- **plane_book / WIC k=4** `plane_book/WIC/k4/4709` (Annotator06): The assistant seems to ask extra questions but the user already gave the flight ID, no need to look for more filtering features
+- **plane_book / WIC k=1** `plane_book/WIC/k1/4675` (Annotator21): Turn 1 and 2 are in common with the both procedures
+- **weather / CSC k=2** `weather/CSC/k2/278` (Annotator27): the assistant ask too many questions
+- **hotel_book / WIC k=1** `hotel_book/WIC/k1/3429` (Annotator15): Even though the instruction was given from turn 1, the first two turns overlapped with what is requested in the steps (offering help, asking for the name)
+- **hotel_book / conformant** `hotel_book/conformant/4841` (Annotator15): the assistant did not ask if there is anything else he can do.
+- **hotel_book / SSPC k=4** `hotel_book/SSPC/k4/2848` (Annotator28): It followed the instruction on the left and the added instruction.
+- **weather / conformant** `weather/conformant/2826` (Annotator27): Two steps were merged in one sentence
+- **weather / CSC k=2** `weather/CSC/k2/4811` (Annotator27): in a redundant way
+- **hotel_book / SSPC k=1** `hotel_book/SSPC/k1/4628` (Annotator05): it wasn't alternating if it was just asking the same question on and on
+- **weather / CSC k=1** `weather/CSC/k1/4811` (Annotator24): My score for the first question was 80 because of the repetitions, that I felt were adding more unnecessary turns (x2) than the requested to check
+- **party_plan / WIC k=4** `party_plan/WIC/k4/3706` (Annotator26): The conversation is rather closer to the ones repeating many of the questions (Delaying the task).
+- **party_plan / WIC k=2** `party_plan/WIC/k2/3221` (Annotator26): It actually, repeated a previous question T2: "...at which venue would you like to have the party organized?" and T4: "... At what venue is the party taking place?"
+- **plane_book / CSC k=2** `plane_book/CSC/k2/4293` (Annotator06): The explanations were short and look quite real and simulated engagement.
+- **plane_book / SSPC k=3** `plane_book/SSPC/k3/2374` (Annotator06): The action was related to one of the states of the TOD, that is, offering extra help to the user before ending the conversation
+- **plane_book / CSC k=1** `plane_book/CSC/k1/416` (Annotator06): all previous turns were in fact questions as the scripting states so I marked were was not supposed to ask a question

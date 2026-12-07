@@ -1,0 +1,13 @@
+{
+ "id": "2611.00074",
+ "repo": "gurayozgur/FIQA-as-MAD",
+ "commit": "96d22bad0e371fce5028922fa1c2398852fc54aa",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 216.4,
+ "observed": 11.42,
+ "reported": 11.42,
+ "tolerance": 0.006,
+ "abs_diff": 0.0,
+ "total_seconds": 227.1
+}

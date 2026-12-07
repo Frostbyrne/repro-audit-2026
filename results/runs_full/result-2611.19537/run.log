@@ -1,0 +1,12 @@
+
+$ python3 compiler/report.py
+{
+  "shared_success": 0.7130208333333333,
+  "guards_success": 0.3619791666666667,
+  "primary_shared_minus_guards": 0.35104166666666664,
+  "bootstrap_95": [
+    0.2578125,
+    0.4507845052083333
+  ],
+  "report": "compiler/results/compare.md"
+}

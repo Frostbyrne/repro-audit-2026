@@ -1,0 +1,60 @@
+
+$ export GEOGEN_PATH=tools/geo2d_lite && python utilities/gmsh_par_set.py -config models/paper-2026-09-24/pinwheel-mitq-e2e-v1.config.yml -checkpoint models/paper-2026-09-24/pinwheel-mitq-e2e-v1-4M.zip -set data/par_test_set.pkl -n_samples 4 -out out/gmsh-par-set
+
+LOADING CONFIG FILE AT :  models/paper-2026-09-24/pinwheel-mitq-e2e-v1.config.yml
+
+LOADING CONFIG FILE AT :  models/paper-2026-09-24/pinwheel-mitq-e2e-v1.config.yml
+#0 par=2 agent=4q AT PAR
+#1 par=4 agent=5q AT PAR
+#2 par=1 agent=17q AT PAR
+#3 par=3 agent=6q AT PAR
+#4 par=1 agent=3q AT PAR
+#5 par=2 agent=3q AT PAR
+#6 par=4 agent=15q AT PAR
+#7 par=2 agent=5q AT PAR
+#8 par=1 agent=11q AT PAR
+#9 par=3 agent=9q AT PAR
+#10 par=1 agent=4q AT PAR
+#11 par=2 agent=16q AT PAR
+#12 par=1 agent=7q AT PAR
+#13 par=2 agent=4q AT PAR
+#14 par=2 agent=8q AT PAR
+#15 par=2 agent=4q AT PAR
+#16 par=2 agent=6q AT PAR
+#17 par=3 agent=3q AT PAR
+#18 par=4 agent=20q AT PAR
+#19 par=2 agent=23q AT PAR
+#20 par=3 agent=13q AT PAR
+#21 par=3 agent=5q AT PAR
+#22 par=3 agent=11q AT PAR
+#23 par=3 agent=4q AT PAR
+#24 par=2 agent=12q AT PAR
+#25 par=1 agent=4q AT PAR
+#26 par=3 agent=11q AT PAR
+#27 par=1 agent=5q AT PAR
+#28 par=1 agent=10q AT PAR
+#29 par=2 agent=13q MISS
+#30 par=3 agent=3q AT PAR
+#31 par=3 agent=4q AT PAR
+#32 par=3 agent=8q AT PAR
+#33 par=1 agent=5q AT PAR
+#34 par=2 agent=12q AT PAR
+#35 par=3 agent=5q AT PAR
+#36 par=3 agent=7q AT PAR
+#37 par=3 agent=3q AT PAR
+#38 par=1 agent=20q AT PAR
+#39 par=2 agent=7q AT PAR
+#40 par=3 agent=3q AT PAR
+#41 par=2 agent=3q AT PAR
+#42 par=1 agent=15q AT PAR
+#43 par=3 agent=6q AT PAR
+#44 par=2 agent=6q AT PAR
+#45 par=2 agent=12q AT PAR
+#46 par=2 agent=3q AT PAR
+#47 par=3 agent=8q AT PAR
+
+method                  at par   all quad   excess   min q
+----------------------------------------------------------
+agent                   47/48      48/48       0.0   0.433
+
+wrote out/gmsh-par-set/par_set.csv

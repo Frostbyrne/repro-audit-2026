@@ -1,0 +1,13 @@
+{
+ "id": "2610.09683",
+ "repo": "dexmac221/system-switch",
+ "commit": "4c312134c90b99109554dce7eee1e5119225d4a8",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 1.3,
+ "observed": 0.891,
+ "reported": 0.891,
+ "tolerance": 0.0008910000000000001,
+ "abs_diff": 0.0,
+ "total_seconds": 3.2
+}

@@ -1,0 +1,202 @@
+
+$ python3 scripts/replay_target_source_diagnostic.py
+{
+  "aggregate": {
+    "color_count/random": {
+      "fit_seed_effect_range_percent": [
+        2.777777777777779,
+        5.2083333333333375
+      ],
+      "fit_seed_effects_percent": [
+        2.777777777777779,
+        5.2083333333333375,
+        4.166666666666674
+      ],
+      "fit_seeds": [
+        20261006,
+        20261008,
+        20261010
+      ],
+      "program_accuracy_mean": 0.8402777777777778,
+      "program_minus_proposer_mean_percent": 4.05092592592593,
+      "proposer_accuracy_mean": 0.7997685185185185
+    },
+    "color_count/same_model": {
+      "fit_seed_effect_range_percent": [
+        5.5555555555555465,
+        11.458333333333325
+      ],
+      "fit_seed_effects_percent": [
+        11.458333333333325,
+        5.5555555555555465,
+        8.680555555555557
+      ],
+      "fit_seeds": [
+        20261006,
+        20261008,
+        20261010
+      ],
+      "program_accuracy_mean": 0.8518518518518519,
+      "program_minus_proposer_mean_percent": 8.56481481481481,
+      "proposer_accuracy_mean": 0.7662037037037037
+    },
+    "shape_count/random": {
+      "fit_seed_effect_range_percent": [
+        -1.388888888888895,
+        12.5
+      ],
+      "fit_seed_effects_percent": [
+        12.5,
+        -1.388888888888895,
+        -0.694444444444442
+      ],
+      "fit_seeds": [
+        20261005,
+        20261007,
+        20261009
+      ],
+      "program_accuracy_mean": 0.7893518518518519,
+      "program_minus_proposer_mean_percent": 3.472222222222221,
+      "proposer_accuracy_mean": 0.7546296296296297
+    },
+    "shape_count/same_model": {
+      "fit_seed_effect_range_percent": [
+        16.319444444444443,
+        22.569444444444443
+      ],
+      "fit_seed_effects_percent": [
+        16.319444444444443,
+        22.569444444444443,
+        16.319444444444443
+      ],
+      "fit_seeds": [
+        20261005,
+        20261007,
+        20261009
+      ],
+      "program_accuracy_mean": 0.8518518518518519,
+      "program_minus_proposer_mean_percent": 18.402777777777775,
+      "proposer_accuracy_mean": 0.6678240740740741
+    }
+  },
+  "answer_support_unique_examples": {
+    "color_count": {
+      "0": 36,
+      "1": 72,
+      "2": 72,
+      "3": 72,
+      "4": 36
+    },
+    "shape_count": {
+      "0": 36,
+      "1": 72,
+      "2": 72,
+      "3": 72,
+      "4": 36
+    }
+  },
+  "out_of_range_predictions": 6,
+  "per_task": [
+    {
+      "arm": "random",
+      "fit_seed": 20261005,
+      "program_accuracy": 0.8611111111111112,
+      "program_minus_proposer_percent": 12.5,
+      "proposer_accuracy": 0.7361111111111112,
+      "task_family": "shape_count"
+    },
+    {
+      "arm": "random",
+      "fit_seed": 20261007,
+      "program_accuracy": 0.7326388888888888,
+      "program_minus_proposer_percent": -1.388888888888895,
+      "proposer_accuracy": 0.7465277777777778,
+      "task_family": "shape_count"
+    },
+    {
+      "arm": "random",
+      "fit_seed": 20261009,
+      "program_accuracy": 0.7743055555555556,
+      "program_minus_proposer_percent": -0.694444444444442,
+      "proposer_accuracy": 0.78125,
+      "task_family": "shape_count"
+    },
+    {
+      "arm": "same_model",
+      "fit_seed": 20261005,
+      "program_accuracy": 0.8680555555555556,
+      "program_minus_proposer_percent": 16.319444444444443,
+      "proposer_accuracy": 0.7048611111111112,
+      "task_family": "shape_count"
+    },
+    {
+      "arm": "same_model",
+      "fit_seed": 20261007,
+      "program_accuracy": 0.8159722222222222,
+      "program_minus_proposer_percent": 22.569444444444443,
+      "proposer_accuracy": 0.5902777777777778,
+      "task_family": "shape_count"
+    },
+    {
+      "arm": "same_model",
+      "fit_seed": 20261009,
+      "program_accuracy": 0.8715277777777778,
+      "program_minus_proposer_percent": 16.319444444444443,
+      "proposer_accuracy": 0.7083333333333334,
+      "task_family": "shape_count"
+    },
+    {
+      "arm": "random",
+      "fit_seed": 20261006,
+      "program_accuracy": 0.8541666666666666,
+      "program_minus_proposer_percent": 2.777777777777779,
+      "proposer_accuracy": 0.8263888888888888,
+      "task_family": "color_count"
+    },
+    {
+      "arm": "random",
+      "fit_seed": 20261008,
+      "program_accuracy": 0.8020833333333334,
+      "program_minus_proposer_percent": 5.2083333333333375,
+      "proposer_accuracy": 0.75,
+      "task_family": "color_count"
+    },
+    {
+      "arm": "random",
+      "fit_seed": 20261010,
+      "program_accuracy": 0.8645833333333334,
+      "program_minus_proposer_percent": 4.166666666666674,
+      "proposer_accuracy": 0.8229166666666666,
+      "task_family": "color_count"
+    },
+    {
+      "arm": "same_model",
+      "fit_seed": 20261006,
+      "program_accuracy": 0.8819444444444444,
+      "program_minus_proposer_percent": 11.458333333333325,
+      "proposer_accuracy": 0.7673611111111112,
+      "task_family": "color_count"
+    },
+    {
+      "arm": "same_model",
+      "fit_seed": 20261008,
+      "program_accuracy": 0.8541666666666666,
+      "program_minus_proposer_percent": 5.5555555555555465,
+      "proposer_accuracy": 0.7986111111111112,
+      "task_family": "color_count"
+    },
+    {
+      "arm": "same_model",
+      "fit_seed": 20261010,
+      "program_accuracy": 0.8194444444444444,
+      "program_minus_proposer_percent": 8.680555555555557,
+      "proposer_accuracy": 0.7326388888888888,
+      "task_family": "color_count"
+    }
+  ],
+  "predictions_per_target_source": 3456,
+  "schema": "rsi_acl_target_source_diagnostic_replay_v1",
+  "selection_seed": 20261004,
+  "status": "SUCCEEDED",
+  "task_count": 12
+}

@@ -1,0 +1,13 @@
+{
+ "id": "2610.10808",
+ "repo": "MENGZHEGENG/audio-video-text-conflicts",
+ "commit": "23c4a3466d4f1de13d3573ebf114cd1f1b0a0966",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 7.8,
+ "observed": 0.09995304166666667,
+ "reported": 0.099953,
+ "tolerance": 9.9953e-05,
+ "abs_diff": 4.166666667249075e-08,
+ "total_seconds": 17.1
+}

@@ -1,0 +1,13 @@
+{
+ "id": "2610.25159",
+ "repo": "Amir-Mohseni/Legal-Guidance-in-the-Wild",
+ "commit": "f2a513ece202d4697cef387292b648b024a3c16e",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 48.2,
+ "observed": 0.839,
+ "reported": 0.839,
+ "tolerance": 0.01678,
+ "abs_diff": 0.0,
+ "total_seconds": 77.1
+}

@@ -1,0 +1,13 @@
+{
+ "id": "2609.18011",
+ "repo": "chnln/gaze-as-grounding-evidence",
+ "commit": "45aad80c8650f3f5303d00c9ab97d18ede500948",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 10.7,
+ "observed": 0.564,
+ "reported": 0.564,
+ "tolerance": 0.0005639999999999999,
+ "abs_diff": 0.0,
+ "total_seconds": 13.6
+}

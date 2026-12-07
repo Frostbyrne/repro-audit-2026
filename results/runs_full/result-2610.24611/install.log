@@ -1,0 +1,19 @@
+
+$ pip install -r requirements.txt
+Collecting numpy==1.26.4 (from -r requirements.txt (line 1))
+  Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting scipy==1.17.1 (from -r requirements.txt (line 2))
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 126.6 MB/s  0:00:00
+Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 136.6 MB/s  0:00:00
+Installing collected packages: numpy, scipy
+
+Successfully installed numpy-1.26.4 scipy-1.17.1
+
+$ curl -sL -o data.zip https://media.githubusercontent.com/media/DeepSoftwareAnalytics/PTA-IRT/b38263b72f3c4a52fcc8fe478e1eae385ba423a6/data.zip
+
+$ unzip -q data.zip -d data
+
+$ test -f data/swe_lite_summary/matrix.csv

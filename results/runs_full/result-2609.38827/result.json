@@ -1,0 +1,9 @@
+{
+ "id": "2609.38827",
+ "repo": "Glax147/jev_ordinal_scale_bia",
+ "commit": "e51eb2afb6e300881007ee57499655ca3ed1c5a6",
+ "stage": "install_failed",
+ "install_error_cmd": "PYTHON_BIN=python3.13 bash scripts/setup.sh",
+ "install_rc": 1,
+ "total_seconds": 150.1
+}

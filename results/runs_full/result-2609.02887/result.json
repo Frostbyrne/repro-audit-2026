@@ -1,0 +1,13 @@
+{
+ "id": "2609.02887",
+ "repo": "neural-processing-lab/OVMI",
+ "commit": "99f5142a58367dca742755a317fceec89bd83d29",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 12.3,
+ "observed": 0.655995734,
+ "reported": 0.656,
+ "tolerance": 0.000656,
+ "abs_diff": 4.266000000030523e-06,
+ "total_seconds": 28.0
+}

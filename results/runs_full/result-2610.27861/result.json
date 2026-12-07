@@ -1,0 +1,13 @@
+{
+ "id": "2610.27861",
+ "repo": "HaochengWang23/RoboCasa-Shift",
+ "commit": "f6cf988bb5a80aac7c0ba7b24cff32fb793d3ec1",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 26.0,
+ "observed": 0.7375,
+ "reported": 0.738,
+ "tolerance": 0.000738,
+ "abs_diff": 0.0004999999999999449,
+ "total_seconds": 43.7
+}

@@ -1,0 +1,13 @@
+{
+ "id": "2610.41994",
+ "repo": "SpeedAI-Lab/DAMI",
+ "commit": "cbf91bd32387778e5f066be13ba64b2fbe941252",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.7,
+ "observed": 44.3636,
+ "reported": 44.36,
+ "tolerance": 0.006,
+ "abs_diff": 0.0035999999999987153,
+ "total_seconds": 1.5
+}

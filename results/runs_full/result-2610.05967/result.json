@@ -1,0 +1,13 @@
+{
+ "id": "2610.05967",
+ "repo": "shreshthsaini/jld",
+ "commit": "7e068714ab661656866d321de28a7c937944bb7a",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 618.8,
+ "observed": 0.971,
+ "reported": 0.971,
+ "tolerance": 0.005,
+ "abs_diff": 0.0,
+ "total_seconds": 661.1
+}

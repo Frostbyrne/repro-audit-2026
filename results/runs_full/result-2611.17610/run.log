@@ -1,0 +1,24 @@
+
+$ pace meta --contrasts data/baseline_tier_contrasts.csv --reml --json
+{
+  "estimator": "three-level REML with CR2 (Tipton-Pustejovsky) Satterthwaite intervals",
+  "scale": "log odds ratio (Haldane-Anscombe), phi=0.50",
+  "K": 8,
+  "M": 474,
+  "beta": -0.19504838284728104,
+  "se": 0.052358532882270874,
+  "ci95": [
+    -0.2976692215798881,
+    -0.09242754411467398
+  ],
+  "cr2_se": 0.053156262364507566,
+  "cr2_ci95": [
+    -0.3233420856475505,
+    -0.06675468004701154
+  ],
+  "nu": 6.3624085776809425,
+  "sigma2_level2": 0.22992069659581266,
+  "sigma2_level3": 0.01425347847299361,
+  "converged": true,
+  "selection": "category B/C"
+}

@@ -1,0 +1,13 @@
+{
+ "id": "2611.13730",
+ "repo": "pelloran-inc/tritify",
+ "commit": "db52e0c3d5cc3fbd1771fe7fa8f595a4b1266ae5",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 319.1,
+ "observed": 509.0,
+ "reported": 509.0,
+ "tolerance": 0.509,
+ "abs_diff": 0.0,
+ "total_seconds": 396.6
+}

@@ -1,0 +1,13 @@
+{
+ "id": "2611.34331",
+ "repo": "a1bhinav/puzzling-bench",
+ "commit": "9a89d04bef4f77bc190e4214267de3c973df60ee",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.1,
+ "observed": 74.8,
+ "reported": 74.8,
+ "tolerance": 0.0748,
+ "abs_diff": 0.0,
+ "total_seconds": 12.0
+}

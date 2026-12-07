@@ -1,0 +1,37 @@
+
+$ pip install uv
+Collecting uv
+  Downloading uv-0.13.13-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (11 kB)
+Downloading uv-0.13.13-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (17.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.9/17.9 MB 204.4 MB/s  0:00:00
+Installing collected packages: uv
+Successfully installed uv-0.13.13
+
+$ uv sync --locked
+Using CPython 3.12.16 interpreter at: /opt/hostedtoolcache/Python/3.12.16/x64/bin/python3.12
+Creating virtual environment at: .venv
+Resolved 14 packages in 0.74ms
+Downloading pandas (10.4MiB)
+Downloading scipy (33.6MiB)
+Downloading scikit-learn (8.5MiB)
+Downloading numpy (15.9MiB)
+Downloading statsmodels (9.9MiB)
+ Downloaded scikit-learn
+ Downloaded statsmodels
+ Downloaded numpy
+ Downloaded pandas
+ Downloaded scipy
+Prepared 12 packages in 735ms
+Installed 12 packages in 52ms
+ + cloudpickle==3.1.2
+ + joblib==1.6.0
+ + numpy==2.4.6
+ + packaging==26.3
+ + pandas==3.0.3
+ + patsy==1.0.3
+ + python-dateutil==2.9.0.post0
+ + scikit-learn==1.8.0
+ + scipy==1.17.1
+ + six==1.17.0
+ + statsmodels==0.14.6
+ + threadpoolctl==3.7.0

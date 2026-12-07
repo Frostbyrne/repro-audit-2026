@@ -1,0 +1,13 @@
+{
+ "id": "2611.31752",
+ "repo": "setloop-io/Separating-Measurement-Failures-from-Defence-Failures-in-Split-Language-Model-Privacy",
+ "commit": "1f62ed9a524111f69fda206486ac896b6ae28f02",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.6,
+ "observed": 0.09997053444385529,
+ "reported": 0.0999705344,
+ "tolerance": 9.997053440000001e-05,
+ "abs_diff": 4.385528051820131e-11,
+ "total_seconds": 49.9
+}

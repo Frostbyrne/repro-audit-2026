@@ -1,0 +1,15 @@
+
+$ python3 test_physics_gru.py --model models/social3d_v15_full_final.json --episodes 300 --steps 2000 --world random_obstacles --physics slippery > log_baseline_2000.txt 2>&1; tail -n 12 log_baseline_2000.txt && python3 -c "import re; t=open('log_baseline_2000.txt').read(); m=re.search(r'robot_0:.*?exitos_crudos=(\d+)/(\d+)', t); print('AGENT_A_SUCCESS_PCT=%.1f' % (100.0*int(m.group(1))/int(m.group(2))))"
+  ep 294: steps=2000 stalled%=['8.4', '0.0'] tilt_events%=['0.0', '0.0'] max_tilt_deg=['0.4', '0.5'] success=[False, False] success_step=[-1, -1]
+  ep 295: steps=2000 stalled%=['0.0', '0.0'] tilt_events%=['0.0', '0.0'] max_tilt_deg=['0.7', '0.2'] success=[False, False] success_step=[-1, -1]
+  ep 296: steps=2000 stalled%=['0.0', '0.0'] tilt_events%=['0.0', '0.0'] max_tilt_deg=['0.7', '0.5'] success=[False, False] success_step=[-1, -1]
+  ep 297: steps=2000 stalled%=['0.0', '0.0'] tilt_events%=['0.0', '0.0'] max_tilt_deg=['0.3', '0.3'] success=[False, False] success_step=[-1, -1]
+  ep 298: steps=2000 stalled%=['18.5', '0.0'] tilt_events%=['0.0', '0.0'] max_tilt_deg=['0.6', '0.3'] success=[False, False] success_step=[-1, -1]
+  ep 299: steps=2000 stalled%=['0.0', '0.0'] tilt_events%=['0.0', '0.0'] max_tilt_deg=['0.5', '0.3'] success=[False, False] success_step=[-1, -1]
+  --- resumen physics=slippery ---
+  robot_0: stalled_avg=9.5% tilt_events_avg=0.3% max_tilt_avg=1.3deg exitos_crudos=45/300
+            spawns_regalados(<0.08m)=0/300 | exitos_FILTRADOS (excluye spawns regalados)=45/300 (15.0%)
+  robot_1: stalled_avg=7.8% tilt_events_avg=0.3% max_tilt_avg=0.8deg exitos_crudos=61/300
+            spawns_regalados(<0.08m)=0/300 | exitos_FILTRADOS (excluye spawns regalados)=61/300 (20.3%)
+  quien llega primero (solo episodios donde AMBOS llegaron, n=11): slot_0=8 slot_1=3 empate=0
+AGENT_A_SUCCESS_PCT=15.0

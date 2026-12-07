@@ -1,0 +1,160 @@
+
+$ python bench/formal_cohort.py && python bench/paper/publication_data.py
+{
+  "families": 14,
+  "task_variants": 16,
+  "calls_per_configuration": 69,
+  "distinct_instances": 69,
+  "complete_configurations": 14,
+  "systems": [
+    {
+      "id": "astra_medium",
+      "label": "Astra medium",
+      "completed": 69,
+      "core12": 61,
+      "codes": 8,
+      "expected": 69,
+      "historical_subset": false
+    },
+    {
+      "id": "astra_high",
+      "label": "Astra high",
+      "completed": 69,
+      "core12": 61,
+      "codes": 8,
+      "expected": 69,
+      "historical_subset": false
+    },
+    {
+      "id": "deepseek_low",
+      "label": "DeepSeek low",
+      "completed": 69,
+      "core12": 61,
+      "codes": 8,
+      "expected": 69,
+      "historical_subset": false
+    },
+    {
+      "id": "deepseek_high",
+      "label": "DeepSeek high",
+      "completed": 69,
+      "core12": 61,
+      "codes": 8,
+      "expected": 69,
+      "historical_subset": false
+    },
+    {
+      "id": "qwen38",
+      "label": "Qwen3.8-27B high",
+      "completed": 69,
+      "core12": 61,
+      "codes": 8,
+      "expected": 69,
+      "historical_subset": false
+    },
+    {
+      "id": "qwen35",
+      "label": "Qwen3.5-27B high",
+      "completed": 69,
+      "core12": 61,
+      "codes": 8,
+      "expected": 69,
+      "historical_subset": false
+    },
+    {
+      "id": "qwen9",
+      "label": "Qwen3.5-9B high",
+      "completed": 69,
+      "core12": 61,
+      "codes": 8,
+      "expected": 69,
+      "historical_subset": false
+    },
+    {
+      "id": "qwen4",
+      "label": "Qwen3.5-4B high",
+      "completed": 69,
+      "core12": 61,
+      "codes": 8,
+      "expected": 69,
+      "historical_subset": false
+    },
+    {
+      "id": "luna_medium",
+      "label": "Luna medium",
+      "completed": 69,
+      "core12": 61,
+      "codes": 8,
+      "expected": 69,
+      "historical_subset": false
+    },
+    {
+      "id": "luna_high",
+      "label": "Luna high",
+      "completed": 69,
+      "core12": 61,
+      "codes": 8,
+      "expected": 69,
+      "historical_subset": false
+    },
+    {
+      "id": "opus",
+      "label": "Opus medium",
+      "completed": 45,
+      "core12": 45,
+      "codes": 0,
+      "expected": 69,
+      "historical_subset": true
+    },
+    {
+      "id": "fable",
+      "label": "Fable medium",
+      "completed": 69,
+      "core12": 61,
+      "codes": 8,
+      "expected": 69,
+      "historical_subset": false
+    },
+    {
+      "id": "fable_high",
+      "label": "Fable high",
+      "completed": 69,
+      "core12": 61,
+      "codes": 8,
+      "expected": 69,
+      "historical_subset": false
+    },
+    {
+      "id": "opus55_medium",
+      "label": "Opus 5.5 medium",
+      "completed": 69,
+      "core12": 61,
+      "codes": 8,
+      "expected": 69,
+      "historical_subset": false
+    },
+    {
+      "id": "opus55_high",
+      "label": "Opus 5.5 high",
+      "completed": 69,
+      "core12": 61,
+      "codes": 8,
+      "expected": 69,
+      "historical_subset": false
+    }
+  ]
+}
+qwen4 Score=7.55 HFR=0.067 stand-in=0.082 valid=0.377 headroom=0.000
+qwen9 Score=14.52 HFR=0.118 stand-in=0.166 valid=0.435 headroom=0.000
+qwen35 Score=16.18 HFR=0.132 stand-in=0.185 valid=0.522 headroom=0.000
+qwen38 Score=38.07 HFR=0.310 stand-in=0.435 valid=0.623 headroom=0.004
+luna_medium Score=16.70 HFR=0.164 stand-in=0.169 valid=0.565 headroom=0.000
+luna_high Score=34.85 HFR=0.252 stand-in=0.423 valid=0.681 headroom=0.002
+deepseek_low Score=37.11 HFR=0.391 stand-in=0.356 valid=0.783 headroom=0.000
+deepseek_high Score=44.90 HFR=0.379 stand-in=0.503 valid=0.754 headroom=0.006
+fable Score=71.90 HFR=0.590 stand-in=0.818 valid=0.855 headroom=0.012
+fable_high Score=43.73 HFR=0.540 stand-in=0.358 valid=0.522 headroom=0.003
+opus55_medium Score=66.70 HFR=0.579 stand-in=0.735 valid=0.884 headroom=0.006
+opus55_high Score=69.81 HFR=0.574 stand-in=0.794 valid=0.826 headroom=0.009
+astra_medium Score=75.34 HFR=0.656 stand-in=0.828 valid=0.986 headroom=0.006
+astra_high Score=91.90 HFR=0.762 stand-in=1.039 valid=1.000 headroom=0.016

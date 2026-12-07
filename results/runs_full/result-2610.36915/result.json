@@ -1,0 +1,13 @@
+{
+ "id": "2610.36915",
+ "repo": "Parv17k/decision-models-conflict-typing",
+ "commit": "c5dc2cb8b12a7be45f55715d9c3ee3cdec7ad379",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 40.1,
+ "observed": 0.67,
+ "reported": 0.67,
+ "tolerance": 0.00067,
+ "abs_diff": 0.0,
+ "total_seconds": 54.4
+}

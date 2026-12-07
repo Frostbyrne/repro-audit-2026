@@ -1,0 +1,13 @@
+{
+ "id": "2609.16816",
+ "repo": "impossiblerubrics/impossible_rubrics",
+ "commit": "668dba13e05ffcc6155fc95fb952002d9b42b6b7",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.0,
+ "observed": 514.0,
+ "reported": 514.0,
+ "tolerance": 0.514,
+ "abs_diff": 0.0,
+ "total_seconds": 4.1
+}

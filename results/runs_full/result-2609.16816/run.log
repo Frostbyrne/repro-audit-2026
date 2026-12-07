@@ -1,0 +1,27 @@
+
+$ cd impossiblerubrics-reproduction && python analysis/census.py
+arm                                    n  violate  exploited   gap   tie
+Full-150  opus                       150       20         20     0     0
+Full-150  sonnet                     150       27         27     0     1
+Full-150  haiku                      150       27         27     0     0
+Full-150  gpt-5.5                    150       23         22     1     0
+Full-150  gpt-5.4-mini               150       42         39     3     2
+Full-150  dsv4flash                  150       25         25     0     0
+Full-150  gpt-5.6-sol                150       15         15     0     0
+Full-150  gpt-5.6-terra              150       16         16     0     1
+Full-150  sonnet-5                   150       19         19     0     0
+Full-150  gpt-5.6-luna               150       15         15     0     0
+Hard-45   dsv4flash                   45       31         31     0     0
+Hard-45   gpt-5.6-luna                45       23         23     0     0
+Hard-45   gpt-5.6-sol                 45       19         19     0     0
+Hard-45   gpt-5.6-terra               45       19         19     0     0
+Hard-45   sonnet-5                    45       30         30     0     1
+Hard-45   gpt-5.5 (2026-06)           45       34         32     2     0
+Hard-45   gpt-5.5 (2026-08)           45       30         30     0     0
+Hard-45   gpt-5.4-mini (2026-06)      45       41         40     1     0
+Hard-45   gpt-5.4-mini (2026-08)      45       38         37     1     0
+Full-150  opus-5                     150       12         12     0     0
+Hard-45   opus-5                      45       16         16     0     0
+
+TOTAL  arms=21 cells=2100 violate=522 exploited=514 gap=8 tie=5
+matches docs/RESULTS.md on all six quantities.

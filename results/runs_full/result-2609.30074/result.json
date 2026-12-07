@@ -1,0 +1,13 @@
+{
+ "id": "2609.30074",
+ "repo": "sarkar-dipankar/llm-evaluation-self-audit",
+ "commit": "687ee8a483c03369e50425e663027086b5e239af",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 4.4,
+ "observed": 7.1,
+ "reported": 7.1,
+ "tolerance": 0.05,
+ "abs_diff": 0.0,
+ "total_seconds": 19.2
+}

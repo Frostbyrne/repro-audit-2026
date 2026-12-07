@@ -1,0 +1,182 @@
+
+$ python -m pip install -r requirements/edgebench.txt -r requirements/analysis.txt
+Collecting contourpy==1.4.0 (from -r requirements/edgebench.txt (line 1))
+  Downloading contourpy-1.4.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting cycler==0.12.1 (from -r requirements/edgebench.txt (line 2))
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools==4.66.0 (from -r requirements/edgebench.txt (line 3))
+  Downloading fonttools-4.66.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (129 kB)
+Collecting iniconfig==2.3.0 (from -r requirements/edgebench.txt (line 4))
+  Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting kiwisolver==1.5.1 (from -r requirements/edgebench.txt (line 5))
+  Downloading kiwisolver-1.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting matplotlib==3.11.2 (from -r requirements/edgebench.txt (line 6))
+  Downloading matplotlib-3.11.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+Collecting numpy==2.2.6 (from -r requirements/edgebench.txt (line 7))
+  Downloading numpy-2.2.6-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+Collecting packaging==26.3 (from -r requirements/edgebench.txt (line 8))
+  Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+Collecting pandas==3.0.6 (from -r requirements/edgebench.txt (line 9))
+  Downloading pandas-3.0.6-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (79 kB)
+Collecting pillow==12.3.0 (from -r requirements/edgebench.txt (line 10))
+  Downloading pillow-12.3.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pluggy==1.6.0 (from -r requirements/edgebench.txt (line 11))
+  Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting pygments==2.21.0 (from -r requirements/edgebench.txt (line 12))
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting pyparsing==3.3.3 (from -r requirements/edgebench.txt (line 13))
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting pytest==9.1.1 (from -r requirements/edgebench.txt (line 14))
+  Downloading pytest-9.1.1-py3-none-any.whl.metadata (7.6 kB)
+Collecting python-dateutil==2.9.0.post0 (from -r requirements/edgebench.txt (line 15))
+  Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting pyyaml==6.0.3 (from -r requirements/edgebench.txt (line 16))
+  Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+Collecting scipy==1.18.1 (from -r requirements/edgebench.txt (line 17))
+  Downloading scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting six==1.17.0 (from -r requirements/edgebench.txt (line 18))
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting jsonschema==4.26.0 (from -r requirements/edgebench.txt (line 19))
+  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting tiktoken==0.14.0 (from -r requirements/edgebench.txt (line 20))
+  Downloading tiktoken-0.14.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (6.7 kB)
+Collecting attrs>=22.2.0 (from jsonschema==4.26.0->-r requirements/edgebench.txt (line 19))
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting jsonschema-specifications>=2023.03.6 (from jsonschema==4.26.0->-r requirements/edgebench.txt (line 19))
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting referencing>=0.28.4 (from jsonschema==4.26.0->-r requirements/edgebench.txt (line 19))
+  Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting rpds-py>=0.25.0 (from jsonschema==4.26.0->-r requirements/edgebench.txt (line 19))
+  Downloading rpds_py-2026.9.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Collecting regex (from tiktoken==0.14.0->-r requirements/edgebench.txt (line 20))
+  Downloading regex-2026.12.6-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)
+Collecting requests (from tiktoken==0.14.0->-r requirements/edgebench.txt (line 20))
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting charset_normalizer<4,>=2 (from requests->tiktoken==0.14.0->-r requirements/edgebench.txt (line 20))
+  Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests->tiktoken==0.14.0->-r requirements/edgebench.txt (line 20))
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests->tiktoken==0.14.0->-r requirements/edgebench.txt (line 20))
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests->tiktoken==0.14.0->-r requirements/edgebench.txt (line 20))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Downloading contourpy-1.4.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (384 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.66.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.4/5.4 MB 56.7 MB/s  0:00:00
+Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Downloading kiwisolver-1.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 110.0 MB/s  0:00:00
+Downloading matplotlib-3.11.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 132.0 MB/s  0:00:00
+Downloading numpy-2.2.6-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.5/16.5 MB 89.1 MB/s  0:00:00
+Downloading packaging-26.3-py3-none-any.whl (129 kB)
+Downloading pandas-3.0.6-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (10.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.8/10.8 MB 45.7 MB/s  0:00:00
+Downloading pillow-12.3.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 21.4 MB/s  0:00:00
+Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 5.6 MB/s  0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading pytest-9.1.1-py3-none-any.whl (386 kB)
+Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (801 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 801.6/801.6 kB 108.8 MB/s  0:00:00
+Downloading scipy-1.18.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 125.3 MB/s  0:00:00
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+Downloading tiktoken-0.14.0-cp313-cp313-manylinux_2_28_x86_64.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 119.9 MB/s  0:00:00
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Downloading rpds_py-2026.9.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (370 kB)
+Downloading regex-2026.12.6-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (822 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 822.8/822.8 kB 119.1 MB/s  0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (256 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Installing collected packages: urllib3, six, rpds-py, regex, pyyaml, pyparsing, pygments, pluggy, pillow, packaging, numpy, kiwisolver, iniconfig, idna, fonttools, cycler, charset_normalizer, certifi, attrs, scipy, requests, referencing, python-dateutil, pytest, contourpy, tiktoken, pandas, matplotlib, jsonschema-specifications, jsonschema
+
+Successfully installed attrs-26.1.0 certifi-2026.11.20 charset_normalizer-3.5.3 contourpy-1.4.0 cycler-0.12.1 fonttools-4.66.0 idna-3.21 iniconfig-2.3.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 kiwisolver-1.5.1 matplotlib-3.11.2 numpy-2.2.6 packaging-26.3 pandas-3.0.6 pillow-12.3.0 pluggy-1.6.0 pygments-2.21.0 pyparsing-3.3.3 pytest-9.1.1 python-dateutil-2.9.0.post0 pyyaml-6.0.3 referencing-0.37.0 regex-2026.12.6 requests-2.34.2 rpds-py-2026.9.1 scipy-1.18.1 six-1.17.0 tiktoken-0.14.0 urllib3-2.8.0
+
+$ python -m pip install huggingface_hub
+Collecting huggingface_hub
+  Downloading huggingface_hub-2.6.0-py3-none-any.whl.metadata (16 kB)
+Collecting click<9.0.0,>=8.4.2 (from huggingface_hub)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting filelock>=3.10.0 (from huggingface_hub)
+  Downloading filelock-4.3.3-py3-none-any.whl.metadata (2.3 kB)
+Collecting fsspec>=2023.5.0 (from huggingface_hub)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting hf-xet<2.0.0,>=1.8.0 (from huggingface_hub)
+  Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Collecting httpx2<3,>=2.0.0 (from huggingface_hub)
+  Downloading httpx2-2.18.1-py3-none-any.whl.metadata (9.7 kB)
+Requirement already satisfied: packaging>=20.9 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from huggingface_hub) (26.3)
+Requirement already satisfied: pyyaml>=5.1 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from huggingface_hub) (6.0.3)
+Collecting tqdm>=4.42.1 (from huggingface_hub)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting typing-extensions>=4.1.0 (from huggingface_hub)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting httpcore2==2.18.1 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading httpcore2-2.18.1-py3-none-any.whl.metadata (31 kB)
+Requirement already satisfied: idna>=3.18 in /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages (from httpx2<3,>=2.0.0->huggingface_hub) (3.21)
+Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.18.1->httpx2<3,>=2.0.0->huggingface_hub)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Downloading huggingface_hub-2.6.0-py3-none-any.whl (867 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 867.1/867.1 kB 44.1 MB/s  0:00:00
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 114.0 MB/s  0:00:00
+Downloading httpx2-2.18.1-py3-none-any.whl (99 kB)
+Downloading httpcore2-2.18.1-py3-none-any.whl (87 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading filelock-4.3.3-py3-none-any.whl (245 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Installing collected packages: typing-extensions, truststore, tqdm, hf-xet, h11, fsspec, filelock, click, httpcore2, anyio, httpx2, huggingface_hub
+
+Successfully installed anyio-4.16.0 click-8.5.1 filelock-4.3.3 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.0 httpcore2-2.18.1 httpx2-2.18.1 huggingface_hub-2.6.0 tqdm-4.70.1 truststore-0.10.5 typing-extensions-4.16.0
+
+$ hf download OniReimu/Edge-Computing-JEV --repo-type dataset --include "runs/*" --local-dir hf
+[90mHint: The `hf-cli` skill is not installed. Run `hf skills add -g` to teach your AI agents how to use the `hf` CLI.[0m
+Fetching 1012 files:   0%|          | 0/1012 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 1012 files:   0%|          | 2/1012 [00:00<00:57, 17.64it/s]Fetching 1012 files:   1%|          | 10/1012 [00:00<00:20, 48.31it/s]Fetching 1012 files:   1%|▏         | 15/1012 [00:00<00:22, 45.24it/s]Fetching 1012 files:   2%|▏         | 20/1012 [00:00<00:24, 41.24it/s]Fetching 1012 files:   3%|▎         | 27/1012 [00:00<00:20, 47.16it/s]Fetching 1012 files:   3%|▎         | 34/1012 [00:00<00:19, 51.04it/s]Fetching 1012 files:   4%|▍         | 41/1012 [00:00<00:17, 56.30it/s]Fetching 1012 files:   5%|▍         | 49/1012 [00:00<00:15, 62.93it/s]Fetching 1012 files:   6%|▌         | 56/1012 [00:01<00:15, 61.87it/s]Fetching 1012 files:   6%|▌         | 63/1012 [00:01<00:16, 56.84it/s]Fetching 1012 files:   7%|▋         | 69/1012 [00:01<00:17, 53.87it/s]Fetching 1012 files:   8%|▊         | 78/1012 [00:01<00:15, 62.05it/s]Fetching 1012 files:   9%|▊         | 88/1012 [00:01<00:13, 69.00it/s]Fetching 1012 files:  10%|▉         | 97/1012 [00:01<00:12, 73.84it/s]Fetching 1012 files:  11%|█         | 108/1012 [00:01<00:11, 78.79it/s]Fetching 1012 files:  12%|█▏        | 121/1012 [00:01<00:09, 90.77it/s]Fetching 1012 files:  13%|█▎        | 131/1012 [00:01<00:09, 89.40it/s]Fetching 1012 files:  14%|█▍        | 141/1012 [00:02<00:09, 92.01it/s]Fetching 1012 files:  15%|█▍        | 151/1012 [00:02<00:09, 90.02it/s]Fetching 1012 files:  16%|█▌        | 161/1012 [00:02<00:09, 88.35it/s]Fetching 1012 files:  17%|█▋        | 170/1012 [00:02<00:09, 84.56it/s]Fetching 1012 files:  18%|█▊        | 179/1012 [00:02<00:10, 83.23it/s]Fetching 1012 files:  19%|█▉        | 190/1012 [00:02<00:09, 87.28it/s]Fetching 1012 files:  20%|█▉        | 199/1012 [00:02<00:09, 86.81it/s]Fetching 1012 files:  21%|██        | 208/1012 [00:02<00:09, 83.36it/s]Fetching 1012 files:  22%|██▏       | 218/1012 [00:03<00:09, 85.20it/s]Fetching 1012 files:  22%|██▏       | 227/1012 [00:03<00:09, 86.21it/s]Fetching 1012 files:  24%|██▎       | 239/1012 [00:03<00:08, 90.15it/s]Fetching 1012 files:  25%|██▍       | 249/1012 [00:03<00:08, 92.60it/s]Fetching 1012 files:  26%|██▌       | 259/1012 [00:03<00:07, 94.16it/s]Fetching 1012 files:  27%|██▋       | 269/1012 [00:03<00:08, 90.38it/s]Fetching 1012 files:  28%|██▊       | 280/1012 [00:03<00:08, 91.41it/s]Fetching 1012 files:  29%|██▊       | 290/1012 [00:03<00:08, 83.92it/s]Fetching 1012 files:  30%|██▉       | 299/1012 [00:03<00:08, 81.89it/s]Fetching 1012 files:  30%|███       | 308/1012 [00:04<00:08, 81.97it/s]Fetching 1012 files:  31%|███▏      | 317/1012 [00:04<00:08, 83.42it/s]Fetching 1012 files:  32%|███▏      | 326/1012 [00:04<00:08, 81.86it/s]Fetching 1012 files:  33%|███▎      | 336/1012 [00:04<00:07, 86.26it/s]Fetching 1012 files:  34%|███▍      | 345/1012 [00:04<00:07, 85.67it/s]Fetching 1012 files:  35%|███▌      | 355/1012 [00:04<00:07, 89.26it/s]Fetching 1012 files:  36%|███▌      | 365/1012 [00:04<00:07, 90.62it/s]Fetching 1012 files:  37%|███▋      | 375/1012 [00:04<00:06, 92.99it/s]Fetching 1012 files:  38%|███▊      | 385/1012 [00:04<00:06, 92.77it/s]Fetching 1012 files:  39%|███▉      | 395/1012 [00:04<00:06, 94.35it/s]Fetching 1012 files:  40%|████      | 405/1012 [00:05<00:06, 91.85it/s]Fetching 1012 files:  41%|████      | 416/1012 [00:05<00:06, 96.28it/s]Fetching 1012 files:  42%|████▏     | 427/1012 [00:05<00:05, 99.52it/s]Fetching 1012 files:  43%|████▎     | 437/1012 [00:05<00:06, 91.60it/s]Fetching 1012 files:  44%|████▍     | 448/1012 [00:05<00:05, 96.38it/s]Fetching 1012 files:  45%|████▌     | 458/1012 [00:05<00:05, 93.58it/s]Fetching 1012 files:  46%|████▋     | 469/1012 [00:05<00:05, 94.06it/s]Fetching 1012 files:  47%|████▋     | 480/1012 [00:05<00:05, 98.35it/s]Fetching 1012 files:  48%|████▊     | 490/1012 [00:05<00:05, 95.50it/s]Fetching 1012 files:  50%|████▉     | 502/1012 [00:06<00:04, 102.25it/s]Fetching 1012 files:  51%|█████     | 513/1012 [00:06<00:05, 94.87it/s] Fetching 1012 files:  52%|█████▏    | 526/1012 [00:06<00:04, 102.62it/s]Fetching 1012 files:  53%|█████▎    | 537/1012 [00:06<00:04, 99.24it/s] Fetching 1012 files:  54%|█████▍    | 548/1012 [00:06<00:04, 101.46it/s]Fetching 1012 files:  55%|█████▌    | 559/1012 [00:06<00:04, 102.31it/s]Fetching 1012 files:  56%|█████▋    | 570/1012 [00:06<00:04, 99.96it/s] Fetching 1012 files:  57%|█████▋    | 581/1012 [00:06<00:04, 99.63it/s]Fetching 1012 files:  58%|█████▊    | 592/1012 [00:06<00:04, 101.63it/s]Fetching 1012 files:  60%|█████▉    | 603/1012 [00:07<00:04, 96.32it/s] Fetching 1012 files:  61%|██████    | 614/1012 [00:07<00:04, 99.12it/s]Fetching 1012 files:  62%|██████▏   | 625/1012 [00:07<00:03, 97.12it/s]Fetching 1012 files:  63%|██████▎   | 635/1012 [00:07<00:03, 96.03it/s]Fetching 1012 files:  64%|██████▍   | 649/1012 [00:07<00:03, 94.34it/s]Fetching 1012 files:  65%|██████▌   | 662/1012 [00:07<00:03, 101.87it/s]Fetching 1012 files:  67%|██████▋   | 673/1012 [00:07<00:03, 95.70it/s] Fetching 1012 files:  68%|██████▊   | 684/1012 [00:07<00:03, 99.23it/s]Fetching 1012 files:  69%|██████▊   | 695/1012 [00:08<00:03, 98.42it/s]Fetching 1012 files:  70%|██████▉   | 705/1012 [00:08<00:03, 98.17it/s]Fetching 1012 files:  71%|███████   | 717/1012 [00:08<00:03, 96.91it/s]Fetching 1012 files:  72%|███████▏  | 727/1012 [00:08<00:02, 97.36it/s]Fetching 1012 files:  73%|███████▎  | 740/1012 [00:08<00:02, 103.48it/s]Fetching 1012 files:  74%|███████▍  | 751/1012 [00:08<00:02, 97.28it/s] Fetching 1012 files:  75%|███████▌  | 763/1012 [00:08<00:02, 102.69it/s]Fetching 1012 files:  76%|███████▋  | 774/1012 [00:08<00:02, 94.92it/s] Fetching 1012 files:  78%|███████▊  | 785/1012 [00:08<00:02, 98.10it/s]Fetching 1012 files:  79%|███████▉  | 797/1012 [00:09<00:02, 94.08it/s]Fetching 1012 files:  80%|███████▉  | 809/1012 [00:09<00:02, 100.72it/s]Fetching 1012 files:  81%|████████  | 821/1012 [00:09<00:02, 94.96it/s] Fetching 1012 files:  82%|████████▏ | 833/1012 [00:09<00:01, 101.14it/s]Fetching 1012 files:  83%|████████▎ | 844/1012 [00:09<00:01, 100.06it/s]Fetching 1012 files:  84%|████████▍ | 855/1012 [00:09<00:01, 97.75it/s] Fetching 1012 files:  86%|████████▌ | 868/1012 [00:09<00:01, 95.38it/s]Fetching 1012 files:  87%|████████▋ | 881/1012 [00:09<00:01, 101.16it/s]Fetching 1012 files:  88%|████████▊ | 892/1012 [00:10<00:01, 97.21it/s] Fetching 1012 files:  89%|████████▉ | 902/1012 [00:10<00:01, 93.17it/s]Fetching 1012 files:  90%|█████████ | 912/1012 [00:10<00:01, 90.66it/s]Fetching 1012 files:  91%|█████████▏| 925/1012 [00:10<00:00, 99.93it/s]Fetching 1012 files:  92%|█████████▏| 936/1012 [00:10<00:00, 97.06it/s]Fetching 1012 files:  93%|█████████▎| 946/1012 [00:10<00:00, 96.79it/s]Fetching 1012 files:  94%|█████████▍| 956/1012 [00:10<00:00, 94.86it/s]Fetching 1012 files:  96%|█████████▌| 967/1012 [00:10<00:00, 97.22it/s]Fetching 1012 files:  97%|█████████▋| 977/1012 [00:10<00:00, 97.90it/s]Fetching 1012 files:  98%|█████████▊| 987/1012 [00:11<00:00, 91.03it/s]HTTP Error 429 thrown while requesting GET https://huggingface.co/api/resolve-cache/datasets/UTSCybeR/Edge-Computing-JEV/5faf9382761a5df8fb0b474f1766a029004373b5/runs%2FEXP-2026-002%2Frq5b%2Fsteady_repeated_on%2Fseed_1%2FLaya%2Fintegrity.json?%2Fdatasets%2FUTSCybeR%2FEdge-Computing-JEV%2Fresolve%2F5faf9382761a5df8fb0b474f1766a029004373b5%2Fruns%2FEXP-2026-002%2Frq5b%2Fsteady_repeated_on%2Fseed_1%2FLaya%2Fintegrity.json=&etag=%2205fc90664d226a37d7d3a67cdc78e18e684eb84a%22
+Rate limited. Waiting 102.0s before retry [Retry 1/5].
+No local file found. Retrying..
+No local file found. Retrying..
+No local file found. Retrying..
+No local file found. Retrying..
+No local file found. Retrying..
+No local file found. Retrying..
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/OniReimu/Edge-Computing-JEV/resolve/5faf9382761a5df8fb0b474f1766a029004373b5/runs/EXP-2026-002/rq5b/steady_repeated_on/seed_1/Qwen3.5-4B-JSON/ledger.jsonl
+Rate limited. Waiting 102.0s before retry [Retry 1/5].
+No local file found. Retrying..
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/OniReimu/Edge-Computing-JEV/resolve/5faf9382761a5df8fb0b474f1766a029004373b5/runs/EXP-2026-002/rq5b/steady_repeated_on/seed_1/Qwen3.5-4B-JSON/integrity.json
+Rate limited. Waiting 102.0s before retry [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/OniReimu/Edge-Computing-JEV/resolve/5faf9382761a5df8fb0b474f1766a029004373b5/runs/EXP-2026-002/rq5b/steady_repeated_on/seed_1/Qwen3.5-4B-JSON/outcomes.jsonl
+Rate limited. Waiting 102.0s before retry [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/OniReimu/Edge-Computing-JEV/resolve/5faf9382761a5df8fb0b474f1766a029004373b5/runs/EXP-2026-002/rq5b/steady_repeated_on/seed_1/Laya/outcomes.jsonl
+Rate limited. Waiting 102.0s before retry [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/OniReimu/Edge-Computing-JEV/resolve/5faf9382761a5df8fb0b474f1766a029004373b5/runs/EXP-2026-002/rq5b/steady_repeated_on/seed_1/Qwen3.8-Flash/ledger.jsonl
+Rate limited. Waiting 102.0s before retry [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/OniReimu/Edge-Computing-JEV/resolve/5faf9382761a5df8fb0b474f1766a029004373b5/runs/EXP-2026-002/rq5b/steady_repeated_on/seed_1/Qwen3.8-Flash/outcomes.jsonl
+Rate limited. Waiting 102.0s before retry [Retry 1/5].
+HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/OniReimu/Edge-Computing-JEV/resolve/5faf9382761a5df8fb0b474f1766a029004373b5/runs/EXP-2026-002/rq5b/steady_repeated_on/seed_1/Qwen3.8-Flash/integrity.json
+Rate limited. Waiting 102.0s before retry [Retry 1/5].
+Fetching 1012 files:  99%|█████████▊| 999/1012 [00:30<00:00, 91.03it/s]Fetching 1012 files:  99%|█████████▉| 1000/1012 [01:53<00:33,  2.75s/it]Fetching 1012 files: 100%|█████████▉| 1009/1012 [01:53<00:06,  2.05s/it]Fetching 1012 files: 100%|██████████| 1012/1012 [01:53<00:00,  8.93it/s]
+[32m✓ Downloaded[0m
+  path: /home/runner/work/repro-audit-2026/repro-audit-2026/target/hf

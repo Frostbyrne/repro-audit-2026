@@ -1,0 +1,13 @@
+{
+ "id": "2610.07258",
+ "repo": "sangaraju1988/Lineage-Aware-Memory",
+ "commit": "8c03e1648c4373850062460adce5148ec4ea2e4b",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.3,
+ "observed": 18.8,
+ "reported": 18.8,
+ "tolerance": 0.05,
+ "abs_diff": 0.0,
+ "total_seconds": 17.4
+}

@@ -1,0 +1,13 @@
+{
+ "id": "2606.31002",
+ "repo": "grenadeComing/beyond-compilation",
+ "commit": "18781ac59ca8e4a93596b9456c026b1df474c64a",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 8.2,
+ "observed": 57.7,
+ "reported": 57.7,
+ "tolerance": 0.0577,
+ "abs_diff": 0.0,
+ "total_seconds": 18.3
+}

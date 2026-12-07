@@ -1,0 +1,16 @@
+
+$ python3 src/paper_tables.py --data data/test_set/test_900.json --actor laya-base=data/actors/fixed_order/laya-base.jsonl
+== Actors (zero-shot unless trained), large test set
+actor            n cmd           command acc            weapon acc         AUROC command          AUROC weapon
+laya-base          600    0.562 [0.45, 0.66]    0.377 [0.30, 0.46]    0.891 [0.85, 0.92]    0.778 [0.69, 0.84]
+
+== Accuracy by gold category (command: attack/pickup/exit/open_door; weapon: shotgun/pistol)
+model               attack      exit open_door    pickup    pistol   shotgun
+laya-base             0.98      0.00      1.00      0.27      0.59      0.16
+
+== Most frequent command errors (gold -> chosen), share of all command errors
+laya-base        errors 263, into collect 83%: exit->collect 43%, collect->collect 39%, exit->wait 10%
+
+== Thinkers, command questions
+
+== Deferral, command questions: the actor's least confident k% go to the thinker

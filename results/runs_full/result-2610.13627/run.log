@@ -1,0 +1,9 @@
+
+$ python -m amlc.selftest HI-Small
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  10%|█         | 1/10 [00:00<00:01,  4.60it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 10 files:  20%|██        | 2/10 [00:00<00:01,  4.86it/s]Fetching 10 files:  30%|███       | 3/10 [00:00<00:02,  2.98it/s]Fetching 10 files:  70%|███████   | 7/10 [00:01<00:00,  7.78it/s]Fetching 10 files:  90%|█████████ | 9/10 [00:01<00:00,  9.10it/s]Fetching 10 files: 100%|██████████| 10/10 [00:01<00:00,  8.00it/s]
+  PASS  HI-Small: n=3,753  tau=0.8  P/R/F1 = 84.8449 / 56.8345 / 68.0708
+
+self-test passed: loaded arrays, weight sums, and ensemble metrics match.
+Use the original HT weights to estimate full-split counts; the
+two-booster evaluator does not redefine the sampling design.

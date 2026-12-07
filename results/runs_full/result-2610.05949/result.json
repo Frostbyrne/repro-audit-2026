@@ -1,0 +1,13 @@
+{
+ "id": "2610.05949",
+ "repo": "open-turba/turba-models",
+ "commit": "c4376f99587cb00d7ae9de92389914ecc29c1412",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 336.0,
+ "observed": 0.040212871471789834,
+ "reported": 0.04,
+ "tolerance": 0.002,
+ "abs_diff": 0.0002128714717898328,
+ "total_seconds": 380.3
+}

@@ -1,0 +1,13 @@
+{
+ "id": "2611.34363",
+ "repo": "RishiiGamer2201/counterfactual-sql-rewards",
+ "commit": "d38373a4a7140bcca9890066c491e9205d9944f0",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 134.8,
+ "observed": 0.168,
+ "reported": 0.168,
+ "tolerance": 0.001,
+ "abs_diff": 0.0,
+ "total_seconds": 154.0
+}

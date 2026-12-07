@@ -1,0 +1,13 @@
+{
+ "id": "2610.35450",
+ "repo": "ce-dric/OBB-PBD",
+ "commit": "63a33229216e62c969c8824a0371ada3b9f5846d",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 30.2,
+ "observed": 0.3062,
+ "reported": 0.3062,
+ "tolerance": 0.0003062,
+ "abs_diff": 0.0,
+ "total_seconds": 40.2
+}

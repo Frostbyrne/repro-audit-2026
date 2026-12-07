@@ -1,0 +1,13 @@
+{
+ "id": "2610.38293",
+ "repo": "JadeXu16/epsbench",
+ "commit": "bbf988108b59e240b7f045867ffdca54515e5b25",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 2.9,
+ "observed": 0.113,
+ "reported": 0.113,
+ "tolerance": 0.0005,
+ "abs_diff": 0.0,
+ "total_seconds": 14.5
+}

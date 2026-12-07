@@ -1,0 +1,13 @@
+{
+ "id": "2610.24611",
+ "repo": "wanyichen06/HSPR",
+ "commit": "733a84424f60969c3af563c1961c64f80dea5c04",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 222.7,
+ "observed": 1.919035187833671,
+ "reported": 1.927,
+ "tolerance": 0.038540000000000005,
+ "abs_diff": 0.007964812166328938,
+ "total_seconds": 233.0
+}

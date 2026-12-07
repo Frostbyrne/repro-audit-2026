@@ -1,0 +1,53 @@
+
+$ uv run python -m gaze_analysis --analysis prediction && cat results/summary.md
+Fitting maptask grouped prediction models...
+Fitting mundex grouped prediction models...
+Results written to /home/runner/work/repro-audit-2026/repro-audit-2026/target/results
+# Gaze feature analyses
+
+Analysis selection: prediction.
+
+Positive effects indicate larger values for aligned / UND observations.
+Mann–Whitney and paired-test q-values use within-family BH correction;
+these are distinct from the clustered GEE results in their own CSVs.
+
+## Maptask: grouped prediction
+
+| model | macro_f1 | cv_splits |
+| --- | --- | --- |
+| Majority baseline | 0.425 | 10 |
+| LR (controls only) | 0.472 | 10 |
+| LR (raw gaze) | 0.522 | 10 |
+| LR (structured gaze) | 0.512 | 10 |
+| LR (structured gaze+controls) | 0.489 | 10 |
+
+| feature_set | n_features | macro_f1 |
+| --- | --- | --- |
+| raw proportions | 7 | 0.522 |
+| structured | 13 | 0.512 |
+| structured+temporal | 55 | 0.532 |
+| structured+bigrams | 25 | 0.520 |
+| structured+coordination | 19 | 0.511 |
+| structured+ratios | 22 | 0.516 |
+| all extended | 82 | 0.528 |
+
+## Mundex: grouped prediction
+
+| model | macro_f1 | cv_splits |
+| --- | --- | --- |
+| Majority baseline | 0.356 | 5 |
+| LR (controls only) | 0.544 | 5 |
+| LR (raw gaze) | 0.564 | 5 |
+| LR (structured gaze) | 0.543 | 5 |
+| LR (structured gaze+controls) | 0.555 | 5 |
+
+| feature_set | n_features | macro_f1 |
+| --- | --- | --- |
+| raw proportions | 8 | 0.564 |
+| structured | 14 | 0.543 |
+| structured+temporal | 56 | 0.550 |
+| structured+bigrams | 26 | 0.522 |
+| structured+coordination | 20 | 0.551 |
+| structured+ratios | 23 | 0.545 |
+| all extended | 83 | 0.527 |
+

@@ -1,0 +1,13 @@
+{
+ "id": "2609.32146",
+ "repo": "ArjunNarayanan/par-quad",
+ "commit": "b8d4e22bc4adf217445f7260a774b0c73ef9d719",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 32.7,
+ "observed": 47.0,
+ "reported": 47.0,
+ "tolerance": 1.0,
+ "abs_diff": 0.0,
+ "total_seconds": 82.4
+}

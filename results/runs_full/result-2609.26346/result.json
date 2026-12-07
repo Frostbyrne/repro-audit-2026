@@ -1,0 +1,13 @@
+{
+ "id": "2609.26346",
+ "repo": "Lundsfryd/BlameBERT",
+ "commit": "3c55a51b4ae01ae1e82e496495f41d35caf03a76",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 88.3,
+ "observed": 0.8,
+ "reported": 0.8,
+ "tolerance": 0.01,
+ "abs_diff": 0.0,
+ "total_seconds": 213.6
+}

@@ -1,0 +1,13 @@
+{
+ "id": "2611.19537",
+ "repo": "vicgalle/craftax-program-policies",
+ "commit": "6ae61ea54eb5b495bc7aab564e39ba04dc96994d",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 5.6,
+ "observed": 0.7130208333333333,
+ "reported": 0.713,
+ "tolerance": 0.000713,
+ "abs_diff": 2.0833333333358794e-05,
+ "total_seconds": 14.4
+}

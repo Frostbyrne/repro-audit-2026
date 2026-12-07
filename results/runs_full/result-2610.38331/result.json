@@ -1,0 +1,13 @@
+{
+ "id": "2610.38331",
+ "repo": "JaydenTeoh/Soft-MTP",
+ "commit": "44c48b9693da70c47b27dad632d2ac2984ebb0eb",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 998.6,
+ "observed": 28.3177,
+ "reported": 28.318,
+ "tolerance": 0.14159000000000002,
+ "abs_diff": 0.00030000000000285354,
+ "total_seconds": 1068.7
+}

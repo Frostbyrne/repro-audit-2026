@@ -1,0 +1,13 @@
+{
+ "id": "2610.15788",
+ "repo": "lululu896/Agent-Sociodrama",
+ "commit": "2d2842aad210727fffbb521eb2f560809dc97e79",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.5,
+ "observed": 58.5,
+ "reported": 58.5,
+ "tolerance": 0.051,
+ "abs_diff": 0.0,
+ "total_seconds": 9.8
+}

@@ -1,0 +1,13 @@
+{
+ "id": "2610.36269",
+ "repo": "saintsauceee/cross-modal-steering",
+ "commit": "fc730929d22a1be3983f8f9e4937117ca248be5e",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 43.3,
+ "observed": 1.04,
+ "reported": 1.04,
+ "tolerance": 0.005,
+ "abs_diff": 0.0,
+ "total_seconds": 74.8
+}

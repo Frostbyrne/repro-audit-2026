@@ -1,0 +1,156 @@
+
+$ pip install -r requirements.txt
+Collecting pyarrow==24.0.0 (from -r requirements.txt (line 3))
+  Downloading pyarrow-24.0.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting httpx==0.28.1 (from -r requirements.txt (line 4))
+  Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting PyYAML==6.0.3 (from -r requirements.txt (line 5))
+  Downloading pyyaml-6.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+Collecting numpy==2.2.6 (from -r requirements.txt (line 6))
+  Downloading numpy-2.2.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+Collecting matplotlib==3.9.4 (from -r requirements.txt (line 7))
+  Downloading matplotlib-3.9.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+Collecting anyio (from httpx==0.28.1->-r requirements.txt (line 4))
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting certifi (from httpx==0.28.1->-r requirements.txt (line 4))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting httpcore==1.* (from httpx==0.28.1->-r requirements.txt (line 4))
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting idna (from httpx==0.28.1->-r requirements.txt (line 4))
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting contourpy>=1.0.1 (from matplotlib==3.9.4->-r requirements.txt (line 7))
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib==3.9.4->-r requirements.txt (line 7))
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib==3.9.4->-r requirements.txt (line 7))
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib==3.9.4->-r requirements.txt (line 7))
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting packaging>=20.0 (from matplotlib==3.9.4->-r requirements.txt (line 7))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pillow>=8 (from matplotlib==3.9.4->-r requirements.txt (line 7))
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pyparsing>=2.3.1 (from matplotlib==3.9.4->-r requirements.txt (line 7))
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting python-dateutil>=2.7 (from matplotlib==3.9.4->-r requirements.txt (line 7))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting h11>=0.16 (from httpcore==1.*->httpx==0.28.1->-r requirements.txt (line 4))
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting tzdata (from python-dateutil>=2.7->matplotlib==3.9.4->-r requirements.txt (line 7))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting typing_extensions>=4.16.0 (from anyio->httpx==0.28.1->-r requirements.txt (line 4))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Downloading pyarrow-24.0.0-cp311-cp311-manylinux_2_28_x86_64.whl (48.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 48.8/48.8 MB 60.2 MB/s  0:00:00
+Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+Downloading pyyaml-6.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (806 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 806.6/806.6 kB 6.3 MB/s  0:00:00
+Downloading numpy-2.2.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.8/16.8 MB 55.4 MB/s  0:00:00
+Downloading matplotlib-3.9.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (8.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.3/8.3 MB 121.3 MB/s  0:00:00
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 96.6 MB/s  0:00:00
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 251.6 MB/s  0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 139.9 MB/s  0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: tzdata, typing_extensions, PyYAML, pyparsing, pyarrow, pillow, packaging, numpy, kiwisolver, idna, h11, fonttools, cycler, certifi, python-dateutil, httpcore, contourpy, anyio, matplotlib, httpx
+
+Successfully installed PyYAML-6.0.3 anyio-4.16.0 certifi-2026.11.20 contourpy-1.3.3 cycler-0.12.1 fonttools-4.69.1 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.21 kiwisolver-1.5.1 matplotlib-3.9.4 numpy-2.2.6 packaging-26.4 pillow-13.0.0 pyarrow-24.0.0 pyparsing-3.3.3 python-dateutil-4.0.0 typing_extensions-4.16.0 tzdata-2026.6
+
+$ pip install blobfile pandas==3.0.3 jinja2==3.1.6 requests tqdm==4.67.3 openai==2.44.0
+Collecting blobfile
+  Downloading blobfile-3.3.0-py3-none-any.whl.metadata (15 kB)
+Collecting pandas==3.0.3
+  Downloading pandas-3.0.3-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (79 kB)
+Collecting jinja2==3.1.6
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting requests
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting tqdm==4.67.3
+  Downloading tqdm-4.67.3-py3-none-any.whl.metadata (57 kB)
+Collecting openai==2.44.0
+  Downloading openai-2.44.0-py3-none-any.whl.metadata (34 kB)
+Requirement already satisfied: numpy>=1.26.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pandas==3.0.3) (2.2.6)
+Requirement already satisfied: python-dateutil>=2.8.2 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pandas==3.0.3) (4.0.0)
+Collecting MarkupSafe>=2.0 (from jinja2==3.1.6)
+  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Requirement already satisfied: anyio<5,>=3.5.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from openai==2.44.0) (4.16.0)
+Collecting distro<2,>=1.7.0 (from openai==2.44.0)
+  Downloading distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+Requirement already satisfied: httpx<1,>=0.23.0 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from openai==2.44.0) (0.28.1)
+Collecting jiter<1,>=0.10.0 (from openai==2.44.0)
+  Downloading jiter-0.19.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting pydantic<3,>=1.9.0 (from openai==2.44.0)
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting sniffio (from openai==2.44.0)
+  Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+Requirement already satisfied: typing-extensions<5,>=4.14 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from openai==2.44.0) (4.16.0)
+Requirement already satisfied: idna>=2.8 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from anyio<5,>=3.5.0->openai==2.44.0) (3.21)
+Requirement already satisfied: certifi in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from httpx<1,>=0.23.0->openai==2.44.0) (2026.11.20)
+Requirement already satisfied: httpcore==1.* in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from httpx<1,>=0.23.0->openai==2.44.0) (1.0.9)
+Requirement already satisfied: h11>=0.16 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from httpcore==1.*->httpx<1,>=0.23.0->openai==2.44.0) (0.16.0)
+Collecting annotated-types>=0.6.0 (from pydantic<3,>=1.9.0->openai==2.44.0)
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic<3,>=1.9.0->openai==2.44.0)
+  Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic<3,>=1.9.0->openai==2.44.0)
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting pycryptodomex>=3.8 (from blobfile)
+  Downloading pycryptodomex-3.24.2-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.4 kB)
+Collecting urllib3>=2 (from blobfile)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting lxml>=4.9 (from blobfile)
+  Downloading lxml-6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+Collecting filelock>=3.0 (from blobfile)
+  Downloading filelock-4.3.3-py3-none-any.whl.metadata (2.3 kB)
+Collecting charset_normalizer<4,>=2 (from requests)
+  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Requirement already satisfied: tzdata in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from python-dateutil>=2.8.2->pandas==3.0.3) (2026.6)
+Downloading pandas-3.0.3-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (11.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.3/11.3 MB 93.1 MB/s  0:00:00
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading tqdm-4.67.3-py3-none-any.whl (78 kB)
+Downloading openai-2.44.0-py3-none-any.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 238.6 MB/s  0:00:00
+Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+Downloading jiter-0.19.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (337 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 169.2 MB/s  0:00:00
+Downloading blobfile-3.3.0-py3-none-any.whl (76 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading filelock-4.3.3-py3-none-any.whl (245 kB)
+Downloading lxml-6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 22.2 MB/s  0:00:00
+Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading pycryptodomex-3.24.2-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 130.3 MB/s  0:00:00
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+Installing collected packages: urllib3, typing-inspection, tqdm, sniffio, pydantic-core, pycryptodomex, MarkupSafe, lxml, jiter, filelock, distro, charset_normalizer, annotated-types, requests, pydantic, pandas, jinja2, blobfile, openai
+
+Successfully installed MarkupSafe-3.0.4 annotated-types-0.8.0 blobfile-3.3.0 charset_normalizer-3.5.3 distro-1.9.0 filelock-4.3.3 jinja2-3.1.6 jiter-0.19.0 lxml-6.2.1 openai-2.44.0 pandas-3.0.3 pycryptodomex-3.24.2 pydantic-2.14.4 pydantic-core-2.50.5 requests-2.34.2 sniffio-1.3.1 tqdm-4.67.3 typing-inspection-0.4.5 urllib3-2.8.0
+
+$ cd analysis/hb_metaeval && bash fetch_simple_evals.sh se
+common.py: OK
+types.py: OK
+healthbench_eval.py: OK
+healthbench_meta_eval.py: OK
+simple-evals @ 652c89d0ca9df547706735883097e9537d40dc47 -> se/simple_evals

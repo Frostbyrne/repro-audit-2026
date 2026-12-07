@@ -1,0 +1,61 @@
+
+$ python figures.py theory paper/data paper/figs
+[32m15:52:31[0m | [31m[1mERROR[0m | [36mrichuru.py  [0m| [31m[1mException:[0m
+[33m[1mTraceback (most recent call last):[0m
+
+> File "[32m/home/runner/work/repro-audit-2026/repro-audit-2026/target/[0m[32m[1mfigures.py[0m", line [33m21[0m, in [35m<module>[0m
+    [35m[1mfrom[0m [1mprh[0m [35m[1mimport[0m [1mdata[0m[1m,[0m [1mplots[0m
+
+  File "[32m/home/runner/work/repro-audit-2026/repro-audit-2026/target/prh/[0m[32m[1m__init__.py[0m", line [33m16[0m, in [35m<module>[0m
+    [35m[1mfrom[0m [35m[1m.[0m [35m[1mimport[0m [1malign[0m[1m,[0m [1mdata[0m[1m,[0m [1mfeatures[0m[1m,[0m [1mforward[0m[1m,[0m [1mmetrics[0m[1m,[0m [1mmodels[0m[1m,[0m [1mtheory[0m[1m,[0m [1mviews[0m
+    [36m              └ [0m[36m[1m<module 'prh.align' from '/home/runner/work/repro-audit-2026/repro-audit-2026/target/prh/align.py'>[0m
+
+  File "[32m/home/runner/work/repro-audit-2026/repro-audit-2026/target/prh/[0m[32m[1mdata.py[0m", line [33m31[0m, in [35m<module>[0m
+    [35m[1mfrom[0m [35m[1m.[0m[1mmodels[0m [35m[1mimport[0m [1mTOKENIZER[0m
+
+  File "[32m/home/runner/work/repro-audit-2026/repro-audit-2026/target/prh/[0m[32m[1mmodels.py[0m", line [33m13[0m, in [35m<module>[0m
+    [35m[1mfrom[0m [1mstable_pretraining[0m[35m[1m.[0m[1mbackbone[0m[35m[1m.[0m[1mutils[0m [35m[1mimport[0m [1mfrom_huggingface[0m
+
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/stable_pretraining/backbone/__init__.py", line 12, in <module>
+    from .probe import (
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/stable_pretraining/backbone/probe.py", line 2, in <module>
+    import torchmetrics
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torchmetrics/__init__.py", line 37, in <module>
+    from torchmetrics import functional  # noqa: E402
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torchmetrics/functional/__init__.py", line 56, in <module>
+    from torchmetrics.functional.image._deprecated import (
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torchmetrics/functional/image/__init__.py", line 14, in <module>
+    from torchmetrics.functional.image.arniqa import arniqa
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torchmetrics/functional/image/arniqa.py", line 31, in <module>
+    from torchvision import transforms
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torchvision/__init__.py", line 8, in <module>
+    from torchvision import (
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torchvision/_meta_registrations.py", line 163, in <module>
+    @torch.library.register_fake("torchvision::nms")
+     │     │       └ <function register_fake at 0x76b83a08a5c0>
+     │     └ <module 'torch.library' from '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/library.py'>
+     └ <module 'torch' from '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/__init__.py'>
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/library.py", line 1271, in register
+    use_lib._register_fake(
+    │       └ <function Library._register_fake at 0x76b83a0889a0>
+    └ Library(kind=FRAGMENT, ns=torchvision, dispatch_key=)>
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/library.py", line 354, in _register_fake
+    handle = entry.fake_impl.register(
+             │     │         └ <function FakeImplHolder.register at 0x76b83a4b8b80>
+             │     └ <torch._library.fake_impl.FakeImplHolder object at 0x76b825f62ed0>
+             └ <torch._library.simple_registry.SimpleOperatorEntry object at 0x76b8276522d0>
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/_library/fake_impl.py", line 87, in register
+    lib.impl(self.qualname, meta_kernel, "Meta", allow_override=allow_override)
+    │   │    │    │         │                                   └ True
+    │   │    │    │         └ <function meta_nms at 0x76b825cffec0>
+    │   │    │    └ 'torchvision::nms'
+    │   │    └ <torch._library.fake_impl.FakeImplHolder object at 0x76b825f62ed0>
+    │   └ <function Library.impl at 0x76b83a088c20>
+    └ Library(kind=FRAGMENT, ns=torchvision, dispatch_key=)>
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/library.py", line 496, in impl
+    if torch._C._dispatch_has_kernel_for_dispatch_key(
+       │     │  └ <built-in method _dispatch_has_kernel_for_dispatch_key of pybind11_builtins.pybind11_detail_function_record_v1_system_libstdc...
+       │     └ <module 'torch._C' from '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/_C.cpython-311-x86_64-lin...
+       └ <module 'torch' from '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/__init__.py'>
+
+[31m[1mRuntimeError[0m:[1m operator torchvision::nms does not exist[0m

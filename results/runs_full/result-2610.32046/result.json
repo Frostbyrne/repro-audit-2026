@@ -1,0 +1,13 @@
+{
+ "id": "2610.32046",
+ "repo": "yepengliu/TTME",
+ "commit": "6e35b2e9c08e338091296740c55844797bac32ba",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 1.2,
+ "observed": 1.50274508173402,
+ "reported": 1.502745,
+ "tolerance": 0.001502745,
+ "abs_diff": 8.173401999655994e-08,
+ "total_seconds": 10.6
+}

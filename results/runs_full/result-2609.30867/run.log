@@ -1,0 +1,5 @@
+
+$ PYTHONPATH=src python3 experiments/phase1_pilot/run_baseline_eval.py
+wrote experiments/phase1_pilot/results.md
+  clean_supported.json               detection=0.182  false_alarm=0.000  localization=0.182
+  china_carbon_ets_pilot.json        detection=0.091  false_alarm=0.000  localization=0.091

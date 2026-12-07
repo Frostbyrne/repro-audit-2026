@@ -1,0 +1,683 @@
+
+$ sudo apt-get update && sudo apt-get install -y r-base r-base-dev libcurl4-openssl-dev libssl-dev libxml2-dev
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+Hit:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute InRelease
+Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [199 kB]
+Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [977 kB]
+Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [215 kB]
+Get:24 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [184 kB]
+Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [440 kB]
+Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [142 kB]
+Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [708 kB]
+Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [145 kB]
+Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [18.5 kB]
+Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [2512 B]
+Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [790 kB]
+Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [173 kB]
+Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [254 kB]
+Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [85.0 kB]
+Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [647 kB]
+Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [134 kB]
+Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+Fetched 5561 kB in 1s (10.3 MB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+libxml2-dev is already the newest version (2.15.2+dfsg-0.1ubuntu0.3).
+libxml2-dev set to manually installed.
+Solving dependencies...
+The following additional packages will be installed:
+  build-essential bzip2-doc comerr-dev krb5-multidev libblas-dev libblas3
+  libbrotli-dev libbz2-dev libdeflate-dev libevent-2.1-7t64
+  libevent-core-2.1-7t64 libgnutls-dane0t64 libgnutls-openssl27t64
+  libgnutls28-dev libgssrpc4t64 libidn2-dev libjpeg-dev libjpeg-turbo8-dev
+  libjpeg8-dev libkadm5clnt-mit12 libkadm5srv-mit12 libkdb5-10t64 libkrb5-dev
+  liblapack-dev liblapack3 libldap-dev libnghttp2-14 libnghttp2-dev
+  libp11-kit-dev libpaper-utils libpaper2 libpng-dev libpng-tools libpsl-dev
+  libreadline-dev librtmp-dev libssh2-1-dev libssl3t64 libtasn1-6-dev
+  libtasn1-doc libtirpc-dev libunbound8 nettle-dev openssl
+  openssl-provider-legacy r-base-core r-base-html r-cran-boot r-cran-class
+  r-cran-cluster r-cran-codetools r-cran-foreign r-cran-kernsmooth
+  r-cran-lattice r-cran-mass r-cran-matrix r-cran-mgcv r-cran-nlme r-cran-nnet
+  r-cran-rpart r-cran-spatial r-cran-survival r-doc-html r-recommended
+Suggested packages:
+  doc-base krb5-doc liblapack-doc libcurl4-doc libidn-dev dns-root-data
+  gnutls-bin gnutls-doc krb5-user libnghttp2-doc p11-kit-doc readline-doc
+  elpa-ess r-doc-info | r-doc-pdf r-mathlib texlive-base texlive-latex-base
+  texlive-plain-generic texlive-fonts-recommended texlive-fonts-extra
+  texlive-extra-utils texlive-latex-recommended texlive-latex-extra
+The following NEW packages will be installed:
+  build-essential bzip2-doc comerr-dev krb5-multidev libblas-dev libblas3
+  libbrotli-dev libbz2-dev libcurl4-openssl-dev libdeflate-dev
+  libevent-2.1-7t64 libgnutls-dane0t64 libgnutls-openssl27t64 libgnutls28-dev
+  libgssrpc4t64 libidn2-dev libjpeg-dev libjpeg-turbo8-dev libjpeg8-dev
+  libkadm5clnt-mit12 libkadm5srv-mit12 libkdb5-10t64 libkrb5-dev liblapack-dev
+  liblapack3 libldap-dev libnghttp2-dev libp11-kit-dev libpaper-utils
+  libpaper2 libpng-dev libpng-tools libpsl-dev libreadline-dev librtmp-dev
+  libssh2-1-dev libtasn1-6-dev libtasn1-doc libtirpc-dev libunbound8
+  nettle-dev r-base r-base-core r-base-dev r-base-html r-cran-boot
+  r-cran-class r-cran-cluster r-cran-codetools r-cran-foreign
+  r-cran-kernsmooth r-cran-lattice r-cran-mass r-cran-matrix r-cran-mgcv
+  r-cran-nlme r-cran-nnet r-cran-rpart r-cran-spatial r-cran-survival
+  r-doc-html r-recommended
+The following packages will be upgraded:
+  libevent-core-2.1-7t64 libnghttp2-14 libssl-dev libssl3t64 openssl
+  openssl-provider-legacy
+6 upgraded, 62 newly installed, 0 to remove and 71 not upgraded.
+Need to get 75.8 MB of archives.
+After this operation, 146 MB of additional disk space will be used.
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libssl-dev amd64 3.5.5-1ubuntu3.8 [2945 kB]
+Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 openssl-provider-legacy amd64 3.5.5-1ubuntu3.8 [40.4 kB]
+Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libssl3t64 amd64 3.5.5-1ubuntu3.8 [2374 kB]
+Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 openssl amd64 3.5.5-1ubuntu3.8 [1243 kB]
+Get:6 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libnghttp2-14 amd64 1.68.0-2ubuntu0.3 [72.2 kB]
+Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 build-essential amd64 12.12ubuntu2.26.04.2 [5172 B]
+Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 bzip2-doc all 1.0.8-6ubuntu0.1 [498 kB]
+Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 comerr-dev amd64 2.1-1.47.2-3ubuntu4 [44.6 kB]
+Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgssrpc4t64 amd64 1.22.1-2ubuntu4.3 [58.6 kB]
+Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libkadm5clnt-mit12 amd64 1.22.1-2ubuntu4.3 [40.1 kB]
+Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libkdb5-10t64 amd64 1.22.1-2ubuntu4.3 [42.2 kB]
+Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libkadm5srv-mit12 amd64 1.22.1-2ubuntu4.3 [55.6 kB]
+Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 krb5-multidev amd64 1.22.1-2ubuntu4.3 [126 kB]
+Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libblas3 amd64 3.12.1-7ubuntu1 [258 kB]
+Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libblas-dev amd64 3.12.1-7ubuntu1 [255 kB]
+Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libbrotli-dev amd64 1.2.0-3ubuntu0.1 [371 kB]
+Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libbz2-dev amd64 1.0.8-6ubuntu0.1 [37.2 kB]
+Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libidn2-dev amd64 2.3.8-4build1 [121 kB]
+Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libkrb5-dev amd64 1.22.1-2ubuntu4.3 [11.9 kB]
+Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libldap-dev amd64 2.6.10+dfsg-1ubuntu5 [316 kB]
+Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libnghttp2-dev amd64 1.68.0-2ubuntu0.3 [115 kB]
+Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libpsl-dev amd64 0.21.2-1.1build2 [78.7 kB]
+Get:24 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libevent-2.1-7t64 amd64 2.1.12-stable-10ubuntu0.3 [146 kB]
+Get:25 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libunbound8 amd64 1.24.2-1ubuntu2.4 [462 kB]
+Get:26 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgnutls-dane0t64 amd64 3.8.12-2ubuntu1.1 [25.3 kB]
+Get:27 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgnutls-openssl27t64 amd64 3.8.12-2ubuntu1.1 [25.5 kB]
+Get:28 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libp11-kit-dev amd64 0.26.2-2 [30.9 kB]
+Get:29 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libtasn1-6-dev amd64 4.21.0-2 [92.4 kB]
+Get:30 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 nettle-dev amd64 3.10.2-1 [1178 kB]
+Get:31 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgnutls28-dev amd64 3.8.12-2ubuntu1.1 [1110 kB]
+Get:32 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 librtmp-dev amd64 2.4+20151223.gitfa8646d.1-3 [69.4 kB]
+Get:33 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libssh2-1-dev amd64 1.11.1-1ubuntu0.26.04.4 [284 kB]
+Get:34 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libcurl4-openssl-dev amd64 8.18.0-1ubuntu2.8 [547 kB]
+Get:35 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libdeflate-dev amd64 1.23-2ubuntu1 [55.8 kB]
+Get:36 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libevent-core-2.1-7t64 amd64 2.1.12-stable-10ubuntu0.3 [92.9 kB]
+Get:37 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libjpeg-turbo8-dev amd64 2.1.5-4ubuntu4 [310 kB]
+Get:38 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libjpeg8-dev amd64 8c-2ubuntu12 [1490 B]
+Get:39 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libjpeg-dev amd64 8c-2ubuntu12 [1492 B]
+Get:40 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 liblapack3 amd64 3.12.1-7ubuntu1 [2763 kB]
+Get:41 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 liblapack-dev amd64 3.12.1-7ubuntu1 [5506 kB]
+Get:42 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libpaper2 amd64 2.2.5-0.3maysync1 [17.3 kB]
+Get:43 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libpaper-utils amd64 2.2.5-0.3maysync1 [15.6 kB]
+Get:44 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpng-dev amd64 1.6.57-1ubuntu0.1 [276 kB]
+Get:45 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpng-tools amd64 1.6.57-1ubuntu0.1 [28.8 kB]
+Get:46 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libreadline-dev amd64 8.3-4 [180 kB]
+Get:47 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-base-core amd64 4.5.2-1ubuntu2 [28.8 MB]
+Get:48 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-cran-boot all 1.3-32-1 [636 kB]
+Get:49 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-cran-cluster amd64 2.1.8.2-1 [570 kB]
+Get:50 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-cran-foreign amd64 0.8.91-1 [245 kB]
+Get:51 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-cran-mass amd64 7.3-65-1 [1116 kB]
+Get:52 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-cran-kernsmooth amd64 2.23-26-1build1 [93.8 kB]
+Get:53 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-cran-lattice amd64 0.22-9-1 [1400 kB]
+Get:54 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-cran-nlme amd64 3.1.168-1build1 [2313 kB]
+Get:55 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-cran-matrix amd64 1.7-4-1 [4220 kB]
+Get:56 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-cran-mgcv amd64 1.9-4-1 [3555 kB]
+Get:57 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-cran-survival amd64 3.8-6-1 [8273 kB]
+Get:58 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-cran-rpart amd64 4.1.24-1build1 [665 kB]
+Get:59 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-cran-class amd64 7.3-23-1 [92.7 kB]
+Get:60 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-cran-nnet amd64 7.3-20-1 [116 kB]
+Get:61 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-cran-spatial amd64 7.3-18-1 [137 kB]
+Get:62 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-cran-codetools all 0.2-20-1build1 [91.1 kB]
+Get:63 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-recommended all 4.5.2-1ubuntu2 [2626 B]
+Get:64 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-base all 4.5.2-1ubuntu2 [9300 B]
+Get:65 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libtirpc-dev amd64 1.3.7-0.1 [195 kB]
+Get:66 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-base-dev all 4.5.2-1ubuntu2 [1880 B]
+Get:67 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-doc-html all 4.5.2-1ubuntu2 [610 kB]
+Get:68 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libtasn1-doc all 4.21.0-2 [310 kB]
+Get:69 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 r-base-html all 4.5.2-1ubuntu2 [58.7 kB]
+Preconfiguring packages ...
+Fetched 75.8 MB in 3s (28.5 MB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214064 files and directories currently installed.)
+Preparing to unpack .../libssl-dev_3.5.5-1ubuntu3.8_amd64v3.deb ...
+Unpacking libssl-dev:amd64 (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+Preparing to unpack .../openssl-provider-legacy_3.5.5-1ubuntu3.8_amd64v3.deb ...
+Unpacking openssl-provider-legacy (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+Setting up openssl-provider-legacy (3.5.5-1ubuntu3.8) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214064 files and directories currently installed.)
+Preparing to unpack .../libssl3t64_3.5.5-1ubuntu3.8_amd64v3.deb ...
+Unpacking libssl3t64:amd64 (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+Setting up libssl3t64:amd64 (3.5.5-1ubuntu3.8) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214064 files and directories currently installed.)
+Preparing to unpack .../00-openssl_3.5.5-1ubuntu3.8_amd64v3.deb ...
+Unpacking openssl (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+Preparing to unpack .../01-libnghttp2-14_1.68.0-2ubuntu0.3_amd64v3.deb ...
+Unpacking libnghttp2-14:amd64 (1.68.0-2ubuntu0.3) over (1.68.0-2ubuntu0.2) ...
+Selecting previously unselected package build-essential.
+Preparing to unpack .../02-build-essential_12.12ubuntu2.26.04.2_amd64v3.deb ...
+Unpacking build-essential (12.12ubuntu2.26.04.2) ...
+Selecting previously unselected package bzip2-doc.
+Preparing to unpack .../03-bzip2-doc_1.0.8-6ubuntu0.1_all.deb ...
+Unpacking bzip2-doc (1.0.8-6ubuntu0.1) ...
+Selecting previously unselected package comerr-dev:amd64.
+Preparing to unpack .../04-comerr-dev_2.1-1.47.2-3ubuntu4_amd64v3.deb ...
+Unpacking comerr-dev:amd64 (2.1-1.47.2-3ubuntu4) ...
+Selecting previously unselected package libgssrpc4t64:amd64.
+Preparing to unpack .../05-libgssrpc4t64_1.22.1-2ubuntu4.3_amd64v3.deb ...
+Unpacking libgssrpc4t64:amd64 (1.22.1-2ubuntu4.3) ...
+Selecting previously unselected package libkadm5clnt-mit12:amd64.
+Preparing to unpack .../06-libkadm5clnt-mit12_1.22.1-2ubuntu4.3_amd64v3.deb ...
+Unpacking libkadm5clnt-mit12:amd64 (1.22.1-2ubuntu4.3) ...
+Selecting previously unselected package libkdb5-10t64:amd64.
+Preparing to unpack .../07-libkdb5-10t64_1.22.1-2ubuntu4.3_amd64v3.deb ...
+Unpacking libkdb5-10t64:amd64 (1.22.1-2ubuntu4.3) ...
+Selecting previously unselected package libkadm5srv-mit12:amd64.
+Preparing to unpack .../08-libkadm5srv-mit12_1.22.1-2ubuntu4.3_amd64v3.deb ...
+Unpacking libkadm5srv-mit12:amd64 (1.22.1-2ubuntu4.3) ...
+Selecting previously unselected package krb5-multidev:amd64.
+Preparing to unpack .../09-krb5-multidev_1.22.1-2ubuntu4.3_amd64v3.deb ...
+Unpacking krb5-multidev:amd64 (1.22.1-2ubuntu4.3) ...
+Selecting previously unselected package libblas3:amd64.
+Preparing to unpack .../10-libblas3_3.12.1-7ubuntu1_amd64v3.deb ...
+Unpacking libblas3:amd64 (3.12.1-7ubuntu1) ...
+Selecting previously unselected package libblas-dev:amd64.
+Preparing to unpack .../11-libblas-dev_3.12.1-7ubuntu1_amd64v3.deb ...
+Unpacking libblas-dev:amd64 (3.12.1-7ubuntu1) ...
+Selecting previously unselected package libbrotli-dev:amd64.
+Preparing to unpack .../12-libbrotli-dev_1.2.0-3ubuntu0.1_amd64v3.deb ...
+Unpacking libbrotli-dev:amd64 (1.2.0-3ubuntu0.1) ...
+Selecting previously unselected package libbz2-dev:amd64.
+Preparing to unpack .../13-libbz2-dev_1.0.8-6ubuntu0.1_amd64v3.deb ...
+Unpacking libbz2-dev:amd64 (1.0.8-6ubuntu0.1) ...
+Selecting previously unselected package libidn2-dev:amd64.
+Preparing to unpack .../14-libidn2-dev_2.3.8-4build1_amd64v3.deb ...
+Unpacking libidn2-dev:amd64 (2.3.8-4build1) ...
+Selecting previously unselected package libkrb5-dev:amd64.
+Preparing to unpack .../15-libkrb5-dev_1.22.1-2ubuntu4.3_amd64v3.deb ...
+Unpacking libkrb5-dev:amd64 (1.22.1-2ubuntu4.3) ...
+Selecting previously unselected package libldap-dev:amd64.
+Preparing to unpack .../16-libldap-dev_2.6.10+dfsg-1ubuntu5_amd64v3.deb ...
+Unpacking libldap-dev:amd64 (2.6.10+dfsg-1ubuntu5) ...
+Selecting previously unselected package libnghttp2-dev:amd64.
+Preparing to unpack .../17-libnghttp2-dev_1.68.0-2ubuntu0.3_amd64v3.deb ...
+Unpacking libnghttp2-dev:amd64 (1.68.0-2ubuntu0.3) ...
+Selecting previously unselected package libpsl-dev:amd64.
+Preparing to unpack .../18-libpsl-dev_0.21.2-1.1build2_amd64v3.deb ...
+Unpacking libpsl-dev:amd64 (0.21.2-1.1build2) ...
+Selecting previously unselected package libevent-2.1-7t64:amd64.
+Preparing to unpack .../19-libevent-2.1-7t64_2.1.12-stable-10ubuntu0.3_amd64v3.deb ...
+Unpacking libevent-2.1-7t64:amd64 (2.1.12-stable-10ubuntu0.3) ...
+Selecting previously unselected package libunbound8:amd64.
+Preparing to unpack .../20-libunbound8_1.24.2-1ubuntu2.4_amd64v3.deb ...
+Unpacking libunbound8:amd64 (1.24.2-1ubuntu2.4) ...
+Selecting previously unselected package libgnutls-dane0t64:amd64.
+Preparing to unpack .../21-libgnutls-dane0t64_3.8.12-2ubuntu1.1_amd64v3.deb ...
+Unpacking libgnutls-dane0t64:amd64 (3.8.12-2ubuntu1.1) ...
+Selecting previously unselected package libgnutls-openssl27t64:amd64.
+Preparing to unpack .../22-libgnutls-openssl27t64_3.8.12-2ubuntu1.1_amd64v3.deb ...
+Unpacking libgnutls-openssl27t64:amd64 (3.8.12-2ubuntu1.1) ...
+Selecting previously unselected package libp11-kit-dev:amd64.
+Preparing to unpack .../23-libp11-kit-dev_0.26.2-2_amd64v3.deb ...
+Unpacking libp11-kit-dev:amd64 (0.26.2-2) ...
+Selecting previously unselected package libtasn1-6-dev:amd64.
+Preparing to unpack .../24-libtasn1-6-dev_4.21.0-2_amd64v3.deb ...
+Unpacking libtasn1-6-dev:amd64 (4.21.0-2) ...
+Selecting previously unselected package nettle-dev:amd64.
+Preparing to unpack .../25-nettle-dev_3.10.2-1_amd64v3.deb ...
+Unpacking nettle-dev:amd64 (3.10.2-1) ...
+Selecting previously unselected package libgnutls28-dev:amd64.
+Preparing to unpack .../26-libgnutls28-dev_3.8.12-2ubuntu1.1_amd64v3.deb ...
+Unpacking libgnutls28-dev:amd64 (3.8.12-2ubuntu1.1) ...
+Selecting previously unselected package librtmp-dev:amd64.
+Preparing to unpack .../27-librtmp-dev_2.4+20151223.gitfa8646d.1-3_amd64v3.deb ...
+Unpacking librtmp-dev:amd64 (2.4+20151223.gitfa8646d.1-3) ...
+Selecting previously unselected package libssh2-1-dev:amd64.
+Preparing to unpack .../28-libssh2-1-dev_1.11.1-1ubuntu0.26.04.4_amd64v3.deb ...
+Unpacking libssh2-1-dev:amd64 (1.11.1-1ubuntu0.26.04.4) ...
+Selecting previously unselected package libcurl4-openssl-dev:amd64.
+Preparing to unpack .../29-libcurl4-openssl-dev_8.18.0-1ubuntu2.8_amd64v3.deb ...
+Unpacking libcurl4-openssl-dev:amd64 (8.18.0-1ubuntu2.8) ...
+Selecting previously unselected package libdeflate-dev:amd64.
+Preparing to unpack .../30-libdeflate-dev_1.23-2ubuntu1_amd64v3.deb ...
+Unpacking libdeflate-dev:amd64 (1.23-2ubuntu1) ...
+Preparing to unpack .../31-libevent-core-2.1-7t64_2.1.12-stable-10ubuntu0.3_amd64v3.deb ...
+Unpacking libevent-core-2.1-7t64:amd64 (2.1.12-stable-10ubuntu0.3) over (2.1.12-stable-10ubuntu0.2) ...
+Selecting previously unselected package libjpeg-turbo8-dev:amd64.
+Preparing to unpack .../32-libjpeg-turbo8-dev_2.1.5-4ubuntu4_amd64v3.deb ...
+Unpacking libjpeg-turbo8-dev:amd64 (2.1.5-4ubuntu4) ...
+Selecting previously unselected package libjpeg8-dev:amd64.
+Preparing to unpack .../33-libjpeg8-dev_8c-2ubuntu12_amd64v3.deb ...
+Unpacking libjpeg8-dev:amd64 (8c-2ubuntu12) ...
+Selecting previously unselected package libjpeg-dev:amd64.
+Preparing to unpack .../34-libjpeg-dev_8c-2ubuntu12_amd64v3.deb ...
+Unpacking libjpeg-dev:amd64 (8c-2ubuntu12) ...
+Selecting previously unselected package liblapack3:amd64.
+Preparing to unpack .../35-liblapack3_3.12.1-7ubuntu1_amd64v3.deb ...
+Unpacking liblapack3:amd64 (3.12.1-7ubuntu1) ...
+Selecting previously unselected package liblapack-dev:amd64.
+Preparing to unpack .../36-liblapack-dev_3.12.1-7ubuntu1_amd64v3.deb ...
+Unpacking liblapack-dev:amd64 (3.12.1-7ubuntu1) ...
+Selecting previously unselected package libpaper2:amd64.
+Preparing to unpack .../37-libpaper2_2.2.5-0.3maysync1_amd64v3.deb ...
+Unpacking libpaper2:amd64 (2.2.5-0.3maysync1) ...
+Selecting previously unselected package libpaper-utils.
+Preparing to unpack .../38-libpaper-utils_2.2.5-0.3maysync1_amd64v3.deb ...
+Unpacking libpaper-utils (2.2.5-0.3maysync1) ...
+Selecting previously unselected package libpng-dev:amd64.
+Preparing to unpack .../39-libpng-dev_1.6.57-1ubuntu0.1_amd64v3.deb ...
+Unpacking libpng-dev:amd64 (1.6.57-1ubuntu0.1) ...
+Selecting previously unselected package libpng-tools.
+Preparing to unpack .../40-libpng-tools_1.6.57-1ubuntu0.1_amd64v3.deb ...
+Unpacking libpng-tools (1.6.57-1ubuntu0.1) ...
+Selecting previously unselected package libreadline-dev:amd64.
+Preparing to unpack .../41-libreadline-dev_8.3-4_amd64v3.deb ...
+Unpacking libreadline-dev:amd64 (8.3-4) ...
+Selecting previously unselected package r-base-core.
+Preparing to unpack .../42-r-base-core_4.5.2-1ubuntu2_amd64v3.deb ...
+Unpacking r-base-core (4.5.2-1ubuntu2) ...
+Selecting previously unselected package r-cran-boot.
+Preparing to unpack .../43-r-cran-boot_1.3-32-1_all.deb ...
+Unpacking r-cran-boot (1.3-32-1) ...
+Selecting previously unselected package r-cran-cluster.
+Preparing to unpack .../44-r-cran-cluster_2.1.8.2-1_amd64v3.deb ...
+Unpacking r-cran-cluster (2.1.8.2-1) ...
+Selecting previously unselected package r-cran-foreign.
+Preparing to unpack .../45-r-cran-foreign_0.8.91-1_amd64v3.deb ...
+Unpacking r-cran-foreign (0.8.91-1) ...
+Selecting previously unselected package r-cran-mass.
+Preparing to unpack .../46-r-cran-mass_7.3-65-1_amd64.deb ...
+Unpacking r-cran-mass (7.3-65-1) ...
+Selecting previously unselected package r-cran-kernsmooth.
+Preparing to unpack .../47-r-cran-kernsmooth_2.23-26-1build1_amd64v3.deb ...
+Unpacking r-cran-kernsmooth (2.23-26-1build1) ...
+Selecting previously unselected package r-cran-lattice.
+Preparing to unpack .../48-r-cran-lattice_0.22-9-1_amd64v3.deb ...
+Unpacking r-cran-lattice (0.22-9-1) ...
+Selecting previously unselected package r-cran-nlme.
+Preparing to unpack .../49-r-cran-nlme_3.1.168-1build1_amd64v3.deb ...
+Unpacking r-cran-nlme (3.1.168-1build1) ...
+Selecting previously unselected package r-cran-matrix.
+Preparing to unpack .../50-r-cran-matrix_1.7-4-1_amd64v3.deb ...
+Unpacking r-cran-matrix (1.7-4-1) ...
+Selecting previously unselected package r-cran-mgcv.
+Preparing to unpack .../51-r-cran-mgcv_1.9-4-1_amd64v3.deb ...
+Unpacking r-cran-mgcv (1.9-4-1) ...
+Selecting previously unselected package r-cran-survival.
+Preparing to unpack .../52-r-cran-survival_3.8-6-1_amd64v3.deb ...
+Unpacking r-cran-survival (3.8-6-1) ...
+Selecting previously unselected package r-cran-rpart.
+Preparing to unpack .../53-r-cran-rpart_4.1.24-1build1_amd64v3.deb ...
+Unpacking r-cran-rpart (4.1.24-1build1) ...
+Selecting previously unselected package r-cran-class.
+Preparing to unpack .../54-r-cran-class_7.3-23-1_amd64.deb ...
+Unpacking r-cran-class (7.3-23-1) ...
+Selecting previously unselected package r-cran-nnet.
+Preparing to unpack .../55-r-cran-nnet_7.3-20-1_amd64.deb ...
+Unpacking r-cran-nnet (7.3-20-1) ...
+Selecting previously unselected package r-cran-spatial.
+Preparing to unpack .../56-r-cran-spatial_7.3-18-1_amd64.deb ...
+Unpacking r-cran-spatial (7.3-18-1) ...
+Selecting previously unselected package r-cran-codetools.
+Preparing to unpack .../57-r-cran-codetools_0.2-20-1build1_all.deb ...
+Unpacking r-cran-codetools (0.2-20-1build1) ...
+Selecting previously unselected package r-recommended.
+Preparing to unpack .../58-r-recommended_4.5.2-1ubuntu2_all.deb ...
+Unpacking r-recommended (4.5.2-1ubuntu2) ...
+Selecting previously unselected package r-base.
+Preparing to unpack .../59-r-base_4.5.2-1ubuntu2_all.deb ...
+Unpacking r-base (4.5.2-1ubuntu2) ...
+Selecting previously unselected package libtirpc-dev:amd64.
+Preparing to unpack .../60-libtirpc-dev_1.3.7-0.1_amd64v3.deb ...
+Unpacking libtirpc-dev:amd64 (1.3.7-0.1) ...
+Selecting previously unselected package r-base-dev.
+Preparing to unpack .../61-r-base-dev_4.5.2-1ubuntu2_all.deb ...
+Unpacking r-base-dev (4.5.2-1ubuntu2) ...
+Selecting previously unselected package r-doc-html.
+Preparing to unpack .../62-r-doc-html_4.5.2-1ubuntu2_all.deb ...
+Unpacking r-doc-html (4.5.2-1ubuntu2) ...
+Selecting previously unselected package libtasn1-doc.
+Preparing to unpack .../63-libtasn1-doc_4.21.0-2_all.deb ...
+Unpacking libtasn1-doc (4.21.0-2) ...
+Selecting previously unselected package r-base-html.
+Preparing to unpack .../64-r-base-html_4.5.2-1ubuntu2_all.deb ...
+Unpacking r-base-html (4.5.2-1ubuntu2) ...
+Setting up libgnutls-openssl27t64:amd64 (3.8.12-2ubuntu1.1) ...
+Setting up bzip2-doc (1.0.8-6ubuntu0.1) ...
+Setting up libjpeg-turbo8-dev:amd64 (2.1.5-4ubuntu4) ...
+Setting up r-doc-html (4.5.2-1ubuntu2) ...
+Setting up nettle-dev:amd64 (3.10.2-1) ...
+Setting up libpng-tools (1.6.57-1ubuntu0.1) ...
+Setting up libtasn1-doc (4.21.0-2) ...
+Setting up libpng-dev:amd64 (1.6.57-1ubuntu0.1) ...
+Setting up libnghttp2-14:amd64 (1.68.0-2ubuntu0.3) ...
+Setting up libevent-2.1-7t64:amd64 (2.1.12-stable-10ubuntu0.3) ...
+Setting up libreadline-dev:amd64 (8.3-4) ...
+Setting up libpsl-dev:amd64 (0.21.2-1.1build2) ...
+Setting up libblas3:amd64 (3.12.1-7ubuntu1) ...
+update-alternatives: using /usr/lib/x86_64-linux-gnu/blas/libblas.so.3 to provide /usr/lib/x86_64-linux-gnu/libblas.so.3 (libblas.so.3-x86_64-linux-gnu) in auto mode
+Setting up libunbound8:amd64 (1.24.2-1ubuntu2.4) ...
+Setting up libtirpc-dev:amd64 (1.3.7-0.1) ...
+Setting up libgnutls-dane0t64:amd64 (3.8.12-2ubuntu1.1) ...
+Setting up libgssrpc4t64:amd64 (1.22.1-2ubuntu4.3) ...
+Setting up libldap-dev:amd64 (2.6.10+dfsg-1ubuntu5) ...
+Setting up comerr-dev:amd64 (2.1-1.47.2-3ubuntu4) ...
+Setting up libssl-dev:amd64 (3.5.5-1ubuntu3.8) ...
+Setting up libssh2-1-dev:amd64 (1.11.1-1ubuntu0.26.04.4) ...
+Setting up libidn2-dev:amd64 (2.3.8-4build1) ...
+Setting up build-essential (12.12ubuntu2.26.04.2) ...
+Setting up libevent-core-2.1-7t64:amd64 (2.1.12-stable-10ubuntu0.3) ...
+Setting up libpaper2:amd64 (2.2.5-0.3maysync1) ...
+Setting up libjpeg8-dev:amd64 (8c-2ubuntu12) ...
+Setting up libtasn1-6-dev:amd64 (4.21.0-2) ...
+Setting up openssl (3.5.5-1ubuntu3.8) ...
+Setting up libdeflate-dev:amd64 (1.23-2ubuntu1) ...
+Setting up libbrotli-dev:amd64 (1.2.0-3ubuntu0.1) ...
+Setting up libp11-kit-dev:amd64 (0.26.2-2) ...
+Setting up libblas-dev:amd64 (3.12.1-7ubuntu1) ...
+update-alternatives: using /usr/lib/x86_64-linux-gnu/blas/libblas.so to provide /usr/lib/x86_64-linux-gnu/libblas.so (libblas.so-x86_64-linux-gnu) in auto mode
+Setting up libkadm5clnt-mit12:amd64 (1.22.1-2ubuntu4.3) ...
+Setting up libbz2-dev:amd64 (1.0.8-6ubuntu0.1) ...
+Setting up libgnutls28-dev:amd64 (3.8.12-2ubuntu1.1) ...
+Setting up libnghttp2-dev:amd64 (1.68.0-2ubuntu0.3) ...
+Setting up liblapack3:amd64 (3.12.1-7ubuntu1) ...
+update-alternatives: using /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3 to provide /usr/lib/x86_64-linux-gnu/liblapack.so.3 (liblapack.so.3-x86_64-linux-gnu) in auto mode
+Setting up libkdb5-10t64:amd64 (1.22.1-2ubuntu4.3) ...
+Setting up libjpeg-dev:amd64 (8c-2ubuntu12) ...
+Setting up libpaper-utils (2.2.5-0.3maysync1) ...
+Setting up r-base-core (4.5.2-1ubuntu2) ...
+Creating config file /etc/R/Renviron with new version
+Setting up librtmp-dev:amd64 (2.4+20151223.gitfa8646d.1-3) ...
+Setting up liblapack-dev:amd64 (3.12.1-7ubuntu1) ...
+update-alternatives: using /usr/lib/x86_64-linux-gnu/lapack/liblapack.so to provide /usr/lib/x86_64-linux-gnu/liblapack.so (liblapack.so-x86_64-linux-gnu) in auto mode
+Setting up r-cran-lattice (0.22-9-1) ...
+Setting up r-cran-nlme (3.1.168-1build1) ...
+Setting up r-cran-cluster (2.1.8.2-1) ...
+Setting up libkadm5srv-mit12:amd64 (1.22.1-2ubuntu4.3) ...
+Setting up r-cran-nnet (7.3-20-1) ...
+Setting up krb5-multidev:amd64 (1.22.1-2ubuntu4.3) ...
+Setting up r-cran-codetools (0.2-20-1build1) ...
+Setting up r-cran-boot (1.3-32-1) ...
+Setting up r-base-dev (4.5.2-1ubuntu2) ...
+Setting up r-cran-spatial (7.3-18-1) ...
+Setting up r-cran-mass (7.3-65-1) ...
+Setting up r-cran-foreign (0.8.91-1) ...
+Setting up libkrb5-dev:amd64 (1.22.1-2ubuntu4.3) ...
+Setting up r-base-html (4.5.2-1ubuntu2) ...
+Setting up libcurl4-openssl-dev:amd64 (8.18.0-1ubuntu2.8) ...
+Setting up r-cran-matrix (1.7-4-1) ...
+Setting up r-cran-kernsmooth (2.23-26-1build1) ...
+Setting up r-cran-mgcv (1.9-4-1) ...
+Setting up r-cran-class (7.3-23-1) ...
+Setting up r-cran-survival (3.8-6-1) ...
+Setting up r-cran-rpart (4.1.24-1build1) ...
+Setting up r-recommended (4.5.2-1ubuntu2) ...
+Setting up r-base (4.5.2-1ubuntu2) ...
+Processing triggers for hicolor-icon-theme (0.18-2build1) ...
+Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+Processing triggers for man-db (2.13.1-1build1) ...
+Not building database; man-db/auto-update is not 'true'.
+Processing triggers for tex-common (6.20) ...
+Processing triggers for install-info (7.2-5ubuntu2) ...
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+ /etc/needrestart/restart.d/systemd-manager
+ /etc/needrestart/restart.d/systemd-user
+ systemctl restart packagekit.service php8.5-fpm.service ssh.service systemd-journald.service systemd-networkd.service systemd-resolved.service systemd-udevd.service udisks2.service
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+ systemctl restart networkd-dispatcher.service
+ systemctl restart systemd-logind.service
+
+No containers need to be restarted.
+
+User sessions running outdated binaries:
+ runner @ user manager: (sd-pam)[1470]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+
+$ Rscript -e 'install.packages("renv", repos="https://cloud.r-project.org"); renv::activate(); renv::restore(prompt = FALSE)'
+# Bootstrapping renv 1.1.5 ---------------------------------------------------
+- Downloading renv ... OK
+- Installing renv  ... OK
+
+- One or more packages recorded in the lockfile are not installed.
+- Use `renv::status()` for more details.
+# Downloading packages -------------------------------------------------------
+- Downloading renv from CRAN ...                OK [1.5 Mb]
+Successfully downloaded 1 package in 0.63 seconds.
+
+The following package(s) will be installed:
+- renv [1.3.1]
+These packages will be installed into "~/work/repro-audit-2026/repro-audit-2026/target/renv/library/linux-ubuntu-resolute/R-4.5/x86_64-pc-linux-gnu".
+
+# Installing packages --------------------------------------------------------
+- Installing renv ...                           OK [built from source and cached in 9.2s]
+Successfully installed 1 package in 9.2 seconds.
+
+The following loaded package(s) have been updated:
+- renv
+Restart your R session to use the new versions.
+
+The following package(s) will be updated:
+
+# CRAN -----------------------------------------------------------------------
+- lattice         [0.22-9 -> 0.22-7]
+- Matrix          [1.7-4 -> 1.7-3]
+- survival        [3.8-6 -> 3.8-3]
+- cli             [* -> 3.6.5]
+- data.table      [* -> 1.18.4]
+- DBI             [* -> 1.2.3]
+- dplyr           [* -> 1.2.1]
+- farver          [* -> 2.1.2]
+- generics        [* -> 0.1.4]
+- ggplot2         [* -> 4.0.0]
+- glue            [* -> 1.8.0]
+- gtable          [* -> 0.3.6]
+- isoband         [* -> 0.2.7]
+- jsonlite        [* -> 2.0.0]
+- labeling        [* -> 0.4.3]
+- lifecycle       [* -> 1.0.5]
+- magrittr        [* -> 2.0.5]
+- minqa           [* -> 1.2.8]
+- nanoparquet     [* -> 0.5.1]
+- numDeriv        [* -> 2016.8-1.1]
+- patchwork       [* -> 1.3.2]
+- pillar          [* -> 1.11.1]
+- pkgconfig       [* -> 2.0.3]
+- R6              [* -> 2.6.1]
+- RColorBrewer    [* -> 1.1-3]
+- Rcpp            [* -> 1.1.0]
+- rlang           [* -> 1.3.0]
+- S7              [* -> 0.2.0]
+- scales          [* -> 1.4.0]
+- tibble          [* -> 3.3.1]
+- tidyselect      [* -> 1.2.1]
+- utf8            [* -> 1.2.6]
+- vctrs           [* -> 0.7.3]
+- viridisLite     [* -> 0.4.2]
+- withr           [* -> 3.0.2]
+
+# RSPM -----------------------------------------------------------------------
+- mitools         [* -> 2.4]
+- RcppArmadillo   [* -> 15.0.2-2]
+- survey          [* -> 4.4-8]
+
+# Downloading packages -------------------------------------------------------
+- Downloading Matrix from CRAN ...              OK [2.4 Mb]
+- Downloading lattice from CRAN ...             OK [584.6 Kb]
+- Downloading survival from CRAN ...            OK [9.1 Mb]
+- Downloading DBI from CRAN ...                 OK [1.1 Mb]
+- Downloading R6 from CRAN ...                  OK [63 Kb]
+- Downloading RColorBrewer from CRAN ...        OK [11.4 Kb]
+- Downloading Rcpp from CRAN ...                OK [3 Mb]
+- Downloading RcppArmadillo from RSPM ...       OK [2 Mb]
+- Downloading S7 from CRAN ...                  OK [178.9 Kb]
+- Downloading cli from CRAN ...                 OK [625.2 Kb]
+- Downloading data.table from CRAN ...          OK [5.7 Mb]
+- Downloading dplyr from CRAN ...               OK [901.9 Kb]
+- Downloading generics from CRAN ...            OK [46.1 Kb]
+- Downloading glue from CRAN ...                OK [123.7 Kb]
+- Downloading lifecycle from CRAN ...           OK [104.6 Kb]
+- Downloading rlang from CRAN ...               OK [765.7 Kb]
+- Downloading magrittr from CRAN ...            OK [275.2 Kb]
+- Downloading pillar from CRAN ...              OK [399.9 Kb]
+- Downloading utf8 from CRAN ...                OK [238.1 Kb]
+- Downloading vctrs from CRAN ...               OK [1 Mb]
+- Downloading tibble from CRAN ...              OK [544.1 Kb]
+- Downloading pkgconfig from CRAN ...           OK [5.9 Kb]
+- Downloading tidyselect from CRAN ...          OK [101.2 Kb]
+- Downloading withr from CRAN ...               OK [100.8 Kb]
+- Downloading farver from CRAN ...              OK [1.2 Mb]
+- Downloading ggplot2 from CRAN ...             OK [3.6 Mb]
+- Downloading gtable from CRAN ...              OK [144.7 Kb]
+- Downloading isoband from CRAN ...             OK [1.5 Mb]
+- Downloading scales from CRAN ...              OK [321 Kb]
+- Downloading labeling from CRAN ...            OK [9.9 Kb]
+- Downloading viridisLite from CRAN ...         OK [1.2 Mb]
+- Downloading jsonlite from CRAN ...            OK [1 Mb]
+- Downloading minqa from CRAN ...               OK [53.4 Kb]
+- Downloading mitools from RSPM ...             OK [224.1 Kb]
+- Downloading nanoparquet from CRAN ...         OK [1.1 Mb]
+- Downloading numDeriv from CRAN ...            OK [74.3 Kb]
+- Downloading patchwork from CRAN ...           OK [3.2 Mb]
+- Downloading survey from RSPM ...              OK [2.2 Mb]
+Successfully downloaded 38 packages in 3.5 seconds.
+
+# Installing packages --------------------------------------------------------
+- Installing lattice ...                        OK [built from source and cached in 5.8s]
+- Installing Matrix ...                         OK [built from source and cached in 2.1m]
+- Installing survival ...                       OK [built from source and cached in 23s]
+- Installing DBI ...                            OK [built from source and cached in 2.4s]
+- Installing R6 ...                             OK [built from source and cached in 0.82s]
+- Installing RColorBrewer ...                   OK [built from source and cached in 0.92s]
+- Installing Rcpp ...                           OK [built from source and cached in 17s]
+- Installing RcppArmadillo ...                  OK [built from source and cached in 12s]
+- Installing S7 ...                             OK [built from source and cached in 1.8s]
+- Installing cli ...                            OK [built from source and cached in 7.5s]
+- Installing data.table ...                     OK [built from source and cached in 19s]
+- Installing generics ...                       OK [built from source and cached in 0.82s]
+- Installing glue ...                           OK [built from source and cached in 1.1s]
+- Installing rlang ...                          OK [built from source and cached in 8.6s]
+- Installing lifecycle ...                      OK [built from source and cached in 1.2s]
+- Installing magrittr ...                       OK [built from source and cached in 0.9s]
+- Installing utf8 ...                           OK [built from source and cached in 2.5s]
+- Installing vctrs ...                          OK [built from source and cached in 18s]
+- Installing pillar ...                         OK [built from source and cached in 2.6s]
+- Installing pkgconfig ...                      OK [built from source and cached in 0.65s]
+- Installing tibble ...                         OK [built from source and cached in 2.5s]
+- Installing withr ...                          OK [built from source and cached in 1.0s]
+- Installing tidyselect ...                     OK [built from source and cached in 1.5s]
+- Installing dplyr ...                          OK [built from source and cached in 7.5s]
+- Installing farver ...                         OK [built from source and cached in 16s]
+- Installing gtable ...                         OK [built from source and cached in 1.4s]
+- Installing isoband ...                        OK [built from source and cached in 3.3s]
+- Installing labeling ...                       OK [built from source and cached in 0.89s]
+- Installing viridisLite ...                    OK [built from source and cached in 0.73s]
+- Installing scales ...                         OK [built from source and cached in 3.6s]
+- Installing ggplot2 ...                        OK [built from source and cached in 14s]
+- Installing jsonlite ...                       OK [built from source and cached in 2.9s]
+- Installing minqa ...                          OK [built from source and cached in 8.4s]
+- Installing mitools ...                        OK [built from source and cached in 1.0s]
+- Installing nanoparquet ...                    OK [built from source and cached in 29s]
+- Installing numDeriv ...                       OK [built from source and cached in 0.8s]
+- Installing patchwork ...                      OK [built from source and cached in 8.5s]
+- Installing survey ...                         OK [built from source and cached in 19s]
+
+$ pip install -r requirements.txt
+Collecting pandas==3.0.5 (from -r requirements.txt (line 3))
+  Downloading pandas-3.0.5-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (79 kB)
+Collecting pyarrow==25.0.1 (from -r requirements.txt (line 4))
+  Downloading pyarrow-25.0.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting openai==2.53.0 (from -r requirements.txt (line 5))
+  Downloading openai-2.53.0-py3-none-any.whl.metadata (40 kB)
+Collecting numpy>=1.26.0 (from pandas==3.0.5->-r requirements.txt (line 3))
+  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting python-dateutil>=2.8.2 (from pandas==3.0.5->-r requirements.txt (line 3))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting anyio<5,>=3.5.0 (from openai==2.53.0->-r requirements.txt (line 5))
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting distro<2,>=1.7.0 (from openai==2.53.0->-r requirements.txt (line 5))
+  Downloading distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting httpx<1,>=0.23.0 (from openai==2.53.0->-r requirements.txt (line 5))
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting jiter<1,>=0.10.0 (from openai==2.53.0->-r requirements.txt (line 5))
+  Downloading jiter-0.19.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting pydantic<3,>=1.9.0 (from openai==2.53.0->-r requirements.txt (line 5))
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting sniffio (from openai==2.53.0->-r requirements.txt (line 5))
+  Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting tqdm>4 (from openai==2.53.0->-r requirements.txt (line 5))
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting typing-extensions<5,>=4.14 (from openai==2.53.0->-r requirements.txt (line 5))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting idna>=2.8 (from anyio<5,>=3.5.0->openai==2.53.0->-r requirements.txt (line 5))
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting certifi (from httpx<1,>=0.23.0->openai==2.53.0->-r requirements.txt (line 5))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting httpcore==1.* (from httpx<1,>=0.23.0->openai==2.53.0->-r requirements.txt (line 5))
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting h11>=0.16 (from httpcore==1.*->httpx<1,>=0.23.0->openai==2.53.0->-r requirements.txt (line 5))
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting annotated-types>=0.6.0 (from pydantic<3,>=1.9.0->openai==2.53.0->-r requirements.txt (line 5))
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic<3,>=1.9.0->openai==2.53.0->-r requirements.txt (line 5))
+  Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic<3,>=1.9.0->openai==2.53.0->-r requirements.txt (line 5))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting tzdata (from python-dateutil>=2.8.2->pandas==3.0.5->-r requirements.txt (line 3))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading pandas-3.0.5-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (11.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.0/11.0 MB 165.9 MB/s  0:00:00
+Downloading pyarrow-25.0.1-cp312-cp312-manylinux_2_28_x86_64.whl (50.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.1/50.1 MB 284.2 MB/s  0:00:00
+Downloading openai-2.53.0-py3-none-any.whl (1.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 296.4 MB/s  0:00:00
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+Downloading jiter-0.19.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (338 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 375.2 MB/s  0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 286.9 MB/s  0:00:00
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: tzdata, typing-extensions, tqdm, sniffio, pyarrow, numpy, jiter, idna, h11, distro, certifi, annotated-types, typing-inspection, python-dateutil, pydantic-core, httpcore, anyio, pydantic, pandas, httpx, openai
+
+Successfully installed annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 distro-1.9.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.21 jiter-0.19.0 numpy-2.5.5 openai-2.53.0 pandas-3.0.5 pyarrow-25.0.1 pydantic-2.14.4 pydantic-core-2.50.5 python-dateutil-4.0.0 sniffio-1.3.1 tqdm-4.70.1 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6
+
+$ cd data/prism && curl -L -o prism_utterances.parquet https://huggingface.co/api/datasets/HannahRoseKirk/prism-alignment/parquet/utterances/train/0.parquet && curl -L -o prism_survey.parquet https://huggingface.co/api/datasets/HannahRoseKirk/prism-alignment/parquet/survey/train/0.parquet
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100    147 100    147   0      0   3519      0                              0100    147 100    147   0      0   3514      0                              0
+  0      0   0      0   0      0      0      0                              0100   1020 100   1020   0      0  15432      0                              0100   1020 100   1020   0      0  15417      0                              0
+  0      0   0      0   0      0      0      0                              0100 21.49M 100 21.49M   0      0 46.12M      0                              0100 21.49M 100 21.49M   0      0 46.11M      0                              0100 21.49M 100 21.49M   0      0 46.11M      0                              0
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100    143 100    143   0      0   4671      0                              0100    143 100    143   0      0   4661      0                              0
+  0      0   0      0   0      0      0      0                              0100   1020 100   1020   0      0  18226      0                              0100   1020 100   1020   0      0  18211      0                              0
+  0      0   0      0   0      0      0      0                              0100 622.0k 100 622.0k   0      0  3.19M      0                              0100 622.0k 100 622.0k   0      0  3.18M      0                              0100 622.0k 100 622.0k   0      0  3.18M      0                              0
+
+$ cd code && python prism/ingest.py && Rscript prism/ingest.R
+1500 participants -> ../data/prism/survey_flat.csv
+Error in eval(quote({ : object '..md5..' not found
+Calls: local ... local -> eval.parent -> eval -> eval -> eval -> eval
+Execution halted

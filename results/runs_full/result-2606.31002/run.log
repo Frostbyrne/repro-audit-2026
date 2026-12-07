@@ -1,0 +1,6 @@
+
+$ rm -f analysis/results.json && python analysis/reproduce.py && python -c "import json; d=json.load(open('analysis/results.json')); c=d['configs']['111']; print('compile_pct=%s' % c['compile_pct']); print('gap_pts=%s' % c['gap_pts']); print('faithful_pct=%s' % c['faithful_pct'])"
+wrote /home/runner/work/repro-audit-2026/repro-audit-2026/target/analysis/results.json
+compile_pct=87.2
+gap_pts=29.5
+faithful_pct=57.7

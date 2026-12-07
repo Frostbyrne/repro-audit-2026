@@ -1,0 +1,13 @@
+{
+ "id": "2610.22708",
+ "repo": "patronus-ai/globebench",
+ "commit": "5f29c086d4604fb63789918175076201b13a083b",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 69.3,
+ "observed": 49.57,
+ "reported": 49.57,
+ "tolerance": 0.04957,
+ "abs_diff": 0.0,
+ "total_seconds": 74.4
+}

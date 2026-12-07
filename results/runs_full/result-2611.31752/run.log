@@ -1,0 +1,13 @@
+
+$ python3 analysis/recompute.py && python3 -c "import csv; r=[x for x in csv.DictReader(open('data/r1_cells.csv')) if x['cell']=='span-6'][0]; print('SPAN6_UTILITY_MEAN', r['utility_mean'])"
+Split-LLM privacy reanalysis: retrospective archived-evidence verification
+R1: {'cells': 19, 'independent_training_seeds_per_cell': 4, 'paired_cell_seed_records': 76, 'source_reported_completed_runs': 232} {'privacy_qualified_breach': 13, 'utility_gate': 5, 'gain_gate': 7}
+R1 reason intersections: {'privacy_qualified_breach': 10, 'utility_gate;gain_gate': 3, 'utility_gate': 2, 'gain_gate;privacy_qualified_breach': 3, 'gain_gate': 1}
+R1 span-6 utility: {'mean_margin_below_0_10': 2.9465556144719907e-05, 'upper_margin_below_0_12': 0.0004975585253566839, 'utility_pass': True}
+P4: {'utility_pass': 5, 'utility_fail': 2, 'gain_pass': 7, 'privacy': {'undetermined': 3, 'failed': 4}, 'pilot_eligible': 0}
+E8 K50: [(1, 258.3181, 0.05045275390625), (4, 355.8136, 0.06949484375000001), (8, 617.925, 0.1206884765625)]
+E8 largest pooled / individual session top1: 3.71 5.73
+E-R: {'runs': 8, 'sessions': 24, 'identities_restored': 20, 'runs_supporting_with_known_limitation': 4, 'note': 'RTT twins and repeated deterministic runs are not claimed as new independent validation.'} {'ratchet_tps': 2.8, 'static_tps': 7.6, 'throughput_reduction_pct': 63.1578947368421, 'source_level': 'exact_values_as_recorded_in_raw_identity_json_not_unrounded_hardware_truth', 'source': 'reproduction/structural-e8/paper-data/collected/toula/er_20260811/er_n16_rtt0_20260810T213415/session_1/identity.json'}
+PASS: 1522 internal arithmetic/disposition checks; 122 input files hashed.
+Outputs: p4_cells.csv, r1_cells.csv, reanalysis_results.json, results_macros.tex, source-index.csv, source_manifest.json
+SPAN6_UTILITY_MEAN 0.09997053444385529

@@ -1,0 +1,19 @@
+
+$ python -m good_symbols.pwa run --task hook --controller symbol-guided --seeds 0:16
+{"seed": 0, "setting": 1, "success": true, "steps": 35, "failure": null}
+{"seed": 1, "setting": 1, "success": true, "steps": 26, "failure": null}
+{"seed": 2, "setting": 1, "success": true, "steps": 22, "failure": null}
+{"seed": 3, "setting": 1, "success": true, "steps": 35, "failure": null}
+{"seed": 4, "setting": 1, "success": true, "steps": 45, "failure": null}
+{"seed": 5, "setting": 1, "success": true, "steps": 24, "failure": null}
+{"seed": 6, "setting": 1, "success": true, "steps": 28, "failure": null}
+{"seed": 7, "setting": 1, "success": true, "steps": 23, "failure": null}
+{"seed": 8, "setting": 1, "success": true, "steps": 26, "failure": null}
+{"seed": 9, "setting": 1, "success": true, "steps": 33, "failure": null}
+{"seed": 10, "setting": 1, "success": true, "steps": 40, "failure": null}
+{"seed": 11, "setting": 1, "success": true, "steps": 30, "failure": null}
+{"seed": 12, "setting": 1, "success": true, "steps": 26, "failure": null}
+{"seed": 13, "setting": 1, "success": true, "steps": 31, "failure": null}
+{"seed": 14, "setting": 1, "success": true, "steps": 29, "failure": null}
+{"seed": 15, "setting": 1, "success": true, "steps": 26, "failure": null}
+hook symbol-guided: 16/16 successful -> results/hook_symbol-guided_setting1.json

@@ -1,0 +1,13 @@
+{
+ "id": "2610.34634",
+ "repo": "EthanNing/AgentProofBench",
+ "commit": "f3d68c2536217dc3fb29149c0d3e6219005387ef",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.1,
+ "observed": 79.0,
+ "reported": 79.0,
+ "tolerance": 0.0,
+ "abs_diff": 0.0,
+ "total_seconds": 0.8
+}

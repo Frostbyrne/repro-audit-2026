@@ -1,0 +1,13 @@
+
+$ python token_analysis/signal_eval.py --datasets opi --pool all && grep -m1 '^| `peak_ratio`' token_analysis/signal_eval/signal_eval.md
+opi/Qwen2.5-7B
+    all done
+opi/Gemma-3-12B
+    all done
+opi/Gemma-3-27B
+    all done
+opi/Llama-3.3-70B
+    all done
+
+wrote /home/runner/work/repro-audit-2026/repro-audit-2026/target/token_analysis/signal_eval/signal_eval.md, four .tex tables and three parquets
+| `peak_ratio` | activation | 0.239 | 0.414 | 0.384 | 0.361 |

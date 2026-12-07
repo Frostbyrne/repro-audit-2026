@@ -1,0 +1,13 @@
+{
+ "id": "2610.33079",
+ "repo": "kaname-madoka18/codec4AI",
+ "commit": "a362a1c7ba6b8fc5d4f78b3024c3621a01ba9e55",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.3,
+ "observed": 2.009375,
+ "reported": 2.01,
+ "tolerance": 0.006,
+ "abs_diff": 0.0006249999999998757,
+ "total_seconds": 1.3
+}

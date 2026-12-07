@@ -1,0 +1,13 @@
+{
+ "id": "2611.08136",
+ "repo": "ideal-lab-sejong/PRISM_T",
+ "commit": "f6f940f8b2cf23c6d67b7ca6c1e74eeefe7f9fbc",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 153.0,
+ "observed": 86.4,
+ "reported": 86.4,
+ "tolerance": 0.1,
+ "abs_diff": 0.0,
+ "total_seconds": 226.6
+}

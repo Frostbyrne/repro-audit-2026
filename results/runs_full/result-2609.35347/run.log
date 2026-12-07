@@ -1,0 +1,7 @@
+
+$ python -m eval.compare q35_2b_s_mdnorm q35_2b_s_route --cap 16384
+q35_2b_s_mdnorm - q35_2b_s_route (percentage points; paired bootstrap B = 10,000, seed 20260923)
+  cap 16384  total      +2.36  95% CI [+1.58, +3.17]
+  cap 16384  math       +3.72  95% CI [+2.03, +5.52]
+  cap 16384  code       +2.88  95% CI [+1.31, +4.44]
+  cap 16384  if         +0.47  95% CI [-0.09, +1.03]

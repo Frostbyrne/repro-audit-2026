@@ -1,0 +1,9 @@
+{
+ "id": "2611.22055",
+ "repo": "effl-lab/Weight-Space-Programming",
+ "commit": "c3324efa7e8aeec9ff7b7303094799b67a20793b",
+ "stage": "install_failed",
+ "install_error_cmd": "apt-get update && apt-get install -y bubblewrap",
+ "install_rc": 100,
+ "total_seconds": 3.6
+}

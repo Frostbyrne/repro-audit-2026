@@ -1,0 +1,13 @@
+{
+ "id": "2611.14960",
+ "repo": "musacim/termination-lag",
+ "commit": "40a5b65aabf02063cd7a940a82bdee10fdbc91e6",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.1,
+ "observed": 16.0,
+ "reported": 16.0,
+ "tolerance": 0.016,
+ "abs_diff": 0.0,
+ "total_seconds": 0.7
+}

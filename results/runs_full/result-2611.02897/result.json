@@ -1,0 +1,9 @@
+{
+ "id": "2611.02897",
+ "repo": "NTUneillee/PhotoGuider",
+ "commit": "84ea88be04dc8ac10b33901197b8e00d6db3d58b",
+ "stage": "install_failed",
+ "install_error_cmd": "apt-get update && apt-get install -y zstd curl",
+ "install_rc": 100,
+ "total_seconds": 6.4
+}

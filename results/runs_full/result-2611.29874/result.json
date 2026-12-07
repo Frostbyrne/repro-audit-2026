@@ -1,0 +1,13 @@
+{
+ "id": "2611.29874",
+ "repo": "tardellirs/escriba-ocr",
+ "commit": "0029478a96d73fcb8edfd71712f9c87b2ec0099b",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 13.4,
+ "observed": 2.06,
+ "reported": 2.06,
+ "tolerance": 0.006,
+ "abs_diff": 0.0,
+ "total_seconds": 458.8
+}

@@ -1,0 +1,13 @@
+{
+ "id": "2610.24766",
+ "repo": "ernie-research/ECHO",
+ "commit": "53a815a76f8295c622907c7386ccae21072b1dac",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.4,
+ "observed": 63.31,
+ "reported": 63.31,
+ "tolerance": 0.06331,
+ "abs_diff": 0.0,
+ "total_seconds": 1.7
+}

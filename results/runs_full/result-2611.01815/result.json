@@ -1,0 +1,13 @@
+{
+ "id": "2611.01815",
+ "repo": "3-ml/jepa-surprise",
+ "commit": "fea92c6d9016d523a0d95d126a937817b0e338ea",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 317.6,
+ "observed": 0.578947,
+ "reported": 0.579,
+ "tolerance": 0.000579,
+ "abs_diff": 5.299999999996974e-05,
+ "total_seconds": 341.8
+}

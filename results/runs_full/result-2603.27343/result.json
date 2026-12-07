@@ -1,0 +1,13 @@
+{
+ "id": "2603.27343",
+ "repo": "dengzhe-hou/WMIP",
+ "commit": "dc018da678ce3dce3122797a56a49f9fc6fa76a2",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 0.7,
+ "observed": 32.2,
+ "reported": 32.2,
+ "tolerance": 0.05,
+ "abs_diff": 0.0,
+ "total_seconds": 1.6
+}

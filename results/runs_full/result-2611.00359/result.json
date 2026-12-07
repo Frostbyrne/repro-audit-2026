@@ -1,0 +1,13 @@
+{
+ "id": "2611.00359",
+ "repo": "zwang-devv/humanizer-fact-audit",
+ "commit": "b92fc42c49f82c8db9df1a72f31e515c74905f42",
+ "stage": "reproduced",
+ "run_rc": 0,
+ "run_seconds": 2.2,
+ "observed": 0.864,
+ "reported": 0.864,
+ "tolerance": 0.000864,
+ "abs_diff": 0.0,
+ "total_seconds": 13.2
+}
