@@ -1,0 +1,36 @@
+name: run-specs
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "JSON list of spec ids, e.g. [\"2610.12345\"]"
+        required: true
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(inputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: python
+        run: |
+          PY=$(python3 -c "import json;print(json.load(open('specs/${{ matrix.id }}.json')).get('python','3.11'))")
+          echo "PY=$PY" >> $GITHUB_ENV
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PY }}
+      - name: reproduce
+        run: python harness/run_spec.py specs/${{ matrix.id }}.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ matrix.id }}
+          path: |
+            result.json
+            install.log
+            run.log
+          if-no-files-found: ignore
