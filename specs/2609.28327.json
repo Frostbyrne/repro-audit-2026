@@ -9,7 +9,7 @@
     "cp nnUNetTrainer_LightMIS.py nnUNetTrainer_LightMIS_S.py nnUNetTrainer_LightMIS_T.py \"$(python -c 'import nnunetv2,os;print(os.path.join(os.path.dirname(nnunetv2.__file__),\"training\",\"nnUNetTrainer\"))')/\""
   ],
   "run": "R=\"$PWD\" && cd \"$(python -c 'import nnunetv2,os;print(os.path.join(os.path.dirname(nnunetv2.__file__),\"training\"))')\" && python \"$R/scripts/flops_params.py\"",
-  "parse": "\\] nnUNetTrainer_LightMIS\\s+OK \\| params=[0-9.]+ M \\| GFLOPs=([0-9.]+)",
+  "parse": "\\] nnUNetTrainer_LightMIS[ \\t\\r]*\\n(?:[^\\n]*\\n)*?\\s+OK \\| params=[0-9.]+ M \\| GFLOPs=([0-9.]+)",
   "claim": {
     "location": "Abstract / Section 3.1 / Table 6, LightMIS (full) complexity",
     "metric": "GFLOPs (fvcore FlopCountAnalysis, 1x3x256x256 input)",
@@ -19,5 +19,6 @@
     "notes": "Deterministic complexity count. Paper also reports 0.131 M params (printed on the same line). scripts/flops_params.py scans ./nnUNetTrainer relative to the cwd, so per the README the trainer files are placed into nnU-Net's nnunetv2/training/nnUNetTrainer/ and the script is run from nnunetv2/training."
   },
   "timeout_min": 20,
-  "triage_notes": "Accuracy results need 5-fold nnU-Net GPU training on Kaggle/registration datasets, but the released FLOP/param counting script regenerates the reported complexity numbers on CPU in seconds. LightMIS-S (0.195 GFLOPs) and LightMIS-T (0.099) are also printed."
+  "triage_notes": "Accuracy results need 5-fold nnU-Net GPU training on Kaggle/registration datasets, but the released FLOP/param counting script regenerates the reported complexity numbers on CPU in seconds. LightMIS-S (0.195 GFLOPs) and LightMIS-T (0.099) are also printed.",
+  "deviation": "v2 (post-execution, 2026-12-07): parse regex fixed. The run succeeded and printed 'OK | params=0.131 M | GFLOPs=0.575' for [1/3] nnUNetTrainer_LightMIS, but fvcore prints 'Unsupported operator aten::...' warning lines between the trainer header and the OK line, so the old regex (only whitespace allowed in between) never matched (no_metric_in_output). New regex lazily skips intervening lines after the exact 'nnUNetTrainer_LightMIS' header (end-of-line anchored so _S/_T are excluded) and captures that trainer's GFLOPs. Setup/run unchanged."
 }

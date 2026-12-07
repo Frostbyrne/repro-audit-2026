@@ -4,7 +4,7 @@
  "commit": "c3324efa7e8aeec9ff7b7303094799b67a20793b",
  "python": "3.11",
  "setup": [
-  "apt-get update && apt-get install -y bubblewrap",
+  "sudo apt-get update && sudo apt-get install -y bubblewrap && (sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true)",
   "pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu",
   "pip install -r requirements.txt"
  ],
@@ -19,5 +19,6 @@
   "notes": "Paper reports 54.4%; stored result.json has 0.5443342776203967. Scoring of a released text-defined model is deterministic on CPU; score_model also prints matches_stored."
  },
  "timeout_min": 25,
- "triage_notes": "README step 3 'Build and score a released model' runs on CPU inside bubblewrap (bwrap must be able to create user namespaces in the runner). ARC download is small. huggingface_hub 1.x pinned, so 'hf' CLI tried first with README's huggingface-cli as fallback. Runtime of scoring not documented; model has 111M weights (3.3M nonzero)."
+ "triage_notes": "README step 3 'Build and score a released model' runs on CPU inside bubblewrap (bwrap must be able to create user namespaces in the runner). ARC download is small. huggingface_hub 1.x pinned, so 'hf' CLI tried first with README's huggingface-cli as fallback. Runtime of scoring not documented; model has 111M weights (3.3M nonzero).",
+ "deviation": "v2 (post-execution, 2026-12-07): setup apt-get now runs under sudo (v1 failed with apt lock permission denied, rc 100, on the GitHub runner); added best-effort sysctl kernel.apparmor_restrict_unprivileged_userns=0 so bwrap (README line 75 requirement) can create user namespaces on ubuntu-24.04. Run and parse unchanged."
 }

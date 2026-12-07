@@ -1,22 +1,23 @@
 {
-  "id": "2611.30025",
-  "repo": "yumakemore/DAWIN",
-  "commit": "827f6fac6b3c8a0c2155c1a68c70c6dd5008883f",
-  "python": "3.11",
-  "setup": [
-    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
-    "pip install -r requirements.txt"
-  ],
-  "run": "python run_dawin_experiments.py --backbone mlp --task damped_oscillator --precision bf16 --epochs 100 --hidden-dim 128 --num-layers 2 --laplacian-weight 1e-4 --seeds 101 102 103 104 105 106 107 108 109 110 --comparators relu_mlp --out-dir results_dawin",
-  "parse": "\\|\\s*\\*\\*dawin\\*\\*\\s*\\|[^|]*\\|[^|]*\\|\\s*([0-9]+\\.[0-9]+)\\s*±",
-  "claim": {
-    "location": "Table 1 (RQ1/RQ2 main benchmark table), Damped Oscillator (L=32), DAWIN (Ours) row, Test Metric column",
-    "metric": "Test NRMSE (mean over 10 seeds 101-110, lower is better)",
-    "reported": 0.7589,
-    "tol_abs": 0.0201,
-    "tol_rel": 0.05,
-    "notes": "Paper reports 0.7589 +/- 0.0201 (10-seed SD); tol_abs set to that SD. Paper ran bf16 on B200; on CPU the runner falls back to fp32, so small numeric differences are expected. Command mirrors what run_all_dawin_benchmarks.py builds for the damped_oscillator job (mlp, width 128, 2 layers, 100 epochs, seeds 101-110), except comparators are restricted to relu_mlp to avoid the slow Neural CDE/Mamba baselines; DAWIN is trained first with identical seeds and data so its numbers are unaffected. Synthetic data is generated in-code (seed 42, 2048/512/512 sequences)."
-  },
-  "timeout_min": 25,
-  "triage_notes": "Synthetic damped-oscillator task is fully generated in code; ~200k-param model, 8 batches/epoch x 100 epochs x 10 seeds is CPU-feasible. Parse regex targets the DAWIN row of the printed Markdown summary table (Test mean column). Risk: torch associative_scan on CPU could be slower than expected; --no-parallel-scan exists as exact serial fallback but is not used to stay faithful to the paper."
+ "id": "2611.30025",
+ "repo": "yumakemore/DAWIN",
+ "commit": "827f6fac6b3c8a0c2155c1a68c70c6dd5008883f",
+ "python": "3.11",
+ "setup": [
+  "pip install torch --index-url https://download.pytorch.org/whl/cpu",
+  "pip install -r requirements.txt"
+ ],
+ "run": "python run_dawin_experiments.py --backbone mlp --task damped_oscillator --precision bf16 --epochs 100 --hidden-dim 128 --num-layers 2 --laplacian-weight 1e-4 --seeds 101 102 103 104 105 106 107 108 109 110 --comparators relu_mlp --out-dir results_dawin",
+ "parse": "\\|\\s*\\*\\*dawin\\*\\*\\s*\\|[^|]*\\|[^|]*\\|\\s*([0-9]+\\.[0-9]+)\\s*\u00b1",
+ "claim": {
+  "location": "Table 1 (RQ1/RQ2 main benchmark table), Damped Oscillator (L=32), DAWIN (Ours) row, Test Metric column",
+  "metric": "Test NRMSE (mean over 10 seeds 101-110, lower is better)",
+  "reported": 0.7589,
+  "tol_abs": 0.0201,
+  "tol_rel": 0.05,
+  "notes": "Paper reports 0.7589 +/- 0.0201 (10-seed SD); tol_abs set to that SD. Paper ran bf16 on B200; on CPU the runner falls back to fp32, so small numeric differences are expected. Command mirrors what run_all_dawin_benchmarks.py builds for the damped_oscillator job (mlp, width 128, 2 layers, 100 epochs, seeds 101-110), except comparators are restricted to relu_mlp to avoid the slow Neural CDE/Mamba baselines; DAWIN is trained first with identical seeds and data so its numbers are unaffected. Synthetic data is generated in-code (seed 42, 2048/512/512 sequences)."
+ },
+ "timeout_min": 25,
+ "triage_notes": "Synthetic damped-oscillator task is fully generated in code; ~200k-param model, 8 batches/epoch x 100 epochs x 10 seeds is CPU-feasible. Parse regex targets the DAWIN row of the printed Markdown summary table (Test mean column). Risk: torch associative_scan on CPU could be slower than expected; --no-parallel-scan exists as exact serial fallback but is not used to stay faithful to the paper.",
+ "deviation": "Not re-run: needs ~30+ min on 4 CPUs (2.6 min/seed x 20 seeds + comparators), beyond the audit's 25-min per-paper budget. Classified 'exceeds_budget', not a defect."
 }

@@ -1,0 +1,170 @@
+[
+ {
+  "id": "2611.26232",
+  "attribution": "audit_side",
+  "evidence": "The run worked and matched the paper. In run.log line 92, the f1 table row reads '5  500  ITPD  20  0.961  0.959  0.962  0.961  +0.0e+00', which is the claimed 0.961 and equals the repo's expected value with difference 0. The repo also reports '6 means compared with the expected means: largest absolute difference 0.0e+00'. Our parse regex matched every line starting with '5 500 ITPD 20 <num>' and the harness took the last match. That was line 121 of the 'unique_per_candidate' block ('5 500 ITPD 20 1.376 1.376 ...'), which is CI tests per candidate, not F1 (an F1 score cannot be above 1). This is a parse error on our side.",
+  "spec_fix": "Keep setup and run as they are. Change parse so it can only match the main F1 table row, which is the only one with lo, hi and expected columns: \"(?m)^5\\s+500\\s+ITPD\\s+(?:-\\s+)?20\\s+(\\d\\.\\d+)\\s+\\d\\.\\d+\\s+\\d\\.\\d+\\s+\\d\\.\\d+\\s+[+-]\". Alternatively, have the harness use the first match. Expected result: 0.961.",
+  "upstream_issue_worthy": false
+ },
+ {
+  "id": "2609.28470",
+  "attribution": "external",
+  "evidence": "Install timed out after 1200 s during 'python download_data.py --output data'. download_data.py calls huggingface_hub.snapshot_download on the pinned dataset revision, which has many small per-task files. install.log has 40 lines of 'HTTP Error 429 thrown while requesting HEAD https://huggingface.co/datasets/handshake-ai-research/studentbench/resolve/304c8d63.../...' followed by 'Rate limited. Waiting 257.0s before retry'. That is anonymous Hugging Face rate limiting, not a code defect. The apt step with sudo succeeded.",
+  "spec_fix": "Keep the same commands, but give the job a Hugging Face token (env HF_TOKEN from a repo secret) so the README's 'python download_data.py --output data' runs authenticated. Raise timeout_min to about 45, or cache the downloaded data/ directory between attempts with actions/cache keyed on the pinned revision 304c8d63c726e72b60510bba3a44454fc0726721. Run and parse stay unchanged.",
+  "upstream_issue_worthy": false
+ },
+ {
+  "id": "2610.29968",
+  "attribution": "author_side",
+  "evidence": "'uv sync --frozen' installed cleanly. 'uv run --frozen python -m analysis.run_all' crashed with 'ValueError: Corpus metadata has empty required values: .../data/canonical/corpus_metadata.csv'. The error is raised by analysis/corpus.py load_corpus_metadata (the REQUIRED_METADATA_VALUES isna check), called from analysis/llm_judge/native_counterfactual.py:289 via analysis/run_all.py:58 run_judge_studies. The CSV at commit 0466094 has three incomplete rows. Line 64 is 'greek_greece,ell,Greek,Greece,GRC,,,,,,,', line 65 is 'english_australia,eng,English,Australia,AUS,,,,,,,', and line 66 is 'english_uk,eng,English,United Kingdom,GBR,,,,,,,'. They are missing un_m49_subregion, language_resourcedness, language_family and script_family. is_human_evaluated is also empty, which would then fail the boolean-dtype check. The documented offline reproduce command fails on the released data.",
+  "spec_fix": "No spec change needed: the spec follows the README exactly. Re-run once upstream fills in or removes the three incomplete rows in data/canonical/corpus_metadata.csv.",
+  "upstream_issue_worthy": true
+ },
+ {
+  "id": "2610.21204",
+  "attribution": "author_side",
+  "evidence": "run.log shows 'FileNotFoundError: [Errno 2] No such file or directory: '.../target/code/results/E1SF/summary.json'' at code/analysis/derive_counts.py line 7. Line 6 is 'R = Path(__file__).resolve().parents[1] / \"results\"'. For code/analysis/derive_counts.py, parents[1] is code/, so it looks in code/results. The repo tree at e24790d ships results/E1SF/summary.json etc. at the top level, and there is no code/results. The README table points to this script for 'Model-count and statistics: code/analysis/derive_counts.py, results/STATS, results/E1* -> results/DERIVED'. The spec predicted this layout defect and did not work around it. The fix is parents[2] or a repo-root-relative path.",
+  "spec_fix": "No spec change needed (the README command is followed exactly). If we want a diagnostic number, an optional deviation run is to symlink 'ln -s ../results code/results' before 'python code/analysis/derive_counts.py', recorded as a deviation.",
+  "upstream_issue_worthy": true
+ },
+ {
+  "id": "2611.03806",
+  "attribution": "undetermined",
+  "evidence": "The documented CPU path ran cleanly: 'atlas_profile: 0.1547839640326384 log2 activity'. The paper and README report 0.233 for DNABERT-2 (README.md line 39). The repo itself says the CPU float32 default is not expected to match the archived scores. docs/models.md lines 120-122 say 'The paper's GPU extraction pooled in the hidden-state dtype; matching archived scores requires matching that reduction precision too.' src/bend2/_examples/dnabert2.py lines 9-10 say 'The paper used GPU bfloat16; this CPU float32 example need not produce bit-identical scores.' src/bend2/reference_models.py line 50-51 rejects bfloat16 on CPU ('The bfloat16 reference readout requires a compatible CUDA/ROCm GPU'). Our spec assumed the CPU result would fall within the paper's CI, which contradicts the repo's own docs. The paper's configuration cannot be run without a GPU, so we cannot tell whether the 0.078 gap is only precision or a real discrepancy. The gap is large (about 9x the CI half-width), which is suspicious but not concrete evidence of a defect.",
+  "spec_fix": "To test the paper's claim faithfully, run on a CUDA GPU with bf16 support. Edit the generated dnabert2.py to 'model = dnabert2(device=\"cuda:0\", precision=\"bfloat16\")' (as the template comment directs), then run 'bend2 run dnabert2.py --tasks atlas_profile --output results/dnabert2 && bend2 show results/dnabert2' with the same parse. If no GPU is available, reclassify the spec as out of scope for CPU (not a reproduction failure), or pre-register the CPU float32 run as a robustness check with no paper-matching expectation.",
+  "upstream_issue_worthy": false
+ },
+ {
+  "id": "2611.22055",
+  "attribution": "audit_side",
+  "evidence": "Install failed in the first setup command 'apt-get update && apt-get install -y bubblewrap' with 'E: Could not open lock file /var/lib/apt/lists/lock - open (13: Permission denied)' (rc 100). On GitHub runners, apt-get needs sudo. The README (line 75) only says bwrap 0.6.3 is required on Linux, so this is our harness, not the repo.",
+  "spec_fix": "setup: [\"sudo apt-get update && sudo apt-get install -y bubblewrap && (sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true)\", \"pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu\", \"pip install -r requirements.txt\"]. The sysctl lets bwrap create user namespaces on Ubuntu 24.04+ runners. Run and parse stay unchanged; README step 3 is 'python -m harness.score_model models/opus/free5-arc_blind_K0_r1' after 'huggingface-cli download allenai/ai2_arc --repo-type dataset'.",
+  "upstream_issue_worthy": false
+ },
+ {
+  "id": "2609.11063",
+  "attribution": "audit_side",
+  "evidence": "run.log: 'RuntimeError: operator torchvision::nms does not exist' raised from torchvision/_meta_registrations.py while transformers imports torchvision. This then surfaces as 'ModuleNotFoundError: Could not import module 'BertForPreTraining'' when runner.py:621 imports transformer_lens. install.log shows torch-2.7.1+cpu came from the CPU index (our addition), while transformer-lens 3.4.0 pulled torchvision-0.22.1 from PyPI. The PyPI torchvision build expects the default PyPI torch 2.7.1, so its C++ ops fail to register against the +cpu torch. The README (experiment_release/cyclic_relational/README.md) just runs 'pip install -r requirements.txt' (torch==2.7.1 from PyPI), and with that the torch/torchvision pair would be consistent. The mismatch comes from our CPU adaptation, not from the repo.",
+  "spec_fix": "setup: [\"pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cpu\", \"pip install -r experiment_release/cyclic_relational/requirements.txt\", \"python experiment_release/cyclic_relational/runner.py check\", \"hf download EleutherAI/pythia-410m --revision 9879c9b5f8bea9051dcb0e68dff21493d67e9d4f\"]. Alternative that follows the README literally: drop the CPU-index line and run plain 'pip install -r experiment_release/cyclic_relational/requirements.txt'. Keep run/parse unchanged; the result['L12']['rot_angle'] path matches runner.py:357-362 and 732-738.",
+  "upstream_issue_worthy": false
+ },
+ {
+  "id": "2611.02897",
+  "attribution": "audit_side",
+  "evidence": "install.log: 'E: Could not open lock file /var/lib/apt/lists/lock - open (13: Permission denied)' for 'apt-get update && apt-get install -y zstd curl', rc 100. GitHub-hosted runners need sudo for apt. The repo was never exercised.",
+  "spec_fix": "Change setup[0] to \"sudo apt-get update && sudo apt-get install -y zstd curl\". Leave the rest unchanged. Remaining known risk: the FLMS GT download from fangchen.org; if that fails, classify it as external.",
+  "upstream_issue_worthy": false
+ },
+ {
+  "id": "2611.15348",
+  "attribution": "audit_side",
+  "evidence": "install.log: the hf CLI warned 'Ignoring `--include` since filenames have been explicitly set.' and reported only 'path: .../S-OH/metadata.csv'. Our command '--include S-OH_data_dict.json metadata.csv' made metadata.csv a positional filename, so the include filter was dropped and S-OH_data_dict.json was never downloaded. run.log: 'FileNotFoundError: ... /S-OH/S-OH_data_dict.json' from utils/utils.py:249 via scripts/run_exp_article_catboost_demographic_z00_a15.py:22. The file does exist in the HF dataset ivanpodd/S-OH (siblings list contains 'S-OH_data_dict.json').",
+  "spec_fix": "setup[1]: \"hf download ivanpodd/S-OH S-OH_data_dict.json metadata.csv --repo-type dataset --local-dir ../S-OH\" (both files as positional filenames, no --include). Keep run and parse unchanged.",
+  "upstream_issue_worthy": false
+ },
+ {
+  "id": "2609.10016",
+  "attribution": "audit_side",
+  "evidence": "The run was killed by SIGTERM (run_rc -15) after 5.3 s with no output. Our run string calls \"pkill -f 'harness.mock_server --system'\". That pattern also matches the full command line of the harness's own 'bash -c <run string>' process, which contains the literal text 'harness.mock_server --system'. pkill therefore killed our own outer shell after the first system. Install (uv sync) completed fine. REPRODUCING.md runs the mock server in a separate terminal and gives no kill command, so this is purely our orchestration.",
+  "spec_fix": "Same run, but replace the kill step with a self-safe pattern: \"pkill -f '[h]arness\\.mock_server' ; sleep 2\". Optionally wait for the port to free (for i in $(seq 1 20); do curl -sf http://localhost:8100/health >/dev/null || break; sleep 1; done) before starting the next system. Keep the parse 'rule\\s+AVG\\s+\\d+\\s+([0-9.]+)' (score_split.py:125 prints '{tag} AVG {n} {T1} {Comp}'; files are read as results/rule/rule_<sys>_scored.json, which matches score_split.py:108).",
+  "upstream_issue_worthy": false
+ },
+ {
+  "id": "2609.38847",
+  "attribution": "audit_side",
+  "evidence": "The run succeeded. The parse took the 'overall' pooled n-weighted value (0.6861). analysis/hb_metaeval/README.md says the table's 'All criteria' value is per-criterion balanced F1 (n-weighted over physicians), then the unweighted mean over the 34 criteria: 'On the public file the physician value is 0.6475'. Averaging the first (n-weighted) value over the 34 'cluster:' lines in our run.log gives exactly 0.647526, which rounds to 0.65 = reported. Wrong parse target, not a discrepancy.",
+  "spec_fix": "Keep the run, then append: && python3 -c \"import json,statistics; d=json.load(open('physician_baseline.json'))['physician_f1_balanced']; print('mean_over_criteria', statistics.mean(v[0] for k,v in d.items() if k.startswith('cluster:')))\". Set parse to 'mean_over_criteria\\s+([0-9.]+)'. Expected 0.6475, which is within 0.005 of 0.65.",
+  "upstream_issue_worthy": false
+ },
+ {
+  "id": "2609.38827",
+  "attribution": "author_side",
+  "evidence": "install.log: scripts/verify_artifacts.py line 157 raises 'RuntimeError: Post-training manifest mismatch; optional BA-LoRA assets changed or are corrupted'. It is called at the end of scripts/setup.sh, the README's documented command 'PYTHON_BIN=python3.13 bash scripts/setup.sh'. Comparing the git tree at e51eb2a with posttraining/MANIFEST.json: posttraining/manifests/model_files_manifest.json is 9914 bytes / 294 lines in the repo but listed as 10208 bytes. posttraining/manifests/prepared_data_manifest.json is 1087 bytes / 28 lines but listed as 1115 bytes. In both files the size difference equals the line count, so the manifest was built from CRLF working copies. .gitattributes has '* text=auto eol=lf', so every checkout gets LF and the sha256 never matches. Nothing in our harness modifies those files. scripts/one_click.py:22 runs verify_artifacts.py again, so the documented one-click path fails as well.",
+  "spec_fix": "Not fixable by the spec while staying faithful: the documented path fails upstream. Optional deviating workaround to still check the number (must be flagged as a deviation): setup [\"python3.13 -m venv .venv\", \".venv/bin/python -m pip install -r requirements/base.txt\", \".venv/bin/python -m pip install --no-deps -e .\"], run \".venv/bin/python scripts/analyze.py\", same parse. Upstream fix: regenerate posttraining/MANIFEST.json from an LF checkout (python scripts/posttraining/build_manifest.py), or commit the two manifests/*.json files consistently.",
+  "upstream_issue_worthy": true
+ },
+ {
+  "id": "2609.23087",
+  "attribution": "author_side",
+  "evidence": "The run succeeded (rc 0, 523 s) and the parse is correct. The released, seeded script appendix/ablation_mp_convergence.py (np.random.seed(42) at module level; K schedule 20/20/.../10/5/3 matches the paper's Appendix G.1 protocol text) gives d=128 per-gamma means of 2.0e-3 / 9.2e-4 / 6.2e-4 and overall 1.175e-3. Paper Table 18 (arXiv HTML) gives 2.0e-3 / 1.6e-3 / 3.7e-4, overall 1.3e-3. The gamma=1.0 column matches the paper exactly for d=32..512 (6.1e-3, 3.0e-3, 2.0e-3, 8.0e-4, 1.8e-4), so the legacy RNG stream is identical. It first diverges at gamma=1.0, d=1024 (ours 3.7e-4 vs paper 9.3e-5), and every gamma=0.5/0.25 cell differs after that. So the deterministic released script does not regenerate Table 18 beyond the first ~5 rows of the gamma=1 column. This is a genuine difference of 1.25e-4 against a tolerance of 5.2e-5 (about 10% relative). It is Monte Carlo-level variation in the empirical psi_W, though, and does not affect the paper's conclusion (sub-1% error at d>=128).",
+  "spec_fix": "None needed: the spec follows the README (PYTHONPATH export, then python appendix/ablation_mp_convergence.py) and averages the 9 d=128 entries as the Table 18 caption describes. Optional secondary check: the gamma=1.0, d=128 cell, mean of the 3 inits = 1.977e-3 vs reported 2.0e-3, which reproduces.",
+  "upstream_issue_worthy": false
+ },
+ {
+  "id": "2611.30025",
+  "attribution": "audit_side",
+  "evidence": "run.log shows no error. DAWIN trained at about 2.6 min per seed on CPU and finished seeds 101-109 (test NRMSE 0.7368, 0.7763, 0.7422, 0.7535, 0.7351, 0.7423, 0.7323, 0.8034, 0.7228; mean 0.749, inside the 0.7589 +/- 0.0201 tolerance). The 25-minute harness limit killed it (run_seconds 1466) before seed 110, the relu_mlp comparator sweep, and the final Markdown table that the parse regex reads (save/print block in run_dawin_experiments.py around lines 574-615). The timeout budget in the spec was too small.",
+  "spec_fix": "Keep setup and run unchanged. Raise timeout_min to 75: DAWIN needs about 27 min for 10 seeds, the relu_mlp comparator needs another 10 seeds, and the parse needs the final table. --comparators is nargs='+', so relu_mlp cannot be dropped. Alternative parse that avoids depending on the table: read results_dawin/*_results.json and print the 'test_mean' of the summary row whose model == 'dawin'.",
+  "upstream_issue_worthy": false
+ },
+ {
+  "id": "2610.28474",
+  "attribution": "author_side",
+  "evidence": "run.log: 'FileNotFoundError: [Errno 2] No such file or directory: '.../target/code/results/METHOD/perprompt/ifeval_perprompt.jsonl'' raised at code/analysis/cap_m4.py line 22 (load) via line 45. Line 10 of cap_m4.py sets EXP = Path(__file__).resolve().parents[1]; D = EXP / \"results/METHOD/perprompt\", which resolves to code/results/..., but the release ships the data at the top-level results/METHOD/perprompt/ifeval_perprompt.jsonl (confirmed in the git tree at bb46cfa). The script also writes EXP/results/METHOD/cap_m4.json, so it was written for the original exp/analysis + exp/results layout (the README table still references exp/analysis/cap_m4.py) and was not adapted to the released code/ + results/ layout. The README lists cap_m4.py as the producer of METHOD/cap_m4.json for tab:capabl. The spec pre-registered this failure.",
+  "spec_fix": "None for the faithful run. To also recover the number as a labelled deviation, add a setup step 'ln -s ../results code/results' before running 'python code/analysis/cap_m4.py' (same parse). Suggested upstream fix: set EXP = Path(__file__).resolve().parents[2] in code/analysis/cap_m4.py (and in sibling scripts that use the same idiom).",
+  "upstream_issue_worthy": true
+ },
+ {
+  "id": "2609.25716",
+  "attribution": "audit_side",
+  "evidence": "install.log: '/bin/sh: 1: huggingface-cli: not found' (rc 127). The spec installed the package unpinned ('pip install -e . scipy'), which resolved transformers 5.26.0 and huggingface_hub 2.6.0. Those versions no longer ship the legacy huggingface-cli entry point (it was replaced by 'hf'). The README's documented environment is environment.yml (python=3.12, torch==2.9.1, torchvision==0.24.1, transformers==4.57.3, lpips==0.1.4, DISTS-pytorch==0.1, dreamsim==0.2.1, ...). transformers 4.57.3 requires huggingface_hub<1.0, which still provides huggingface-cli, so scripts/setup_benchmarks.sh works in the documented environment. The spec also used Python 3.11 instead of the documented 3.12. A minor upstream fragility remains: setup_benchmarks.sh depends on the deprecated CLI and pyproject.toml leaves huggingface_hub unpinned. That is not the documented route.",
+  "spec_fix": "python: 3.12. setup: ['pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cpu', 'pip install transformers==4.57.3 \"huggingface_hub<1.0\" lpips==0.1.4 DISTS-pytorch==0.1 dreamsim==0.2.1 peft numpy scipy pillow tqdm', 'pip install -e .', 'huggingface-cli download chaofengc/IQA-PyTorch-Datasets --repo-type dataset --include csiq.tgz --local-dir ./hf_iqa', 'mkdir -p ./benchmarks && tar -xzf ./hf_iqa/csiq.tgz -C ./benchmarks']. Keep run 'python evaluate.py --model lpips_alex --benchmarks csiq --device cpu' and parse 'csiq\\s+srocc=([0-9.]+)', which matches evaluate.py line 52 (f'{name:8s}  srocc=...').",
+  "upstream_issue_worthy": false
+ },
+ {
+  "id": "2611.21053",
+  "attribution": "audit_side",
+  "evidence": "install.log: 'E: Could not open lock file /var/lib/apt/lists/lock - open (13: Permission denied)' from 'apt-get update && apt-get install -y nodejs' (rc 100). The harness ran apt-get without sudo on a GitHub runner. The README only asks for Node.js (24 was used); GitHub ubuntu runners already ship Node.js on PATH. No repo code was reached.",
+  "spec_fix": "Replace setup step 1 with 'node --version' (preinstalled Node on ubuntu-latest), or, to match the README's Node 24, install it via actions/setup-node with node-version 24 in the workflow. Fallback: 'sudo apt-get update && sudo apt-get install -y nodejs'. Keep the remaining steps unchanged: the sha256sum checks, 'cd code && pip install -e \".[test,figures]\"' on python 3.12, and run 'cd code && python scripts/analyse.py --out runs/analysis' with the same parse.",
+  "upstream_issue_worthy": false
+ },
+ {
+  "id": "2611.28158",
+  "attribution": "audit_side",
+  "evidence": "The run succeeded (rc 0) and fetch_data.py verified the pinned HF revision. The parse regex targeted 'best_gain', which is the top-ranked model by mean gain. In the released data that model is gemini-4-carbon (best_gain = +2.37), not GPT-6 Astra, so the spec notes' assumption was wrong. The claimed row is reproduced exactly in the leaderboard table, run.log line 99: '| 2 | gpt-6-astra | +2.18 | +0.04 to +4.32 | +3.23 | 36 / 0 | 208.30 |'. That matches the reported 2.18 and CI. Secondary checks also match: rule_profit +$6,412, best_profit +$7,749 (gpt-6-astra), models_above_rule = 3.",
+  "spec_fix": "Keep setup and run. Change parse to '(?m)^\\| \\d+ \\| gpt-6-astra \\| \\+?(-?[0-9.]+) \\|' (the Score column of the leaderboard row for gpt-6-astra), which yields 2.18. Optionally also run 'python -I -B recompute.py --check dataset-card.md' (README) as a consistency check.",
+  "upstream_issue_worthy": false
+ },
+ {
+  "id": "2609.20758",
+  "attribution": "author_side",
+  "evidence": "The install failed at the documented data-prep step `cd code && python prism/ingest.py && Rscript prism/ingest.R`. ingest.py succeeded ('1500 participants -> ../data/prism/survey_flat.csv'), then R died while sourcing the renv startup chain: `Error in eval(quote({ : object '..md5..' not found` / `Calls: local ... local -> eval.parent -> eval`. That frame is the `local({...})` in code/.Rprofile, which sources ../renv/activate.R. Our R setup line matches README.md line 20 and details.md \u00a7Setup, apart from `repos=` and `prompt=FALSE`. The shipped renv files disagree with each other: renv/activate.R line 5 requests `version <- \"1.1.5\"`, but renv.lock has no `renv` package record (no Packages.renv key). So `renv::activate()` bootstrapped 1.1.5 ('# Bootstrapping renv 1.1.5'), then installed renv 1.3.1 from CRAN into the project library ('- renv [1.3.1] ... The following loaded package(s) have been updated'). The next R start then mixes the 1.1.5 activate.R with the 1.3.1 library. The leftover `..md5..` symbol looks like an unsubstituted activate.R template placeholder, which fits this version mix. I did not run anything to confirm the mechanism. One minor deviation of ours: apt gave R 4.5.2 where 4.5.1 is pinned, and that does not explain a renv bootstrap error.",
+  "spec_fix": "Pin renv to match the shipped activate.R. Replace setup step 2 with: `Rscript -e 'install.packages(\"renv\", repos=\"https://cloud.r-project.org\"); renv::activate(); renv::record(\"renv@1.1.5\"); renv::restore(prompt = FALSE)'`. Alternatively, after restore add `Rscript -e 'renv::upgrade(version = \"1.3.1\", prompt = FALSE)'` so activate.R is regenerated for the installed renv. Keep everything else, including run `cd code && Rscript paper_single_sample.R` and parse `pps_full\\s+([0-9.]+)\\s`. Preferably use R 4.5.1 (e.g. r-lib/actions/setup-r with r-version 4.5.1) instead of apt's 4.5.2.",
+  "upstream_issue_worthy": true
+ },
+ {
+  "id": "2610.04292",
+  "attribution": "audit_side",
+  "evidence": "The run crashed in scripts/make_tables.py line 162 (`_pearson`) with `ModuleNotFoundError: No module named 'scipy'`. That function does `from scipy.stats import pearsonr, spearmanr`, and resample() calls it via corr() at line 189. The spec assumed make_tables.py is stdlib-only, but scipy is a declared dependency: requirements.txt pins `scipy==1.17.1`, and README Quick start step 1 (`scripts/setup.sh`) builds .venv_eval from requirements.txt. Our setup only installed huggingface_hub. This is a missing-dependency error in our harness, not a repo defect.",
+  "spec_fix": "setup: [\"pip install huggingface_hub scipy==1.17.1 numpy==2.4.6\", <existing HF snapshot_download/copy step unchanged>]. Or use `pip install -r requirements.txt` for full fidelity. run and parse are unchanged: `python scripts/make_tables.py --json /tmp/lmbuild_tables.json > /tmp/lmbuild_tables.md && python -c \"...print('GPT6_ASTRA_A1', round(v, 2))\"` with parse `GPT6_ASTRA_A1 ([0-9.]+)`.",
+  "upstream_issue_worthy": false
+ },
+ {
+  "id": "2609.24058",
+  "attribution": "audit_side",
+  "evidence": "All 150 Korean images failed in the PP-OCRv5 detector with: `[warn] OCR failed on Korean/Korean_test_0.jpg: (Unimplemented) ConvertPirAttribute2RuntimeAttribute not support [pir::ArrayAttribute<pir::DoubleAttribute>]  (at /paddle/paddle/fluid/framework/new_executor/instruction/onednn/onednn_instruction.cc:116)`. Every image then had 'boxes=0', so the evaluator scored F1 = 0 for all metrics, and the run still exited rc=0 with observed 0.0. This is a PaddlePaddle CPU/oneDNN (PIR) incompatibility in the unpinned paddlepaddle 3.3.1 that pip resolved (paddleocr 3.8.0 / paddlex 3.8.0). It is only reached because we forced `--use_gpu false`: E2EOCR/infer.py lines 123-141 select device='cpu', and the paper ran on GPU. So it is a third-party bug on our CPU adaptation, not a defect in ScriptMoE. README line 153 only says `pip install \"paddleocr>=3.7.0\" paddlepaddle`. Minor note: run_cc_ocr_mlt.py swallows detector exceptions as warnings and still scores, which hid the failure.",
+  "spec_fix": "setup step 4: `pip install \"paddleocr>=3.7.0\" \"paddlepaddle<3.3\" tabulate` (e.g. paddlepaddle==3.2.2, a CPU build without the PIR+oneDNN attribute bug). Alternatively keep it unpinned and disable oneDNN for the run: run = `FLAGS_use_mkldnn=0 python run_cc_ocr_mlt.py --det ppv5 --det_thresh 0.0 --rec_thresh 0.7 --languages Korean --use_gpu false`. Add a sanity gate that fails the run if run.log contains 'OCR failed on'. Parse is unchanged.",
+  "upstream_issue_worthy": false
+ },
+ {
+  "id": "2611.14309",
+  "attribution": "author_side",
+  "evidence": "examples/predict.py calls mmdm_eval/download.py resolve_dataset(), which downloads from the pinned revision. That failed with `huggingface_hub.errors.RemoteEntryNotFoundError: 404 Client Error ... Entry Not Found for url: https://huggingface.co/datasets/shenjunhao/mmdm/resolve/42a2ff808a22b43960d6fff449b5c5062821c71a/mmdm.jsonl`. The pin is in mmdm_eval/download.py lines 9-10: `DATASET_REVISION = \"42a2ff808a22b43960d6fff449b5c5062821c71a\"`, `DATASET_SHA256 = \"909e200f...0421\"`. The HF API reports `{\"error\":\"Invalid rev id: 42a2ff808a22b43960d6fff449b5c5062821c71a\"}`: that commit no longer exists. The dataset history now has a single commit (1551e88c, 'Publish the MMDM dataset', 2026-11-13), whose tree has no release.json (also required by resolve_dataset line 26). The mmdm.jsonl there has LFS sha256 70fb1ba6...d2ed, not the pinned 909e200f..., so even `--dataset-revision main` would fail the checksum/manifest check. The README's 'runnable example' (`python examples/predict.py --output ...`) therefore cannot run as documented. Our spec followed the README exactly. This is a repo/dataset publishing defect, not a transient outage.",
+  "spec_fix": "There is no faithful fix until the maintainers republish the pinned revision or update DATASET_REVISION/DATASET_SHA256. As a non-pinned fallback, mark it a deviation: setup add `python -c \"from huggingface_hub import hf_hub_download; import shutil; shutil.copy(hf_hub_download('shenjunhao/mmdm','mmdm.jsonl',repo_type='dataset',revision='1551e88c3b5290d6c5d3fb4c01b0ec00c57cfe7e'),'mmdm.jsonl')\"`; run `python examples/predict.py --input mmdm.jsonl --output runs/uniform/predictions.jsonl && mmdm-score --input mmdm.jsonl --predictions runs/uniform/predictions.jsonl --output runs/uniform-score`. The parse is unchanged. Note that the data sha256 differs from the paper's pinned release.",
+  "upstream_issue_worthy": true
+ },
+ {
+  "id": "2609.28327",
+  "attribution": "audit_side",
+  "evidence": "The run succeeded (rc=0) and printed the claimed value: `[1/3] nnUNetTrainer_LightMIS` ... `    OK | params=0.131 M | GFLOPs=0.575 | deploy_calls=0`, which matches the reported 0.575 GFLOPs and 0.131 M params exactly. The parse regex `\\] nnUNetTrainer_LightMIS\\s+OK \\| ...` expects only whitespace between the trainer name and 'OK'. fvcore prints seven 'Unsupported operator aten::... encountered N time(s)' lines in between, so it never matched and the result was no_metric_in_output. This is a parse error on our side.",
+  "spec_fix": "Keep setup and run. Change parse to `\\] nnUNetTrainer_LightMIS\\n(?:[^\\n]*\\n)*?\\s+OK \\| params=[0-9.]+ M \\| GFLOPs=([0-9.]+)`. A simpler alternative is the first match of `OK \\| params=0\\.131 M \\| GFLOPs=([0-9.]+)`, or `OK \\| params=[0-9.]+ M \\| GFLOPs=([0-9.]+)` taking the first occurrence, since LightMIS is [1/3]. Expected observed = 0.575, a pass.",
+  "upstream_issue_worthy": false
+ },
+ {
+  "id": "2610.39302",
+  "attribution": "audit_side",
+  "evidence": "`python figures.py theory ...` crashed at import time with `RuntimeError: operator torchvision::nms does not exist`. The chain is figures.py:21 -> prh/__init__.py -> prh/models.py:13 (stable_pretraining) -> torchmetrics -> torchvision/_meta_registrations.py. Our setup installed `torch-2.15.0+cpu` alone from the CPU index. `pip install -e \".[dev]\"` then pulled `torchvision-0.29.2` from PyPI as a transitive dependency of stable-pretraining (install.log line 120). That torchvision build does not match torch 2.15.0+cpu, which is the classic cause of the missing nms operator. The split between the CPU torch wheel and PyPI torchvision is our harness adaptation. docs/reproduce.md says the paper used PyTorch 2.11 and stable-pretraining revision ab836bf.",
+  "spec_fix": "setup: [\"python -m pip install -U pip\", \"pip install 'torch==2.11.*' 'torchvision==0.26.*' --index-url https://download.pytorch.org/whl/cpu\", \"pip install 'stable-pretraining @ git+https://github.com/galilai-group/stable-pretraining@ab836bf'\", \"pip install -e '.[dev]'\"]. The minimum fix is installing torch and torchvision together from the same CPU index (`pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu`). Run `python figures.py theory paper/data paper/figs` and the parse are unchanged.",
+  "upstream_issue_worthy": false
+ }
+]

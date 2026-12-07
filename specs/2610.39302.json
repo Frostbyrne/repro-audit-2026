@@ -5,8 +5,9 @@
   "python": "3.11",
   "setup": [
     "python -m pip install -U pip",
-    "pip install torch --index-url https://download.pytorch.org/whl/cpu",
-    "pip install -e \".[dev]\""
+    "pip install 'torch==2.11.*' 'torchvision==0.26.*' --index-url https://download.pytorch.org/whl/cpu",
+    "pip install 'stable-pretraining @ git+https://github.com/galilai-group/stable-pretraining@ab836bf'",
+    "pip install -e '.[dev]'"
   ],
   "run": "python figures.py theory paper/data paper/figs",
   "parse": "Thm\\. 4 \\(i\\) distance / tau: (\\d+) informative cases",
@@ -19,5 +20,6 @@
     "notes": "Deterministic: prh.theory.thm4_tightness(worlds=3000, seed=0) with numpy default_rng. The same printed lines also give max/median error ratios (paper: (i) max 32%, median 11%; (ii) 307 cases, max 10%, median 0.8%) which can be checked as secondary values. docs/reproduce.md Sec. 2 says 'a few minutes on a CPU'."
   },
   "timeout_min": 25,
-  "triage_notes": "Headline results (JEPA alignment, captioner) need ~5,500 GPU-hours and large datasets; only the synthetic-world theory section (figures.py theory) is CPU-reproducible. Setup installs stable-pretraining from GitHub as a dependency (pyproject). Run overwrites paper/data/coverage_sweep.csv, phase_diagram.csv and paper/figs PDFs in the checkout; harmless."
+  "triage_notes": "Headline results (JEPA alignment, captioner) need ~5,500 GPU-hours and large datasets; only the synthetic-world theory section (figures.py theory) is CPU-reproducible. Setup installs stable-pretraining from GitHub as a dependency (pyproject). Run overwrites paper/data/coverage_sweep.csv, phase_diagram.csv and paper/figs PDFs in the checkout; harmless.",
+  "deviation": "v2 (post-execution, 2026-12-07): v1 installed torch alone from the CPU index, so pip pulled an unmatched PyPI torchvision 0.29.2 via stable-pretraining and the import chain figures.py -> prh.models -> stable_pretraining -> torchmetrics -> torchvision crashed with 'operator torchvision::nms does not exist' (harness error). Setup now installs matched torch 2.11 + torchvision 0.26 CPU wheels together (docs/reproduce.md: paper used PyTorch 2.11) and pins stable-pretraining to the revision ab836bf named in docs/reproduce.md before the editable install. Run and parse unchanged."
 }

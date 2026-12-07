@@ -4,7 +4,7 @@
   "commit": "57b8d7c7c45dea0a4d8e35fea81168e1cab0ac77",
   "python": "3.11",
   "setup": [
-    "pip install huggingface_hub",
+    "pip install huggingface_hub numpy==2.4.6 scipy==1.17.1",
     "python -c \"from huggingface_hub import snapshot_download; import shutil, pathlib; s = pathlib.Path(snapshot_download('Lumos-Jiateng/LMBuild', repo_type='dataset', allow_patterns=['core/core_v2.json', 'core/tasks/*/pool_sheet/pool_sheet_all.png'])) / 'core'; [(pathlib.Path('benchmark') / f.relative_to(s)).parent.mkdir(parents=True, exist_ok=True) or shutil.copy(f.resolve(), pathlib.Path('benchmark') / f.relative_to(s)) for f in s.rglob('*') if f.is_file()]\""
   ],
   "run": "python scripts/make_tables.py --json /tmp/lmbuild_tables.json > /tmp/lmbuild_tables.md && python -c \"import json; v = json.load(open('/tmp/lmbuild_tables.json'))['main']['gpt-6-astra']['A.1']; print('GPT6_ASTRA_A1', round(v, 2))\"",
@@ -18,5 +18,6 @@
     "notes": "Deterministic aggregation of the released per-design scores (results/scores/all_scores.csv, in repo) by the README's 'Tables from the stored scores (no GPU)' command. Only benchmark/core_v2.json (21 MB task list) and the per-task pool_sheet_all.png files (~50 MB; make_tables.py uses their existence to stratify its resample tables and crashes without them) are fetched from the public HF dataset, at the paths scripts/download_data.py would place them, instead of the full ~12 GB core download. This checks the reporting pipeline, not the agent episodes (which need paid APIs / large served models). tol_abs 0.06 covers the paper's one-decimal rounding."
   },
   "timeout_min": 10,
-  "triage_notes": "Agent experiments need closed APIs (GPT-6, Claude) and 13 vLLM-served open models plus VLM judges, so they are not CPU-reproducible. README explicitly supports regenerating every paper table from stored scores without GPU; make_tables.py uses only stdlib. Paper Table 2 GPT-6 Astra row: 83.0 95.9 86.7 63.0 ... matching results/tables.md. Alternative checks: same JSON gives all 30 systems x 12 metrics."
+  "triage_notes": "Agent experiments need closed APIs (GPT-6, Claude) and 13 vLLM-served open models plus VLM judges, so they are not CPU-reproducible. README explicitly supports regenerating every paper table from stored scores without GPU; make_tables.py uses only stdlib. Paper Table 2 GPT-6 Astra row: 83.0 95.9 86.7 63.0 ... matching results/tables.md. Alternative checks: same JSON gives all 30 systems x 12 metrics.",
+  "deviation": "v2 (post-execution, 2026-12-07): setup now also installs numpy==2.4.6 and scipy==1.17.1, the pins in the repo's requirements.txt (README Quick start builds the env from that file). v1 wrongly assumed scripts/make_tables.py was stdlib-only; its resample() path calls _pearson, which imports scipy.stats, so the run crashed with ModuleNotFoundError. run, parse and claim unchanged."
 }

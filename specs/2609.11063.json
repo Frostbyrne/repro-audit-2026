@@ -4,7 +4,7 @@
   "commit": "32efecbe2720bc8b4d2328eb65c642ce83b9d1a3",
   "python": "3.12",
   "setup": [
-    "pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu",
+    "pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cpu",
     "pip install -r experiment_release/cyclic_relational/requirements.txt",
     "python experiment_release/cyclic_relational/runner.py check",
     "hf download EleutherAI/pythia-410m --revision 9879c9b5f8bea9051dcb0e68dff21493d67e9d4f"
@@ -20,5 +20,6 @@
     "notes": "Paper: 'weekdays 0.902 vs 2*pi/7 = 0.898'. The runner writes result.json only (stdout prints just a completion line), so the run command reads result['L12']['rot_angle'] back from the JSON the runner wrote. README warns CPU vs CUDA kernels need not reproduce identical historical digits; paper rounds to 3 decimals."
   },
   "timeout_min": 20,
-  "triage_notes": "Large multi-experiment repo (50 components); most need multi-B models or GPU. The cyclic_relational 'static' procedure uses non-deduplicated Pythia-410M (~0.9 GB, public) at layer 12 on a single prompt with 7 CG-based steering solves; README documents '--device cpu --threads 1'. Reported number appears in paper body text. CPU torch installed first so requirements' torch==2.7.1 pin is satisfied without CUDA wheels."
+  "triage_notes": "Large multi-experiment repo (50 components); most need multi-B models or GPU. The cyclic_relational 'static' procedure uses non-deduplicated Pythia-410M (~0.9 GB, public) at layer 12 on a single prompt with 7 CG-based steering solves; README documents '--device cpu --threads 1'. Reported number appears in paper body text. CPU torch installed first so requirements' torch==2.7.1 pin is satisfied without CUDA wheels.",
+  "deviation": "v2 (post-execution, 2026-12-07): setup now installs torchvision==0.22.1 from the same PyTorch CPU index as torch==2.7.1+cpu. In v1 transformer-lens pulled the PyPI torchvision 0.22.1, which does not match the +cpu torch. Its ops failed to register ('operator torchvision::nms does not exist'), so the transformer_lens import failed. This was an audit-side mismatch introduced by our CPU adaptation. With the README's plain requirements install, the pair would be consistent. run/parse unchanged."
 }

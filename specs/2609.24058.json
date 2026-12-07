@@ -7,9 +7,9 @@
     "git lfs install --local && git lfs pull --include 'E2EOCR/model.safetensors,CC-OCR-MLT/tsv/Korean_150.tsv'",
     "pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu",
     "pip install -r E2EOCR/requirements.txt",
-    "pip install \"paddleocr>=3.7.0\" paddlepaddle tabulate"
+    "pip install \"paddleocr>=3.7.0\" \"paddlepaddle<3.3\" tabulate"
   ],
-  "run": "python run_cc_ocr_mlt.py --det ppv5 --det_thresh 0.0 --rec_thresh 0.7 --languages Korean --use_gpu false",
+  "run": "FLAGS_use_mkldnn=0 python run_cc_ocr_mlt.py --det ppv5 --det_thresh 0.0 --rec_thresh 0.7 --languages Korean --use_gpu false > cc_ocr_run.txt 2>&1; rc=$?; if grep -q 'OCR failed on' cc_ocr_run.txt; then grep 'OCR failed on' cc_ocr_run.txt | head -n 5; echo \"SANITY GATE: $(grep -c 'OCR failed on' cc_ocr_run.txt) images failed in the detector; scores suppressed\"; exit 3; fi; cat cc_ocr_run.txt; exit $rc",
   "parse": "exp_name\\(macro_f1_score_[^\\n]*\\n[^\\n]*\\n\\|\\s*ppv5_d0_r0\\.7\\s*\\|\\s*([0-9.]+)",
   "claim": {
     "location": "Table 3 (End-to-end OCR on CC-OCR multilingual task), row 'PP-OCRv5 Det + ScriptMoE', column 'Korean'",
@@ -20,5 +20,6 @@
     "notes": "README's paper-reproduction command for CC-OCR-MLT is 'python run_cc_ocr_mlt.py --det ppv5 --det_thresh 0.0 --rec_thresh 0.7'; restricted here to --languages Korean (a README-documented flag) to fit the CPU budget, with --use_gpu false. The vendored CC-OCR evaluator prints one pipe table per metric (macro_recall, macro_precision, macro_f1_score, micro_recall, micro_precision, mirco_f1_score); the parse targets the macro_f1_score table's Korean column (assumed to be the official CC-OCR F1). If the paper used micro F1 instead, the mirco_f1_score table is the secondary check. Inference is deterministic but PaddleOCR detector version and CPU vs GPU numerics may shift detections slightly, hence 0.5 pp absolute tolerance."
   },
   "timeout_min": 25,
-  "triage_notes": "Recognizer weights (191 MB) and CC-OCR-MLT TSVs (~90 MB each, base64 images) are in-repo via Git LFS; requires git-lfs on the runner. PP-OCRv5 server detector weights auto-download via paddleocr. TextMuSS-Bench (Table 2, 82.06 avg) needs HF dataset download and eval scripts are placeholders ('xxx.py'), so the CC-OCR Korean subset is chosen. Runtime risk: PP-OCRv5 server det + ScriptMoE AR decoding on 150 images on 4-core CPU estimated ~10-25 min; timeout set to 25."
+  "triage_notes": "Recognizer weights (191 MB) and CC-OCR-MLT TSVs (~90 MB each, base64 images) are in-repo via Git LFS; requires git-lfs on the runner. PP-OCRv5 server detector weights auto-download via paddleocr. TextMuSS-Bench (Table 2, 82.06 avg) needs HF dataset download and eval scripts are placeholders ('xxx.py'), so the CC-OCR Korean subset is chosen. Runtime risk: PP-OCRv5 server det + ScriptMoE AR decoding on 150 images on 4-core CPU estimated ~10-25 min; timeout set to 25.",
+  "deviation": "v2 (post-execution, 2026-12-07): v1 installed unpinned paddlepaddle (resolved to 3.3.1), whose CPU oneDNN/PIR executor fails on the PP-OCRv5 detector ('ConvertPirAttribute2RuntimeAttribute not support [pir::ArrayAttribute<pir::DoubleAttribute>]'). All 150 Korean images got 0 boxes, and run_cc_ocr_mlt.py swallowed the errors and scored F1 = 0 with rc=0. That path is only reached because of our CPU adaptation (--use_gpu false); the paper ran on GPU. The README says only 'pip install \"paddleocr>=3.7.0\" paddlepaddle'. Fix: setup now pins paddlepaddle<3.3, and the run sets FLAGS_use_mkldnn=0 to disable oneDNN. A sanity gate makes the run exit 3 and suppresses the score tables if any 'OCR failed on' warning appears, so a silent all-zero result can no longer be parsed. Parse regex and claim are unchanged."
 }

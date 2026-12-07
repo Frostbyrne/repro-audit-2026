@@ -8,7 +8,7 @@
     "python fetch_data.py"
   ],
   "run": "python -I -B recompute.py",
-  "parse": "(?m)^best_gain = \\+?(-?[0-9.]+)$",
+  "parse": "(?m)^\\| \\d+ \\| gpt-6-astra \\| \\+?(-?[0-9.]+) \\|",
   "claim": {
     "location": "Table 5 (Appendix B), row 'GPT-6 Astra', column 'Changed Margin (95% CI)'",
     "metric": "Mean revenue-normalized margin points over the Fixed Buying Rule on the 12 changed-quarter tasks for the top-ranked model",
@@ -18,5 +18,6 @@
     "notes": "Deterministic aggregation of the published runs table (data/runs.parquet, ~150 KB, fetched from HF dataset oro-agents/smb-bench at a pinned revision by fetch_data.py). recompute.py prints 'best_gain = +2.18' (top model by mean_gain). Secondary checks in the same output: rule_profit = +$6,412 and best_profit = +$7,749 (Section 4 text / Table 5), models_above_rule = 3, best_gain_ci = +0.04 to +4.32."
   },
   "timeout_min": 10,
-  "triage_notes": "Benchmark paper; frontier-model runs themselves need paid APIs and a gated simulator, but the released recompute script regenerates every leaderboard number from the public runs table on CPU in about a minute. Spec checks the Table 5 headline margin for the best model."
+  "triage_notes": "Benchmark paper; frontier-model runs themselves need paid APIs and a gated simulator, but the released recompute script regenerates every leaderboard number from the public runs table on CPU in about a minute. Spec checks the Table 5 headline margin for the best model.",
+  "deviation": "v2 (post-execution, 2026-12-07): parse changed from '^best_gain = ...' to the gpt-6-astra row of the printed leaderboard table (Score column). The run succeeded, but best_gain is the top-ranked model by mean gain, which in the released data is gemini-4-carbon (+2.37), not GPT-6 Astra as the spec notes assumed. The claimed row is printed as '| 2 | gpt-6-astra | +2.18 | +0.04 to +4.32 | ...'. Setup and run are unchanged."
 }

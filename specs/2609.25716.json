@@ -2,10 +2,11 @@
   "id": "2609.25716",
   "repo": "JHLew/FoMo",
   "commit": "715be0fae5496513c47f28d2c51023ebf2f5b89a",
-  "python": "3.11",
+  "python": "3.12",
   "setup": [
-    "pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu",
-    "pip install -e . scipy",
+    "pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cpu",
+    "pip install transformers==4.57.3 \"huggingface_hub<1.0\" lpips==0.1.4 DISTS-pytorch==0.1 dreamsim==0.2.1 peft numpy scipy pillow tqdm",
+    "pip install -e .",
     "huggingface-cli download chaofengc/IQA-PyTorch-Datasets --repo-type dataset --include csiq.tgz --local-dir ./hf_iqa",
     "mkdir -p ./benchmarks && tar -xzf ./hf_iqa/csiq.tgz -C ./benchmarks"
   ],
@@ -20,5 +21,6 @@
     "notes": "Paper value is mean SROCC over five seeds (std 0.001 per Table 6); released checkpoint is a single seed (README table lists 0.940 for it). tol_abs = 3x the reported std to accommodate the single released seed. Setup is scripts/setup_benchmarks.sh restricted to the CSIQ archive (379 MB) because PIPAL alone is 5.8 GB."
   },
   "timeout_min": 25,
-  "triage_notes": "Released-checkpoint eval of LPIPS-Alex (trained linear calibration weights, tiny) on CSIQ (866 pairs at 512x512) on CPU; evaluate.py defaults device to CPU when no CUDA. Risk: assumes csiq.tgz extracts to ./benchmarks/csiq with src_imgs/, dst_imgs/, csiq.DMOS.xlsx as the author's setup script implies."
+  "triage_notes": "Released-checkpoint eval of LPIPS-Alex (trained linear calibration weights, tiny) on CSIQ (866 pairs at 512x512) on CPU; evaluate.py defaults device to CPU when no CUDA. Risk: assumes csiq.tgz extracts to ./benchmarks/csiq with src_imgs/, dst_imgs/, csiq.DMOS.xlsx as the author's setup script implies.",
+  "deviation": "v2 (post-execution, 2026-12-07): setup failed with 'huggingface-cli: not found' because the unpinned 'pip install -e . scipy' resolved transformers 5.x / huggingface_hub 2.x, which no longer ship the legacy CLI. Switched to the README's documented environment.yml pins (python 3.12, torch==2.9.1, torchvision==0.24.1 CPU wheels, transformers==4.57.3 with huggingface_hub<1.0, lpips==0.1.4, DISTS-pytorch==0.1, dreamsim==0.2.1) so scripts/setup_benchmarks.sh's huggingface-cli step works; run and parse unchanged."
 }

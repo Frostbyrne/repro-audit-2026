@@ -4,7 +4,7 @@
   "commit": "84ea88be04dc8ac10b33901197b8e00d6db3d58b",
   "python": "3.12",
   "setup": [
-    "apt-get update && apt-get install -y zstd curl",
+    "sudo apt-get update && sudo apt-get install -y zstd curl",
     "python -m pip install numpy==2.0.1 pandas==3.0.2 lightgbm==4.6.0 scikit-learn==1.8.0 scipy==1.17.1 pyarrow==23.0.1 joblib==1.5.3",
     "bash tools/download_caches.sh",
     "bash tools/download_flms_gt.sh"
@@ -20,5 +20,6 @@
     "notes": "reproduce.py prints a four-cell table; the cond_full/FCDB row gives mIoU (expected 0.765970 in-code). Other cells: cond_fast 0.759, ff_full FLMS 0.856, ff_fast 0.835. Deterministic from frozen feature caches and shipped decision layer; README states ~20 s on CPU."
   },
   "timeout_min": 15,
-  "triage_notes": "Live pipeline needs GPU + multiple foundation models, but README documents a pure-CPU benchmark reproduction from release caches (caches.tar.zst, 168 MB) plus FLMS annotations (40 KB tar from fangchen.org, required by reproduce.py even for the FCDB cell). Installed only the CPU-relevant pins from envs/main/requirements.txt (torch cu128 not imported by reproduce.py/release_model.py). Risk: FLMS GT host is an old personal server; zstd needed (README apt-get list)."
+  "triage_notes": "Live pipeline needs GPU + multiple foundation models, but README documents a pure-CPU benchmark reproduction from release caches (caches.tar.zst, 168 MB) plus FLMS annotations (40 KB tar from fangchen.org, required by reproduce.py even for the FCDB cell). Installed only the CPU-relevant pins from envs/main/requirements.txt (torch cu128 not imported by reproduce.py/release_model.py). Risk: FLMS GT host is an old personal server; zstd needed (README apt-get list).",
+  "deviation": "v2 (post-execution, 2026-12-07): setup[0] now uses sudo for apt-get (GitHub-hosted ubuntu-24.04 runner is non-root; v1 failed with apt lock Permission denied, rc 100, before the repo was exercised). No other changes."
 }
