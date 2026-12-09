@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Execution-based reproducibility audit of 2026 ML papers with public code: does the released code reproduce CPU-feasible reported numbers?"
+authors:
+  - name: "Frostbyrne"
+version: "2.0.1"
+date-released: "2026-12-09"
+repository-code: "https://github.com/Frostbyrne/repro-audit-2026"
