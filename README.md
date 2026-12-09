@@ -1,5 +1,7 @@
 # repro-audit-2026: an execution-based reproducibility audit of 2026 ML papers
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25011742.svg)](https://doi.org/10.5281/zenodo.25011742)
+
 **Question.** A 2026 ML paper links public code. Can an outsider with an ordinary CPU machine actually
 re-run it, and does it regenerate the paper's numbers?
 
